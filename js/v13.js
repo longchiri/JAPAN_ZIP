@@ -75,7 +75,7 @@ const CATS=[
  ['spot','⛩️ 관광·온천',['o','m','h','a'],['볼거리·체험']]
 ];
 const CUR_FAV_KEY='japan-atlas-faves';
-const F={index:null,indexErr:'',region:'',pref:'',city:'',ward:'',cat:'all',kind:'',cuisine:'',kw:'',food:'',lt:'',awType:'',shownAw:9,hours:false,open:false,nochain:false,sort:'name',
+const F={index:null,indexErr:'',region:'',pref:'',city:'',ward:'',cat:'all',kind:'',cuisine:'',kw:'',food:'',lt:'',awType:'',shownAw:9,aud:'',hours:false,open:false,nochain:false,sort:'name',
   fav:false,curArea:'',showAllCities:false,cityFilter:'',filtersOpen:false,doc:null,docs:new Map(),osm:[],cur:[],curNote:'',shownOsm:40,shownCur:6,user:null,map:null,cluster:null,mapOn:false,places:null};
 const regionOf=p=>Object.keys(REGIONS).find(r=>REGIONS[r].includes(p))||'';
 const curFavs=()=>new Set(store.get(CUR_FAV_KEY,[]));
@@ -96,6 +96,7 @@ function fzShell(){
     <div id="fzFilters" class="fz-filters" hidden>
       <div class="control"><label for="fzCuisine">요리 장르</label><select id="fzCuisine"></select></div>
       <div class="control"><label for="fzKind">세부 종류</label><select id="fzKind"></select></div>
+      <div class="control"><label for="fzAud">누가 자주 가나요?</label><select id="fzAud"><option value="">모두 보기</option><option value="한국인 인기">🇰🇷 한국인이 자주 가는 곳</option><option value="현지 단골">🏠 현지인이 주로 가는 곳</option></select></div>
       <div class="control"><label for="fzSort">정렬</label><select id="fzSort"><option value="name">이름순</option><option value="dist">내 위치에서 가까운 순</option><option value="city">시정촌순</option></select></div>
       <div class="fz-checks"><label><input type="checkbox" id="fzHours"> 🕒 영업시간 정보 있는 곳만</label><label><input type="checkbox" id="fzOpen"> 🟢 지금 영업 중 (일본시간·추정)</label><label><input type="checkbox" id="fzNoChain"> 🏮 체인점 빼고 로컬 가게만</label></div>
       <button class="btn" id="fzFilterReset" type="button">필터 초기화</button>
@@ -134,9 +135,10 @@ function fzShell(){
   $('fzCuisine').addEventListener('change',e=>{F.cuisine=e.target.value;refresh()});
   $('fzKind').addEventListener('change',e=>{F.kind=e.target.value;refresh()});
   $('fzSort').addEventListener('change',e=>{F.sort=e.target.value;if(F.sort==='dist'&&!F.user)locate(false);else refresh()});
+  $('fzAud').addEventListener('change',e=>{F.aud=e.target.value;refresh()});
   [['fzHours','hours'],['fzOpen','open'],['fzNoChain','nochain']].forEach(([id,k])=>$(id).addEventListener('change',e=>{F[k]=e.target.checked;refresh()}));
-  $('fzFilterReset').addEventListener('click',()=>{Object.assign(F,{cuisine:'',kind:'',hours:false,open:false,nochain:false,sort:'name',kw:''});refresh()});
-  $('fzActive').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;const k=b.dataset.clear;if(k==='kw')F.kw='';else if(k==='cuisine')F.cuisine='';else if(k==='kind')F.kind='';else F[k]=false;refresh()});
+  $('fzFilterReset').addEventListener('click',()=>{Object.assign(F,{cuisine:'',kind:'',aud:'',hours:false,open:false,nochain:false,sort:'name',kw:''});refresh()});
+  $('fzActive').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;const k=b.dataset.clear;if(k==='kw')F.kw='';else if(k==='cuisine')F.cuisine='';else if(k==='kind')F.kind='';else if(k==='aud')F.aud='';else F[k]=false;refresh()});
   $('fzNear').addEventListener('click',()=>locate(true));
   $('fzMapBtn').addEventListener('click',toggleMap);
   $('fzFavBtn').addEventListener('click',()=>{F.fav=!F.fav;refresh()});
@@ -261,9 +263,9 @@ function renderFilters(){
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,80);
   if(F.cuisine&&!cnt[F.cuisine]&&F.doc)top.unshift([F.cuisine,0]);
   $('fzCuisine').innerHTML='<option value="">장르 전체</option>'+top.map(([c,n])=>`<option value="${esc(c)}">${esc(cuisineKo(c))}${n?' · '+fmt(n):''}</option>`).join('')+(F.cuisine&&!F.doc?`<option value="${esc(F.cuisine)}">${esc(cuisineKo(F.cuisine))}</option>`:'');
-  $('fzCuisine').value=F.cuisine;$('fzSort').value=F.sort;$('fzHours').checked=F.hours;$('fzOpen').checked=F.open;$('fzNoChain').checked=F.nochain;
+  $('fzCuisine').value=F.cuisine;$('fzSort').value=F.sort;$('fzHours').checked=F.hours;$('fzOpen').checked=F.open;$('fzNoChain').checked=F.nochain;$('fzAud').value=F.aud;
   const act=[];
-  if(F.kw)act.push(['kw','🔎 “'+F.kw+'”']);if(F.cuisine)act.push(['cuisine','🍜 '+cuisineKo(F.cuisine)]);if(F.kind)act.push(['kind',KIND[F.kind]]);
+  if(F.kw)act.push(['kw','🔎 “'+F.kw+'”']);if(F.cuisine)act.push(['cuisine','🍜 '+cuisineKo(F.cuisine)]);if(F.kind)act.push(['kind',KIND[F.kind]]);if(F.aud)act.push(['aud',F.aud==='한국인 인기'?'🇰🇷 한국인이 자주 가는 곳':'🏠 현지인이 주로 가는 곳']);
   if(F.hours)act.push(['hours','🕒 영업시간 있음']);if(F.open)act.push(['open','🟢 지금 영업 중']);if(F.nochain)act.push(['nochain','🏮 체인 제외']);
   $('fzActive').innerHTML=act.map(([k,l])=>`<button type="button" class="fz-tag" data-clear="${k}">${esc(l)} ✕</button>`).join('');
   const n=act.length;$('fzFilterBtn').textContent='⚙️ 필터'+(n?' ('+n+')':'');
@@ -291,6 +293,8 @@ function compute(){
   if(F.cat==='mart'&&!genres)cur=cur.filter(p=>p.genre==='마트·쇼핑');
   const text=p=>(p.name+' '+p.jp+' '+p.area+' '+p.sub+' '+p.genre+' '+p.menu+' '+p.desc).toLowerCase();
   if(F.kw)cur=cur.filter(p=>text(p).includes(F.kw));
+  if(F.aud)cur=cur.filter(p=>p.audience===F.aud);
+  if(F.hours)cur=cur.filter(p=>p.hours);
   if(cuisineKw)cur=cur.filter(p=>text(p).includes(cuisineKw.toLowerCase()));
   if(F.food&&window.jzFoodCatsText)cur=cur.filter(p=>window.jzFoodCatsText(p.name+' '+p.jp+' '+p.sub+' '+p.menu+' '+p.genre).has(F.food));
   F.curNote='';
@@ -301,16 +305,16 @@ function compute(){
     if(inArea.length)cur=inArea;else F.curNote=`이 동네만의 추천이 없어서 ${F.pref} 전체 추천을 보여줘요.`;
   }
   const order={official:2,reported:1,estimate:0};
-  cur.sort((a,b)=>(order[b.priceCheck]-order[a.priceCheck])||(Number(!!b.source)-Number(!!a.source))||a.name.localeCompare(b.name,'ko'));
+  cur.sort((a,b)=>(order[b.priceCheck]-order[a.priceCheck])||(Number(!!b.hours)-Number(!!a.hours))||(Number(!!b.source)-Number(!!a.source))||a.name.localeCompare(b.name,'ko'));
   F.cur=cur;
 }
 function curCard(p,favSet){
   const sym={'일식':'🍜','중식':'🥟','양식':'🍛','술집':'🍢','카페·디저트':'☕','마트·쇼핑':'🛒','볼거리·체험':'⛩️'}[p.genre]||'🍽️';
   const fav=favSet.has(p.id);
   return `<article class="v12-card fz-cur" data-cid="${esc(p.id)}" tabindex="0" title="누르면 상세 정보">
-   <div class="v12-card-top"><span class="tag fz-star">⭐ 추천</span><span class="tag">${sym} ${esc(p.genre)} · ${esc(p.sub)}</span>${p.priceCheck!=='estimate'?'<span class="tag fz-verified">✓ 가격 확인</span>':''}</div>
+   <div class="v12-card-top"><span class="tag fz-star">⭐ 추천</span><span class="tag">${sym} ${esc(p.genre)} · ${esc(p.sub)}</span>${p.priceCheck!=='estimate'?'<span class="tag fz-verified">✓ 가격 확인</span>':''}${p.audience==='한국인 인기'?'<span class="tag">🇰🇷 한국인 인기</span>':p.audience==='현지 단골'?'<span class="tag">🏠 현지 단골</span>':''}</div>
    <h3>${esc(p.name)}</h3><div class="japan">${esc(p.jp)} · ${esc(p.pref)} / ${esc(p.area)}</div>
-   <p class="fz-desc">${esc(p.desc)}</p>
+   <p class="fz-desc">${esc(p.desc)}</p>${p.hours?`<div class="v12-hours">🕒 ${esc(p.hours)}${p.closed?` · 휴무: ${esc(p.closed)}`:''} <span class="tiny">(${p.hoursType==='official'?'공식':'관광 사이트'} · ${esc(p.hoursCheckedAt||'')} 확인)</span></div>`:''}
    <div class="fz-menu">🍽️ ${esc(p.menu)} <span>${esc(p.price)}</span></div>
    <div class="v12-actions"><button class="btn dark" type="button" data-c="detail">상세 보기</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(p.map)}">구글 지도 ↗</a><button class="btn" type="button" data-c="trip">＋ 일정</button><button class="btn v12-fav ${fav?'on':''}" type="button" data-c="fav" aria-label="저장">${fav?'★':'☆'}</button></div></article>`;
 }

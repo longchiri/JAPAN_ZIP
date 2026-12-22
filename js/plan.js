@@ -583,7 +583,7 @@ function rowsPlan(){
 }
 function rowsSaved(){
   const out=[];const cur=new Set(st.get('japan-atlas-faves',[]));
-  (typeof DATA!=='undefined'?DATA:[]).filter(p=>cur.has(p.id)).forEach(p=>out.push({'구분':'⭐ 추천','장소':p.name,'일본어':p.jp,'도도부현':p.pref,'지역':p.area,'종류':p.genre,'메뉴':p.menu,'가격':p.price,'영업시간':'','구글 지도':p.map}));
+  (typeof DATA!=='undefined'?DATA:[]).filter(p=>cur.has(p.id)).forEach(p=>out.push({'구분':'⭐ 추천','장소':p.name,'일본어':p.jp,'도도부현':p.pref,'지역':p.area,'종류':p.genre,'메뉴':p.menu,'가격':p.price,'영업시간':(p.hours||'')+(p.closed?' (휴무 '+p.closed+')':''),'구글 지도':p.map}));
   Object.values(st.get('jz-osm-faves-v12',{})).forEach(v=>out.push({'구분':'📋 전체 가게','장소':v.name,'한글 읽기':v.ko||'','일본어':v.alt||'','도도부현':v.pref,'지역':v.city||'','종류':KIND[v.kind]||'','메뉴':v.cuisine?ck(v.cuisine):'','가격':'','영업시간':v.hours||'','구글 지도':gmaps(v.name+' '+(v.city||v.pref))}));
   return out;
 }
