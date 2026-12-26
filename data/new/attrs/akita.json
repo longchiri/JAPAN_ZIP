@@ -1,0 +1,100 @@
+{
+ "佐藤養助 総本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "お食事処 桜の里": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "테이블·좌식 40석, 전자머니·QR도 가능",
+  "src": [
+   "https://tazawako-kakunodate.com/spots/6172/",
+   "https://www.hotpepper.jp/strJ000286646/"
+  ]
+ },
+ "駅前食堂": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "카드·전자결제 불가(관광협회), 테이블석",
+  "src": [
+   "https://tazawako-kakunodate.com/spots/6192/",
+   "https://www.hotpepper.jp/strJ000286569/"
+  ]
+ },
+ "食堂 いなほ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "バーガーショップgatagata": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "秋田きりたんぽ屋 秋田駅前本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터석 있음, 교통IC·QR도 가능",
+  "src": [
+   "https://t236636.gorp.jp/"
+  ]
+ },
+ "秋田比内や 大館本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "예약은 전화로만 받음",
+  "src": [
+   "https://akitahinaiya.co.jp/pages/honten"
+  ]
+ },
+ "食い道楽 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "QR 결제도 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ003497029/",
+   "https://tabiiro.jp/gourmet/s/313275-yokote-kuidouraku-yokote/"
+  ]
+ },
+ "元祖神谷焼そば屋": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "寛文五年堂 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "とんぼ庵": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터석 중심",
+  "src": [
+   "https://cookpit.jp/station-ramen/station-ramen-91459/"
+  ]
+ }
+}

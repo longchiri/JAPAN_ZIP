@@ -1,0 +1,181 @@
+{
+ "わんこそば 東家 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불필요",
+  "solo": "미확인",
+  "note": "예약 필수 아님, 주말·공휴일은 예약 불가(번호표)",
+  "src": [
+   "https://wankosoba.jp/contact/"
+  ]
+ },
+ "ぴょんぴょん舎 盛岡駅前店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.hotpepper.jp/strJ000273390/"
+  ]
+ },
+ "焼肉・冷麺 盛楼閣": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "테이블·좌식 144석, 카운터석 없음",
+  "src": [
+   "https://www.hotpepper.jp/strJ000874659/",
+   "https://tabiiro.jp/gourmet/s/304973-morioka-yakiniku-seiroukaku/"
+  ]
+ },
+ "白龍 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 8석, 카드 정보는 출처끼리 다름",
+  "src": [
+   "https://www.hotpepper.jp/strJ000100751/",
+   "https://tabiiro.jp/gourmet/s/304984-morioka-bairon-honten/"
+  ]
+ },
+ "福田パン 長田町本店": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "카드·전자머니·QR 불가",
+  "src": [
+   "https://www.hotpepper.jp/strJ001064751/"
+  ]
+ },
+ "光原社 可否館": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 5석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000874645/"
+  ]
+ },
+ "郭公屋（郭公だんご）": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "直利庵": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "카드·전자머니·QR 불가",
+  "src": [
+   "https://www.hotpepper.jp/strJ000100753/"
+  ]
+ },
+ "食道園": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "점심 예약 안 받음, 저녁은 3인 이상 전화 예약",
+  "src": [
+   "https://shokudoen.com/info/"
+  ]
+ },
+ "オールドコーヒーの店 機屋": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.hotpepper.jp/strJ000274490/"
+  ]
+ },
+ "マルカンビル大食堂": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "蔵元レストラン せきのいち": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "카운터석 없음, QR 결제 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ001101672/"
+  ]
+ },
+ "新華園本店": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카드 불가·QR 가능, 카운터 6석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000272431/"
+  ]
+ },
+ "じんぎすかんあんべ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "三彩館ふじせい": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "1인은 카운터 안내, 저녁은 코스만(예약)",
+  "src": [
+   "https://www.hotpepper.jp/strJ000271865/",
+   "https://fujisei.co.jp/"
+  ]
+ },
+ "焼肉レストラン米内": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "QR 결제도 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ000273589/"
+  ]
+ },
+ "大同苑 盛岡総本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "クラムボン": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카드 불가·전자머니·QR 가능, 카운터 5석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000100756/"
+  ]
+ },
+ "芭蕉館": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "현금·PayPay·LINE Pay·Alipay",
+  "src": [
+   "https://www.bashokan.co.jp/shop"
+  ]
+ }
+}

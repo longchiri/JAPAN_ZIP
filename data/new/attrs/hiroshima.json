@@ -1,0 +1,225 @@
+{
+  "薬研堀 八昌": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터석·영어 메뉴 있음(한국어 미확인)",
+    "src": [
+      "https://r.gnavi.co.jp/r65wf70e0000/"
+    ]
+  },
+  "みっちゃん総本店 八丁堀本店": {
+    "koMenu": "있음",
+    "payment": "카드 가능",
+    "reserve": "불가",
+    "solo": "좋음",
+    "note": "좌석 예약 안내 없음·포장만 예약, 카운터석",
+    "src": [
+      "https://www.okonomi.co.jp/shop.html"
+    ]
+  },
+  "麗ちゃん": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터 11석, 예약 정보가 출처마다 다름",
+    "src": [
+      "https://www.o-reichan.jp/sp/",
+      "https://umahiro.jp/pc/shop/?tenpo=178"
+    ]
+  },
+  "電光石火 駅前ひろば店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터석 22석만 운영",
+    "src": [
+      "https://okonomiyaki-denko-sekka.com/shop/285/"
+    ]
+  },
+  "お好焼 長田屋": {
+    "koMenu": "없음",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "메뉴 일본어만 표기(umahiro)",
+    "src": [
+      "https://umahiro.jp/shop/index.php?tenpo=1"
+    ]
+  },
+  "あなごめし うえの": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "1층 식사 예약 불가(도시락은 예약 가능)",
+    "src": [
+      "https://www.anagomeshi.com/"
+    ]
+  },
+  "紅葉堂 本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://momijido.com/shop/"
+    ]
+  },
+  "焼がきのはやし": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "불가",
+    "solo": "보통",
+    "note": "전 좌석 테이블, 예약 받지 않음",
+    "src": [
+      "https://www.yakigaki-no-hayashi.co.jp/"
+    ]
+  },
+  "牡蠣屋": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://umahiro.jp/shop/index.php?tenpo=66"
+    ]
+  },
+  "伊都岐珈琲 宮島": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터석 있음",
+    "src": [
+      "https://umahiro.jp/shop/index.php?tenpo=80"
+    ]
+  },
+  "お好み焼き 越田 本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://umahiro.jp/shop/index.php?tenpo=202"
+    ]
+  },
+  "広島料理専門 酔心本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://umahiro.jp/shop/index.php?tenpo=150"
+    ]
+  },
+  "穴子飯 木村屋本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "좌석·도시락 전화 예약 가능, 카운터 5석",
+    "src": [
+      "https://umahiro.jp/shop/index.php?tenpo=172"
+    ]
+  },
+  "かき傳": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://umahiro.jp/shop/index.php?tenpo=171"
+    ]
+  },
+  "お好み焼き いっちゃん 本店": {
+    "koMenu": "없음",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "메뉴 일본어만 표기(umahiro)",
+    "src": [
+      "https://umahiro.jp/shop/index.php?tenpo=186"
+    ]
+  },
+  "汁なし担担麺専門 キング軒": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://r.gnavi.co.jp/5s7ycc9x0000/"
+    ]
+  },
+  "バターケーキの長崎堂": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "포장 전문, 품절 시 종료",
+    "src": [
+      "https://umahiro.jp/shop/index.php?tenpo=209"
+    ]
+  },
+  "にしき堂 光町本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://umahiro.jp/shop/index.php?tenpo=177"
+    ]
+  },
+  "御菓子所高木 十日市本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://umahiro.jp/shop/index.php?tenpo=217"
+    ]
+  },
+  "宮島いちわ": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "1인석(個人席) 32석",
+    "src": [
+      "https://umahiro.jp/shop/index.php?tenpo=114"
+    ]
+  },
+  "あなご専門 ふじたや": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "좌석 예약 불가",
+    "src": [
+      "https://umahiro.jp/pc/shop/?tenpo=149",
+      "https://www.miyajima.or.jp/sp/shoplist02.php"
+    ]
+  },
+  "あなごめし わだ": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://umahiro.jp/pc/shop/?tenpo=180",
+      "https://www.miyajima.or.jp/sp/shoplist02.php"
+    ]
+  },
+  "ぎゃらりぃ 宮郷": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.miyajima.or.jp/sp/shoplist02.php"
+    ]
+  }
+}

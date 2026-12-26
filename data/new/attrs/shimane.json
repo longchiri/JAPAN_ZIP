@@ -1,0 +1,134 @@
+{
+  "松江堀川地ビール館": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.kankou-shimane.com/ko/destinations/9447"
+    ]
+  },
+  "喫茶きはる（松江歴史館内）": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "관광 페이지에 영어 지원 표기",
+    "src": [
+      "https://www.kankou-shimane.com/ko/destinations/10928"
+    ]
+  },
+  "出雲そば処 八雲庵": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "13명 이상 단체 예약 불가, 소진 시 종료",
+    "src": [
+      "http://www.yakumoan.jp/",
+      "https://www.kankou-matsue.jp/gourmet/desc/?cat=%E3%81%9D%E3%81%B0&store=27551"
+    ]
+  },
+  "中国山地蕎麦工房 ふなつ": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.kankou-matsue.jp/gourmet/desc/?cat=%E3%81%9D%E3%81%B0&store=27545"
+    ]
+  },
+  "松本蕎麦店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.kankou-matsue.jp/gourmet/desc/?cat=%E3%81%9D%E3%81%B0&store=27541"
+    ]
+  },
+  "神代そば": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.kankou-matsue.jp/gourmet/desc/?cat=%E3%81%9D%E3%81%B0&store=27547"
+    ]
+  },
+  "民芸茶房 鷦": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.kankou-matsue.jp/gourmet/desc/?cat=%E3%81%9D%E3%81%B0&store=93676"
+    ]
+  },
+  "古曽志そば": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.kankou-matsue.jp/gourmet/desc/?cat=%E3%81%9D%E3%81%B0&store=111959"
+    ]
+  },
+  "献上そば 羽根屋 本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "신용카드 불가(전자머니 여부 미확인)",
+    "src": [
+      "https://izumo-kankou.gr.jp/spot/gurumet/37"
+    ]
+  },
+  "看雲楼": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "필수",
+    "solo": "미확인",
+    "note": "저녁 예약 필수, 전자머니 불가",
+    "src": [
+      "https://kanunrou.com/",
+      "https://izumo-kankou.gr.jp/spot/gurumet/581"
+    ]
+  },
+  "味処すさのお": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://izumo-kankou.gr.jp/spot/gurumet/5728"
+    ]
+  },
+  "俵屋菓舗 神門店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://izumo-kankou.gr.jp/spot/gurumet/205"
+    ]
+  },
+  "宿禰餅本舗 坂根屋": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://izumo-kankou.gr.jp/spot/gurumet/1655"
+    ]
+  },
+  "原寿園": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://izumo-kankou.gr.jp/spot/gurumet/13"
+    ]
+  }
+}

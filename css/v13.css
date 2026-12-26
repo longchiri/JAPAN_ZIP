@@ -138,3 +138,31 @@ a.tag.fz-award:hover{text-decoration:underline}
 .jz-stay-foot{margin-top:10px;text-align:right}
 .jz-suggest-head #jzStayClose,.jz-suggest-head #jzSuggestClose{white-space:nowrap;flex:0 0 auto}
 #days .jz-stay-note{margin:4px 0 0;font-size:13px;color:#52695c}
+
+/* 여행 시작일 · 휴무 알림 */
+.jz-startbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0;padding:12px 14px;border:1px solid #cfe0d5;border-radius:14px;background:#f4f9f5}
+.jz-startbar label{font-size:13px;font-weight:800;color:#24513f}.jz-startbar input{margin-left:6px;padding:8px 10px;border:1px solid #c5d8cb;border-radius:9px;background:#fff;font-size:16px;font-weight:400}
+.jz-date{margin:6px 0;font-size:13px;font-weight:800;color:#24513f}.jz-date b{margin-left:4px;color:#b3372c}
+.jz-when{margin:5px 0;padding:6px 9px;border-radius:8px;font-size:12px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.jz-when.bad{background:#fdecea;color:#9c2a20;font-weight:700}.jz-when.warn{background:#fff5df;color:#7a5410}.jz-when.info{background:#eff3f1;color:#52665c}.jz-when.good{padding:2px 0;color:#2c7a50}
+.jz-shut{color:#b3372c}
+.jz-attrs{display:flex;flex-wrap:wrap;gap:5px;margin:3px 0}.jz-attr{padding:3px 8px;border-radius:7px;background:#eaf1fa;color:#2b4d75;font-size:11px;font-weight:700}
+/* 이 시기 볼거리 · 계절 효과 */
+.jz-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.jz-season{margin:26px 0 6px}
+.jz-season-head{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-end}.jz-season-head h2{margin:6px 0}.jz-season-head p{margin:0;font-size:13px;color:#64796c}
+.jz-season-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}.jz-season-ctl select{padding:9px;border:1px solid #c5d8cb;border-radius:9px;background:#fff}
+.jz-ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:13px;margin-top:14px}
+.jz-ev{display:flex;flex-direction:column;gap:6px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff}.jz-ev h3{margin:0;font-size:17px;word-break:keep-all}.jz-ev p{margin:0;font-size:13px;line-height:1.6}
+.jz-ev-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.jz-ev-when{font-size:12px;font-weight:800;color:#52665c}.jz-ev-when.on{color:#c2412d}
+.jz-ev-date{font-size:13px;font-weight:800;color:#24513f}.jz-ev-note{color:#7a8a81}
+/* 비상 정보 */
+.jz-em-jump{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.jz-em{margin-bottom:14px;scroll-margin-top:90px}.jz-em h2{margin:0 0 10px;font-size:20px}
+.jz-em-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.jz-em-item{min-width:0;padding:13px;border:1px solid #dfe8e1;border-radius:12px;background:#fbfdfb;overflow-wrap:anywhere}.jz-em-item p{margin:5px 0;font-size:13px;line-height:1.6}
+.jz-em-val{margin-top:4px;font-size:16px;font-weight:800;color:#b3372c}.jz-em-val a{color:inherit}
+.jz-em-tips{margin:12px 0 0;padding-left:20px;font-size:13px;line-height:1.8;color:#40524a}
+@media print{.jz-fx,.jz-startbar,.jz-season{display:none!important}}
+.jz-dayhead{padding:8px 20px 0}
+.jz-ev-est{margin-left:4px;padding:2px 7px;border-radius:7px;background:#fff0d2;color:#7a5410;font-size:11px}

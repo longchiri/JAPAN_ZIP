@@ -1,0 +1,146 @@
+{
+ "金澤おでん 赤玉本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "권장",
+  "solo": "좋음",
+  "note": "예약 권장(한국어 후기) · 1층 카운터석 · 영어 표기 메뉴",
+  "src": [
+   "https://www.oden-akadama.com/pages/5/",
+   "http://japankuru.com/ko/food/e1789/"
+  ]
+ },
+ "箔一 東山店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "おでん居酒屋 三幸 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "예약은 3명부터 · 토요일 3시간 대기 후기",
+  "src": [
+   "https://rurubu.jp/andmore/spot/80016661",
+   "https://gall.dcinside.com/mgallery/board/view/?id=nokanto&no=122846"
+  ]
+ },
+ "季節料理・おでん 黒百合": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "예약 가능",
+  "src": [
+   "https://www.100bangai.co.jp/shop/detail.php?id=346"
+  ]
+ },
+ "不室屋カフェ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "미확인",
+  "src": [
+   "https://www.100bangai.co.jp/shop/detail.php?id=391"
+  ]
+ },
+ "魚菜屋": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "예약 가능",
+  "src": [
+   "https://www.100bangai.co.jp/shop/detail.php?id=345"
+  ]
+ },
+ "ターバンカレー 総本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "대부분 카운터석",
+  "src": [
+   "https://www.turbancurry.com/"
+  ]
+ },
+ "カレーのチャンピオン 野々市本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "현금·카드·터치·QR(일부 브랜드 제외)",
+  "src": [
+   "https://chancurry.com/shoplist/nonoichihonten/"
+  ]
+ },
+ "レストラン 自由軒": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "近江町食堂": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kanazawa-kankoukyoukai.or.jp/gourmet/detail_20004.html"
+  ]
+ },
+ "能加万菜 市場屋 近江町総本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kanazawa-kankoukyoukai.or.jp/gourmet/detail_50850.html"
+  ]
+ },
+ "地酒と手造り料理 八兆屋 駅の蔵": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터석 혼술 환영 안내",
+  "src": [
+   "https://www.kanazawa-kankoukyoukai.or.jp/gourmet/detail_20010.html"
+  ]
+ },
+ "金澤玉寿司 総本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터석 있음 · 개별실 있음",
+  "src": [
+   "https://www.kanazawa-kankoukyoukai.or.jp/gourmet/detail_50241.html"
+  ]
+ },
+ "森八 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "一笑": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "時雨亭": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ }
+}

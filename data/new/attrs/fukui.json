@@ -1,0 +1,126 @@
+{
+ "海の幸食処えちぜん": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "현금·카드·PayPay · 평일은 게 요리만 예약",
+  "src": [
+   "https://kani-echizen.jp/"
+  ]
+ },
+ "蟹かに亭": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "15:00 이후 예약제 · 게 예약 접수 중",
+  "src": [
+   "https://kanikanitei.com/"
+  ]
+ },
+ "らでん": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터석·1인 이용 안내 · 코스는 완전 예약제",
+  "src": [
+   "https://fukui-raden.jp/",
+   "https://www.fuku-e.com/fukutabi/detail_621.html"
+  ]
+ },
+ "石うす挽き手うちそば処 きょうや": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "현재 점심·저녁 모두 예약 안 받음",
+  "src": [
+   "https://kyouya-soba.com/"
+  ]
+ },
+ "蕎麦 やすたけ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "주말·공휴일 점심 예약 불가, 그 외 예약 가능",
+  "src": [
+   "https://soba-yasutake.com/index.html/"
+  ]
+ },
+ "あみだそば 福の井": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "2024년 3월부터 예약 중단 · 카운터 17석",
+  "src": [
+   "https://www.amidasoba.com/info_fukunoi"
+  ]
+ },
+ "そば処 一福": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "ヨーロッパ軒 総本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "やまに水産": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전화 예약·문의 가능",
+  "src": [
+   "https://yamanisuisan.com/toujinbou/"
+  ]
+ },
+ "Saba*Cafe": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "겨울철 휴업 있음",
+  "src": []
+ },
+ "あわら温泉屋台村 湯けむり横丁": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "가게당 9석 정도의 포장마차",
+  "src": []
+ },
+ "永平寺そば亭 一休": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "やきとりの名門 秋吉 福井片町店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "미확인",
+  "src": [
+   "https://fuku-iro.jp/gourmet/detail_10632.html"
+  ]
+ },
+ "福井市観光物産館 福福茶屋": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ }
+}

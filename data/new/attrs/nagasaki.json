@@ -1,0 +1,98 @@
+{
+ "松翁軒 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불필요",
+  "solo": "미확인",
+  "note": "카스텔라 판매점, 2층 찻집 세비야 병설",
+  "src": [
+   "https://www.navitime.co.jp/poi?spot=02301-1600121",
+   "https://shooken.com/sevilla/"
+  ]
+ },
+ "だるま": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "현금·QR결제 가능(관광협회)",
+  "src": [
+   "https://www.at-nagasaki.jp/gourmet/shop/6168/index.html"
+  ]
+ },
+ "茶房 泰安洋行": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "2019년부터 좌석 예약 중단, 카운터 6석",
+  "src": [
+   "https://www.at-nagasaki.jp/gourmet/shop/5897/index.html",
+   "http://sabo.taianyoko.com/news/"
+  ]
+ },
+ "台湾料理 老李 中華街ちゃんぽん店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "현금·카드·전자머니 가능",
+  "src": [
+   "https://www.at-nagasaki.jp/gourmet/shop/990/index.html"
+  ]
+ },
+ "姫松屋": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "결제 출처 상충. 예약은 단체만, 1층 카운터 8석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000113094/",
+   "https://www.himematsuya.jp/"
+  ]
+ },
+ "CAFE ULIULI": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "관광협회 결제수단 '현금'만 표기",
+  "src": [
+   "https://www.at-nagasaki.jp/gourmet/shop/4862/index.html"
+  ]
+ },
+ "COUCH PIZZA": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불필요",
+  "solo": "미확인",
+  "note": "조각 피자, 카운터 주문·선결제, 15석",
+  "src": [
+   "https://www.at-nagasaki.jp/gourmet/shop/5619/index.html",
+   "https://hellohellohello.blog.jp/archives/26320933.html"
+  ]
+ },
+ "朝日食堂": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "카드·전자머니 불가, 카운터석 없음",
+  "src": [
+   "https://www.hotpepper.jp/strJ000575554/",
+   "https://retty.me/area/PRE42/ARE507/SUB50702/100000654897/"
+  ]
+ },
+ "居酒屋祐ちゃん": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "철판 이자카야, 카운터석 추천(현지인 단골)",
+  "src": [
+   "https://tabi-labo.com/290958/local-nagasaki-unzen-eat-and-furo",
+   "https://www.ekiten.jp/shop_2031473/"
+  ]
+ }
+}

@@ -1,0 +1,152 @@
+{
+  "Kagerou Cafe": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "바다가 보이는 테라스석",
+    "src": [
+      "https://fukubishi.co.jp/kagerou_cafe/"
+    ]
+  },
+  "総本家めはりや": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "14:30~17:00은 테이크아웃만",
+    "src": [
+      "https://www.shinguu.jp/spots/detail/C0078.html"
+    ]
+  },
+  "まぐろ三昧那智": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "영어 메뉴 있음, 개별실 있음",
+    "src": [
+      "https://nachikan.jp/restaurant/2739/"
+    ]
+  },
+  "生まぐろ丼専門店 むろ丸": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "현금·카드·전자머니·QR, 영어 대응·번역기, 예약 가능",
+    "src": [
+      "https://nachikan.jp/restaurant/9249/"
+    ]
+  },
+  "ほんまもんまぐろ丼の店 山賀": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "영어 메뉴 있음",
+    "src": [
+      "https://nachikan.jp/restaurant/2713/"
+    ]
+  },
+  "ハーバー食堂 日の出丸": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "현금·PayPay, 예약 가능",
+    "src": [
+      "https://nachikan.jp/restaurant/4380/"
+    ]
+  },
+  "まぐろ料理 ますだや": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "JCB·VISA·AMEX, 영어 메뉴, 예약 가능",
+    "src": [
+      "https://nachikan.jp/restaurant/2725/"
+    ]
+  },
+  "まぐろお食事 竹原": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터석만, 영어 메뉴 있음",
+    "src": [
+      "https://nachikan.jp/restaurant/2730/"
+    ]
+  },
+  "お食事処 桂城": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "영어 메뉴, 예약 가능, 주말 참치 해체쇼",
+    "src": [
+      "https://nachikan.jp/restaurant/2864/"
+    ]
+  },
+  "八雲鮨": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터석, 영어 메뉴 있음",
+    "src": [
+      "https://nachikan.jp/restaurant/2873/"
+    ]
+  },
+  "市場ごはんしげ": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "영어 메뉴 있음",
+    "src": [
+      "https://nachikan.jp/restaurant/2917/"
+    ]
+  },
+  "中華そば 速水": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "신용카드 불가·캐시리스 결제 가능, 영·중 메뉴",
+    "src": [
+      "https://www.shinguu.jp/spots/detail/C0049.html"
+    ]
+  },
+  "かあちゃんの店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "신용카드 불가",
+    "src": [
+      "https://www.shinguu.jp/spots/detail/C0063.html"
+    ]
+  },
+  "東宝茶屋": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "신용카드 불가",
+    "src": [
+      "https://www.shinguu.jp/spots/detail/C0051.html"
+    ]
+  },
+  "いろは寿司": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "영어 메뉴, 예약 가능",
+    "src": [
+      "https://nachikan.jp/restaurant/2732/"
+    ]
+  }
+}

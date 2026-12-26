@@ -1,0 +1,163 @@
+{
+ "あつた蓬莱軒 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "예약은 문의 페이지 안내, 180석",
+  "src": [
+   "https://www.houraiken.com/honten/access.html",
+   "https://www.nagoya-info.jp/gourmet/detail/13/"
+  ]
+ },
+ "矢場とん 矢場町本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "공식상 예약 가능, 대기시간 표시",
+  "src": [
+   "https://www.yabaton.com/stores/yabacho-honten"
+  ]
+ },
+ "世界の山ちゃん 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "PayPay·교통계 가능, 카운터 12석 1인 환영",
+  "src": [
+   "https://www.yamachan.co.jp/shop/aichi/honten.php"
+  ]
+ },
+ "スパゲッティハウス ヨコイ 住吉本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.nagoya-info.jp/gourmet/detail/10/"
+  ]
+ },
+ "味仙 今池本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "山本屋総本家 本家": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "rurubu 1인 추천 태그",
+  "src": [
+   "https://rurubu.jp/andmore/spot/80023617"
+  ]
+ },
+ "まるや本店 JR名古屋駅店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "예약 불가, 1인용 카운터석, 한국어 사이트 있음",
+  "src": [
+   "https://www.maruya-honten.com/shop/nagoya-jrmeieki/"
+  ]
+ },
+ "モーニング喫茶リヨン": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "rurubu 1인 추천 태그",
+  "src": [
+   "https://rurubu.jp/andmore/spot/80023482"
+  ]
+ },
+ "名代きしめん 住よし 新幹線上りホーム店": {
+  "koMenu": "미확인",
+  "payment": "간편결제 확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "현금·교통계 IC, 서서 먹는 가게",
+  "src": [
+   "https://chatora-na-kakaricyou.com/sumiyoshi/",
+   "https://rurubu.jp/andmore/spot/80023436"
+  ]
+ },
+ "大甚本店": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카드·전자머니 불가, 1인 술손님 환영, 전화 예약",
+  "src": [
+   "https://www.daijin1907.com/",
+   "https://note.com/neetlsnomihoudai/n/nb232708648fd"
+  ]
+ },
+ "宮鍵": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "구루나비 넷 예약 창구 있음",
+  "src": [
+   "https://r.gnavi.co.jp/1xbs5wh40000/"
+  ]
+ },
+ "洋菓子・喫茶ボンボン": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "88석 모두 4인 테이블",
+  "src": [
+   "https://cake-bonbon.com/contents1.html"
+  ]
+ },
+ "喫茶マウンテン": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "めいふつ天むす 千寿本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "鈴波 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "좌석 예약 불가, rurubu 1인 추천 태그",
+  "src": [
+   "https://www.suzunami.co.jp/shop.html",
+   "https://rurubu.jp/andmore/spot/80023548"
+  ]
+ },
+ "まるは食堂旅館 南知多豊浜本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "400석·좌식석, 구루나비 넷 예약 창구",
+  "src": [
+   "https://r.gnavi.co.jp/1zr60xbv0000/"
+  ]
+ },
+ "コンパル 大須本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ }
+}

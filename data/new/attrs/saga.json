@@ -1,0 +1,160 @@
+{
+ "河太郎 呼子店": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "공식: 예약 기본 불가, 현금만(카드 불가)",
+  "src": [
+   "https://www.kawataro.jp/yobuko/index.html"
+  ]
+ },
+ "佐賀牛レストラン 季楽 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "권장",
+  "solo": "보통",
+  "note": "철판 카운터 코스는 예약 권장, 일본 휴대폰 번호 필요",
+  "src": [
+   "https://www.hotpepper.jp/strJ000571184/",
+   "http://kira.saga-ja.jp/news/"
+  ]
+ },
+ "宗庵よこ長": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "공식: 각종 카드·전자결제 가능. 주말 1시간 이상 대기",
+  "src": [
+   "https://yococho.com/",
+   "https://tabihime.com/restaurant/soan-yokocho/"
+  ]
+ },
+ "村岡総本舗 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불필요",
+  "solo": "미확인",
+  "note": "양갱 판매점, 카드·교통IC 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ000948065/"
+  ]
+ },
+ "井手ちゃんぽん 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 20석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000651474/"
+  ]
+ },
+ "海鮮料理 漁師村": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "공식: 예약 없이 명부 기입 순(10:30~)",
+  "src": [
+   "https://www.ryoushi-mura.com/",
+   "https://www.hotpepper.jp/strJ000630241/"
+  ]
+ },
+ "喜久屋": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "불필요",
+  "solo": "미확인",
+  "note": "카드·전자머니·QR 불가(타베로그)",
+  "src": [
+   "https://tabelog.com/saga/A4101/A410103/41000344/dtlrvwlst/B467447756/?type=0"
+  ]
+ },
+ "みつせ鶏本舗 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 8석",
+  "src": [
+   "https://www.hotpepper.jp/strJ001090529/"
+  ]
+ },
+ "中尾まんじゅう店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불필요",
+  "solo": "미확인",
+  "note": "신용카드 불명, 현금·PayPay·au PAY·d払い 가능",
+  "src": [
+   "https://nakaomanjyu.com/"
+  ]
+ },
+ "旬の活魚 もめん": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "권장",
+  "solo": "좋음",
+  "note": "카운터 안 활어 수조, 전화 예약 권장",
+  "src": [
+   "https://jinroku-hotel.kujira-yobuko.com/foods/%E6%97%AC%E3%81%AE%E6%B4%BB%E9%AD%9A-%E3%82%82%E3%82%81%E3%82%93/",
+   "https://www.asobo-saga.jp/gourmets/search/detail/1880e87e-fe1a-4533-9190-5d9494dd38a1"
+  ]
+ },
+ "百と十vesper": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "디너는 예약 필수, 점심은 정보 없음",
+  "src": [
+   "https://hyaku-to-juu.com/vesper.html",
+   "https://hyaku-to-juu.com/"
+  ]
+ },
+ "佐賀ラーメン いちげん。": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "식권기, 카운터석 있음",
+  "src": [
+   "https://matcha-jp.com/jp/place-master/14094",
+   "https://ramen-muscle.com/77271.html/"
+  ]
+ },
+ "後楽園本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "PayPay 가능, 카운터·테이블·좌식",
+  "src": [
+   "https://www.hotpepper.jp/strJ000571948/"
+  ]
+ },
+ "来久軒": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "주방 앞 카운터석",
+  "src": [
+   "https://r.gnavi.co.jp/jhysbs940000/",
+   "https://autoreserve.com/ja/restaurants/v6rP5Xrrzuf1EqiCJiEb"
+  ]
+ },
+ "竜里": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "식권기, 카운터 2석 여부 출처 상충",
+  "src": [
+   "https://tabelog.com/en/saga/A4102/A410201/41006113/",
+   "https://ramendb.supleks.jp/s/99247.html"
+  ]
+ }
+}

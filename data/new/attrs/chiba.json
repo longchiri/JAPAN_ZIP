@@ -1,0 +1,181 @@
+{
+ "川豊本店": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "카드·전자머니 불가, PayPay 가능. 영어 메뉴 있음, 카운터 없음",
+  "src": [
+   "https://www.hotpepper.jp/strJ000102843/"
+  ]
+ },
+ "なごみの米屋 總本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전자머니·QR 가능",
+  "src": [
+   "http://www.nrtk.jp/mypage/00031.html",
+   "https://www.hotpepper.jp/strJ000841773/"
+  ]
+ },
+ "元祖勝浦式担々麺 江ざわ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "レストランこだま": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://useak8m.com/entry/2024/12/04/000354"
+  ]
+ },
+ "いなえ": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "카드는 AMEX만, 전자머니·QR 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ001073452/"
+  ]
+ },
+ "銚子市漁協直営 万祝": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "古民家レストラン・棚田カフェ ごんべい": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "梅乃家": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "카드·전자머니·QR 불가, 카운터 없이 테이블 합석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000248047/",
+   "https://useak8m.com/entry/ramen/2512/umenoya"
+  ]
+ },
+ "八平の食堂": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카드·전자머니·QR 불가, 카운터 3석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000201547/"
+  ]
+ },
+ "大衆中華 ホサナ": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "예약 불가 선착순(단체 연회만 예약), 1인 손님 환영",
+  "src": [
+   "https://www.gltjp.com/ja/directory/item/17915/",
+   "https://www.hosanashop-gaura.com/"
+  ]
+ },
+ "華蓮": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "さすけ食堂": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "예약 안 받음, 도착순 안내",
+  "src": [
+   "https://maruchiba.jp/gourmet/feature/detail_301.html"
+  ]
+ },
+ "保田漁協ばんや 本館": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "QR 가능. 코스는 5명 이상 예약제",
+  "src": [
+   "https://hatrip-blog.me/hotagyokyo-banya-kyonan/",
+   "https://banya-grp.jp/eat/main_building/"
+  ]
+ },
+ "喫茶ブーケ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "珈琲屋からす": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "현금만, 20세 미만 입장 불가(흡연 가능 매장)",
+  "src": [
+   "https://maruchiba.jp/gourmet/feature/detail_289.html"
+  ]
+ },
+ "麻生珈琲店 市川本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "珈琲館サルビア本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "喫茶モナリザ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전석 흡연 가능",
+  "src": [
+   "https://maruchiba.jp/gourmet/feature/detail_289.html"
+  ]
+ },
+ "コーヒーヒヨシ": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "현금만, 카운터석 있음",
+  "src": [
+   "https://maruchiba.jp/gourmet/feature/detail_289.html"
+  ]
+ },
+ "喫茶さくら": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ }
+}

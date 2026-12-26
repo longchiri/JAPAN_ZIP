@@ -1,0 +1,203 @@
+{
+  "新見千屋温泉 いぶきの里": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.okayama-japan.jp/ko/27933"
+    ]
+  },
+  "くらしき桃子 倉敷本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://kurashikimomoko.jp/shop/",
+      "https://www.okayama-kanko.jp/feature/kurashiki-bikan-historical-quarter"
+    ]
+  },
+  "有鄰庵": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "한국어 가능 스태프 소개 있음(메뉴는 미확인)",
+    "src": [
+      "https://yuurin-an.jp/cafe/",
+      "https://www.okayama-kanko.jp/okatabi/detail_1766.html"
+    ]
+  },
+  "町家喫茶 三宅商店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "전화 예약·문의 가능",
+    "src": [
+      "https://miyakeshouten.com/time/"
+    ]
+  },
+  "倉敷珈琲館": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "카드·교통IC·PayPay 등 가능",
+    "src": [
+      "https://kura-coffeekan.sakura.ne.jp/coffeekan/"
+    ]
+  },
+  "倉敷うどん ぶっかけ庵 ふるいち": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://bukkake-an.com/",
+      "https://www.okayama-kanko.jp/gourmet/detail_10260.html"
+    ]
+  },
+  "カツ丼 野村": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.okayama-kanko.jp/gourmet/detail_14346.html",
+      "https://www.okayama-kanko.jp/gourmet/detail_10225.html"
+    ]
+  },
+  "烏城珈琲店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://ujo-coffee.com/",
+      "https://www.okayama-kanko.jp/gourmet/detail_11953.html"
+    ]
+  },
+  "福寿司": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "후기상 점심·저녁 예약 가능, 개별실 있음",
+    "src": [
+      "https://www.okayama-kanko.jp/okatabi/detail_1619.html"
+    ]
+  },
+  "肉のほそだ": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.okayama-kanko.jp/okatabi/detail_1619.html"
+    ]
+  },
+  "べんがら酒場": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터석 있음",
+    "src": [
+      "https://www.okayama-kanko.jp/okatabi/detail_1619.html"
+    ]
+  },
+  "和牛焼肉 岡山そだち": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.okayama-kanko.jp/okatabi/detail_1619.html"
+    ]
+  },
+  "大衆食堂 旭軒": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.okayama-kanko.jp/okatabi/detail_1908.html"
+    ]
+  },
+  "お好み焼き みっちゃん": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.okayama-kanko.jp/okatabi/detail_1908.html"
+    ]
+  },
+  "たこ焼き たこ福": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.okayama-kanko.jp/okatabi/detail_1908.html"
+    ]
+  },
+  "手打ちうどん おおにし": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.okayama-kanko.jp/okatabi/detail_1766.html"
+    ]
+  },
+  "常衛門食堂": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "1일 50식 한정",
+    "src": [
+      "https://www.okayama-kanko.jp/okatabi/detail_1766.html"
+    ]
+  },
+  "倉敷サラダ＆カフェ長屋門珈琲店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "후기상 혼자 가기 편함(공식 안내 아님)",
+    "src": [
+      "https://www.okayama-kanko.jp/okatabi/detail_1766.html"
+    ]
+  },
+  "名代とんかつ かっぱ": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.okayama-kanko.jp/okatabi/detail_1766.html"
+    ]
+  },
+  "みそかつ 梅の木": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.okayama-kanko.jp/okatabi/detail_1766.html"
+    ]
+  },
+  "せんべや": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.okayama-kanko.jp/okatabi/detail_1766.html"
+    ]
+  }
+}

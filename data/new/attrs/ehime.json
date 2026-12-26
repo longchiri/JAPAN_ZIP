@@ -1,0 +1,130 @@
+{
+  "母恵夢スイーツパーク": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://matsuyama-sightseeing.com/spot/160-2/",
+      "https://www.poeme.co.jp/sweetspark/"
+    ]
+  },
+  "どらもみじ レッド 湯月町": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://matsuyama-sightseeing.com/topics/dogogourmet/"
+    ]
+  },
+  "havre de paix アーブル ドゥ ペ": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "필수",
+    "solo": "좋음",
+    "note": "디너 완전예약제·점심 예약 우선, 1인 환영",
+    "src": [
+      "https://matsuyama-sightseeing.com/topics/dogogourmet/"
+    ]
+  },
+  "10FACTORY 道後店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.dogo.or.jp/buy/10factory/"
+    ]
+  },
+  "鍋焼うどん ことり": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "음식 나오면 현금 선불(한국어 여행 기사)",
+    "src": [
+      "https://triple.guide/articles/fb78699e-beda-4b45-88a0-415ef96f4ef4"
+    ]
+  },
+  "鍋焼うどん アサヒ": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "현금 결제(한국어 여행 기사)",
+    "src": [
+      "https://triple.guide/articles/fb78699e-beda-4b45-88a0-415ef96f4ef4"
+    ]
+  },
+  "松山鯛めし 秋嘉 本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "불가",
+    "solo": "좋음",
+    "note": "예약 안 받음·카운터 6석, 영·중 메뉴 있음",
+    "src": [
+      "https://w-harmony.jp/shop/akiyoshi/"
+    ]
+  },
+  "元祖 宇和島鯛めし 丸水 本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "불가",
+    "solo": "좋음",
+    "note": "예약 안 받음·카운터석, 한국어 안내문 언급",
+    "src": [
+      "https://w-harmony.jp/shop/gansui-honten/",
+      "https://triple.guide/articles/fb78699e-beda-4b45-88a0-415ef96f4ef4"
+    ]
+  },
+  "郷土料理 五志喜": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "권장",
+    "solo": "미확인",
+    "note": "교통IC·PayPay도 가능, 영어 메뉴 있음",
+    "src": [
+      "https://r.gnavi.co.jp/ey24wp9v0000/",
+      "https://triple.guide/articles/fb78699e-beda-4b45-88a0-415ef96f4ef4"
+    ]
+  },
+  "白楽天 今治本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "1인도 카운터 식사 가능",
+    "src": [
+      "https://miton-imabari.jp/hakurakuten/"
+    ]
+  },
+  "丸山ちゃんぽん": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://yawatahama-kankou.com/%E4%B8%B8%E5%B1%B1%E3%81%A1%E3%82%83%E3%82%93%E3%81%BD%E3%82%93/"
+    ]
+  },
+  "ちゃんぽん亭イーグル": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://yawatahama-kankou.com/%E3%81%A1%E3%82%83%E3%82%93%E3%81%BD%E3%82%93%E4%BA%AD%E3%82%A4%E3%83%BC%E3%82%B0%E3%83%AB/"
+    ]
+  },
+  "夢の家 本店": {
+    "koMenu": "있음",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "한·영·중 메뉴, 카운터석, 예약 가능",
+    "src": [
+      "https://r.gnavi.co.jp/83v3khus0000/"
+    ]
+  }
+}

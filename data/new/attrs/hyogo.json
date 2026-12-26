@@ -1,0 +1,173 @@
+{
+  "ステーキ みその 神戸本店": {
+    "koMenu": "있음",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "보통",
+    "note": "영·중·한 메뉴, 전화 예약, 빈자리 있으면 당일 입장, 테이블별 셰프",
+    "src": [
+      "https://misono.org/shop/kobe/"
+    ]
+  },
+  "ステーキランド 神戸館": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "전화·EPARK 예약 가능",
+    "src": [
+      "https://steakland-kobe.jp/"
+    ]
+  },
+  "モーリヤ 本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.mouriya.co.jp/"
+    ]
+  },
+  "竹中肉店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "이트인 공간 있음(10~17시)",
+    "src": [
+      "https://www.feel-kobe.jp/column/arima-onsen-gourmet/"
+    ]
+  },
+  "湯の花堂本舗 太閤通り店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.feel-kobe.jp/column/arima-onsen-gourmet/"
+    ]
+  },
+  "arima gelateria Stagione": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.feel-kobe.jp/column/arima-onsen-gourmet/"
+    ]
+  },
+  "三ツ森 和菓子工坊ありま店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.feel-kobe.jp/column/arima-onsen-gourmet/"
+    ]
+  },
+  "元町ケーキ 本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.motomachicake.com/"
+    ]
+  },
+  "えきそば 姫路駅": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.maneki-co.com/"
+    ]
+  },
+  "道の駅うずしお": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "2025.9 리뉴얼 휴업 후 재개 예정이었음",
+    "src": [
+      "https://www.hyogo-tourism.jp/ko/spot/detail_1076.html"
+    ]
+  },
+  "グリル一平 新開地本店": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카드·전자머니·QR 불가, 카운터 4석",
+    "src": [
+      "https://www.hotpepper.jp/strJ000110074/"
+    ]
+  },
+  "ビゴの店 芦屋本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.bigot.co.jp/"
+    ]
+  },
+  "丸高 市場食堂": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.feel-kobe.jp/column/kobe_fishing_port_gourmet/"
+    ]
+  },
+  "神戸中央卸売市場 東部市場 食堂": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "셀프서비스 시장 식당",
+    "src": [
+      "https://www.feel-kobe.jp/column/kobe_fishing_port_gourmet/"
+    ]
+  },
+  "にしむら珈琲店 中山手本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "VISA·JCB·전자머니·QR 가능, 164석",
+    "src": [
+      "https://www.hotpepper.jp/strJ000481020/"
+    ]
+  },
+  "四興樓": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "이트인은 1접시(2개)부터, 예약 있음",
+    "src": [
+      "https://www.kobebutaman-summit.com/shop/shikohroh.html"
+    ]
+  },
+  "喫茶エデン": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "보통",
+    "note": "휴업 중 안내 있음(폐점 가능성), 4인 테이블 24석",
+    "src": [
+      "https://shinkaichi.or.jp/gotoshinkaichi/eden/"
+    ]
+  },
+  "揖保乃糸 そうめんの里 庵": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.hyogo-tourism.jp/ko/spot/detail_1039.html"
+    ]
+  }
+}

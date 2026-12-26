@@ -1,0 +1,110 @@
+{
+  "ふくの関 カモンワーフ店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.fukunoseki.com/kamonwharf/"
+    ]
+  },
+  "ふく料理と日本料理 平家茶屋": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "권장",
+    "solo": "미확인",
+    "note": "주말·공휴일 예약 손님만 받는 날 있음",
+    "src": [
+      "https://www.heiketyaya.com/"
+    ]
+  },
+  "瓦そば本店 お多福": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "예약 불가, 당일 방문",
+    "src": [
+      "https://www.kgh-otafuku.co.jp/otafuku/"
+    ]
+  },
+  "狐の足あと": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불필요",
+    "solo": "미확인",
+    "src": [
+      "https://yamaguchi-tourism.jp/spot/detail_17666.html"
+    ]
+  },
+  "AKAMA布久亭": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "1층 1인 손님 환영, 웹·전화 예약 가능",
+    "src": [
+      "https://fuku-tei.jp/restaurant/"
+    ]
+  },
+  "割烹千代": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터 9석, 예약은 코스 선택 필수",
+    "src": [
+      "http://chiyo.in/top/"
+    ]
+  },
+  "瓦そば柳屋 長門湯本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "좌석 예약 불가",
+    "src": [
+      "https://www.kawarasoba.co.jp/tenpo"
+    ]
+  },
+  "瓦そば柳屋 山口 一の坂川店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "좌석 예약 불가",
+    "src": [
+      "https://www.kawarasoba.co.jp/tenpo"
+    ]
+  },
+  "割烹 福助": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "보통",
+    "note": "전 객실 개별실, 전화 예약",
+    "src": [
+      "https://fukusuke-yamaguchi.com/"
+    ]
+  },
+  "呑兵衛": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "전화 예약 가능",
+    "src": [
+      "https://www.nonbay.co.jp/"
+    ]
+  },
+  "みの幸": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카드는 저녁만, PayPay 가능, 1층 카운터",
+    "src": [
+      "https://minokou.info/"
+    ]
+  }
+}

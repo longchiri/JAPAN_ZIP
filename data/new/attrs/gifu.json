@@ -1,0 +1,95 @@
+{
+ "飛騨牛ステーキ専門店 キッチン飛騨": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전화·웹 예약 창구 있음",
+  "src": [
+   "http://www.kitchenhida.com/",
+   "https://visitgifu.com/ko/see-do/hida-beef/"
+  ]
+ },
+ "豆天狗本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "관광협회 소개상 줄 서는 인기점",
+  "src": [
+   "https://www.hidatakayama.or.jp/eat/detail_3017.html"
+  ]
+ },
+ "甚五郎らーめん本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "麺屋しらかわ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "늘 줄 서는 가게, 수프 소진 시 종료",
+  "src": [
+   "https://www.hidatakayama.or.jp/eat/detail_3118.html"
+  ]
+ },
+ "民芸食事 寿々や": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "테이블·좌식·호리고타쓰석",
+  "src": [
+   "https://www.hidatakayama.or.jp/eat/detail_3105.html"
+  ]
+ },
+ "名代手打そば 寿美久": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "手打ちそば 明郷": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "舩坂酒造店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "메뉴 일부 영어·중국어 병기(한국어 언급 없음)",
+  "src": [
+   "https://www.hidatakayama.or.jp/eat/detail_3022.html"
+  ]
+ },
+ "原田酒造場": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "稲豊園": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "イーグルコーヒー高山": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ }
+}

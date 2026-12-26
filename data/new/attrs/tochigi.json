@@ -1,0 +1,92 @@
+{
+ "宇都宮みんみん 本店": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "핫페퍼 기준 카드·전자머니·QR 불가, 카운터 없음",
+  "src": [
+   "https://www.hotpepper.jp/strJ000102295/"
+  ]
+ },
+ "来らっせ 本店": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "카드 불가, au PAY 가능. 좌석은 당일 LINE 정리권",
+  "src": [
+   "https://www.hotpepper.jp/strJ000102335/"
+  ]
+ },
+ "香蘭 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "悟空 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "핫페퍼는 현금만(갱신 시점 불명), 카운터 7석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000980080/"
+  ]
+ },
+ "和の中": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "味噌と餃子の青源 パセオ店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "현금·카드·전자머니·QR(파세오 공식)",
+  "src": [
+   "https://www.utsunomiya-sk.com/paseo/shop/detail/472",
+   "https://www.hotpepper.jp/strJ000745630/"
+  ]
+ },
+ "正嗣 簗瀬店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "チーズガーデン 那須本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "龍頭之茶屋": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "카드·전자머니·QR 불가, 폭포 보이는 카운터석",
+  "src": [
+   "https://www.gltjp.com/en/directory/item/15241/",
+   "https://www.hotpepper.jp/strJ000321225/"
+  ]
+ },
+ "日光八木澤ファーム（農村レストラン百笑）": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "신용카드 불가",
+  "src": [
+   "https://www.nikko-kankou.org/spot/1560"
+  ]
+ }
+}

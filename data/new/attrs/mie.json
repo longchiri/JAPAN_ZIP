@@ -1,0 +1,147 @@
+{
+ "赤福 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "豚捨 おかげ横丁店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "ふくすけ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "すし久": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "伊勢角屋麦酒 内宮前店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "和田金": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "牛銀本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "海女小屋 はちまんかまど": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "필수",
+  "solo": "미확인",
+  "note": "완전 예약제",
+  "src": [
+   "https://www.kankomie.or.jp/spot/18442"
+  ]
+ },
+ "二軒茶屋餅角屋本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "洋食屋牛銀": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "はまぐりプラザ 食堂はまかぜ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "はし家": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "늘 줄 서는 인기점",
+  "src": [
+   "https://tsukanko.jp/spot/s482/"
+  ]
+ },
+ "炭火焼うなぎ 東山物産": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "道の駅 熊野・花の窟 お綱茶屋": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "まつもとの来来憲": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "1인용 카운터석 있음",
+  "src": [
+   "https://matumoto-rairaiken.com/information"
+  ]
+ },
+ "新玉亭": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "rurubu 1인 추천 태그",
+  "src": [
+   "https://rurubu.jp/andmore/spot/80024443",
+   "https://shintamatei.co.jp/guide/"
+  ]
+ },
+ "蛤料理 日の出": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "필수",
+  "solo": "미확인",
+  "note": "저녁 완전 예약제(2인~, 전화만)",
+  "src": [
+   "https://ishi98.wixsite.com/hinode987"
+  ]
+ },
+ "元祖伊賀肉 金谷 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "전자머니 불가, 카운터 없음, 넷 예약 가능",
+  "src": [
+   "https://gansoiganiku-kanaya.owst.jp/"
+  ]
+ }
+}

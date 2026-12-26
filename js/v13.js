@@ -75,7 +75,7 @@ const CATS=[
  ['spot','⛩️ 관광·온천',['o','m','h','a'],['볼거리·체험']]
 ];
 const CUR_FAV_KEY='japan-atlas-faves';
-const F={index:null,indexErr:'',region:'',pref:'',city:'',ward:'',cat:'all',kind:'',cuisine:'',kw:'',food:'',lt:'',awType:'',shownAw:9,aud:'',hours:false,open:false,nochain:false,sort:'name',
+const F={index:null,indexErr:'',region:'',pref:'',city:'',ward:'',cat:'all',kind:'',cuisine:'',kw:'',food:'',lt:'',awType:'',shownAw:9,aud:'',kom:false,card:false,solo:false,hours:false,open:false,nochain:false,sort:'name',
   fav:false,curArea:'',showAllCities:false,cityFilter:'',filtersOpen:false,doc:null,docs:new Map(),osm:[],cur:[],curNote:'',shownOsm:40,shownCur:6,user:null,map:null,cluster:null,mapOn:false,places:null};
 const regionOf=p=>Object.keys(REGIONS).find(r=>REGIONS[r].includes(p))||'';
 const curFavs=()=>new Set(store.get(CUR_FAV_KEY,[]));
@@ -98,7 +98,7 @@ function fzShell(){
       <div class="control"><label for="fzKind">세부 종류</label><select id="fzKind"></select></div>
       <div class="control"><label for="fzAud">누가 자주 가나요?</label><select id="fzAud"><option value="">모두 보기</option><option value="한국인 인기">🇰🇷 한국인이 자주 가는 곳</option><option value="현지 단골">🏠 현지인이 주로 가는 곳</option></select></div>
       <div class="control"><label for="fzSort">정렬</label><select id="fzSort"><option value="name">이름순</option><option value="dist">내 위치에서 가까운 순</option><option value="city">시정촌순</option></select></div>
-      <div class="fz-checks"><label><input type="checkbox" id="fzHours"> 🕒 영업시간 정보 있는 곳만</label><label><input type="checkbox" id="fzOpen"> 🟢 지금 영업 중 (일본시간·추정)</label><label><input type="checkbox" id="fzNoChain"> 🏮 체인점 빼고 로컬 가게만</label></div>
+      <div class="fz-checks"><label><input type="checkbox" id="fzHours"> 🕒 영업시간 정보 있는 곳만</label><label><input type="checkbox" id="fzOpen"> 🟢 지금 영업 중 (일본시간·추정)</label><label><input type="checkbox" id="fzKom"> 🇰🇷 한국어 메뉴 (추천 장소)</label><label><input type="checkbox" id="fzCard"> 💳 카드 결제 (추천 장소)</label><label><input type="checkbox" id="fzSolo"> 🙋 혼밥 좋음 (추천 장소)</label><label><input type="checkbox" id="fzNoChain"> 🏮 체인점 빼고 로컬 가게만</label></div>
       <button class="btn" id="fzFilterReset" type="button">필터 초기화</button>
     </div>
     <div class="fz-actions"><button class="btn dark" id="fzNear" type="button">📍 내 위치 근처</button><button class="btn" id="fzMapBtn" type="button">🗺️ 지도</button><button class="btn" id="fzFavBtn" type="button">★ 저장한 곳</button><a class="btn" id="fzG" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps">구글 지도에서 더 찾기 ↗</a></div>
@@ -136,8 +136,8 @@ function fzShell(){
   $('fzKind').addEventListener('change',e=>{F.kind=e.target.value;refresh()});
   $('fzSort').addEventListener('change',e=>{F.sort=e.target.value;if(F.sort==='dist'&&!F.user)locate(false);else refresh()});
   $('fzAud').addEventListener('change',e=>{F.aud=e.target.value;refresh()});
-  [['fzHours','hours'],['fzOpen','open'],['fzNoChain','nochain']].forEach(([id,k])=>$(id).addEventListener('change',e=>{F[k]=e.target.checked;refresh()}));
-  $('fzFilterReset').addEventListener('click',()=>{Object.assign(F,{cuisine:'',kind:'',aud:'',hours:false,open:false,nochain:false,sort:'name',kw:''});refresh()});
+  [['fzHours','hours'],['fzOpen','open'],['fzNoChain','nochain'],['fzKom','kom'],['fzCard','card'],['fzSolo','solo']].forEach(([id,k])=>$(id).addEventListener('change',e=>{F[k]=e.target.checked;refresh()}));
+  $('fzFilterReset').addEventListener('click',()=>{Object.assign(F,{cuisine:'',kind:'',aud:'',kom:false,card:false,solo:false,hours:false,open:false,nochain:false,sort:'name',kw:''});refresh()});
   $('fzActive').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;const k=b.dataset.clear;if(k==='kw')F.kw='';else if(k==='cuisine')F.cuisine='';else if(k==='kind')F.kind='';else if(k==='aud')F.aud='';else F[k]=false;refresh()});
   $('fzNear').addEventListener('click',()=>locate(true));
   $('fzMapBtn').addEventListener('click',toggleMap);
@@ -218,6 +218,8 @@ async function choosePref(ko,silent){
   if(!silent)refresh();
 }
 
+window.jzFindPref=ko=>{if(SLUG[ko])choosePref(ko)};
+
 /* ---------- 화면 갱신 ---------- */
 function refresh(){F.shownCur=6;F.shownOsm=40;F.shownAw=9;if(F.doc&&AW)matchAwards(F.doc);renderWhere();renderPicker();renderCats();renderFilters();renderFoodLT();compute();renderAw();renderCur();renderOsm();renderStatus();updateG();if(F.mapOn)drawMap()}
 const WARD_KO={"中央区":"주오구","北区":"기타구","東区":"히가시구","西区":"니시구","南区":"미나미구","中区":"나카구","緑区":"미도리구","港区":"미나토구","旭区":"아사히구","泉区":"이즈미구","鶴見区":"쓰루미구","青葉区":"아오바구","白石区":"시로이시구","豊平区":"도요히라구","厚別区":"아쓰베쓰구","手稲区":"데이네구","清田区":"기요타구","宮城野区":"미야기노구","若林区":"와카바야시구","太白区":"다이하쿠구","大宮区":"오미야구","見沼区":"미누마구","桜区":"사쿠라구","浦和区":"우라와구","岩槻区":"이와쓰키구","花見川区":"하나미가와구","稲毛区":"이나게구","若葉区":"와카바구","美浜区":"미하마구","神奈川区":"가나가와구","港南区":"고난구","保土ケ谷区":"호도가야구","磯子区":"이소고구","金沢区":"가나자와구","港北区":"고호쿠구","都筑区":"쓰즈키구","戸塚区":"도쓰카구","栄区":"사카에구","瀬谷区":"세야구","川崎区":"가와사키구","幸区":"사이와이구","中原区":"나카하라구","高津区":"다카쓰구","多摩区":"다마구","宮前区":"미야마에구","麻生区":"아사오구","江南区":"고난구","秋葉区":"아키하구","西蒲区":"니시칸구","葵区":"아오이구","駿河区":"스루가구","清水区":"시미즈구","浜名区":"하마나구","天竜区":"덴류구","千種区":"지쿠사구","中村区":"나카무라구","昭和区":"쇼와구","瑞穂区":"미즈호구","熱田区":"아쓰타구","中川区":"나카가와구","守山区":"모리야마구","名東区":"메이토구","天白区":"덴파쿠구","上京区":"가미교구","左京区":"사쿄구","中京区":"나카교구","東山区":"히가시야마구","山科区":"야마시나구","下京区":"시모교구","右京区":"우쿄구","西京区":"니시쿄구","伏見区":"후시미구","都島区":"미야코지마구","福島区":"후쿠시마구","此花区":"고노하나구","大正区":"다이쇼구","天王寺区":"덴노지구","浪速区":"나니와구","西淀川区":"니시요도가와구","東淀川区":"히가시요도가와구","東成区":"히가시나리구","生野区":"이쿠노구","城東区":"조토구","阿倍野区":"아베노구","住吉区":"스미요시구","東住吉区":"히가시스미요시구","西成区":"니시나리구","淀川区":"요도가와구","住之江区":"스미노에구","平野区":"히라노구","堺区":"사카이구","美原区":"미하라구","東灘区":"히가시나다구","灘区":"나다구","兵庫区":"효고구","長田区":"나가타구","須磨区":"스마구","垂水区":"다루미구","安佐南区":"아사미나미구","安佐北区":"아사키타구","安芸区":"아키구","佐伯区":"사에키구","門司区":"모지구","若松区":"와카마쓰구","戸畑区":"도바타구","小倉北区":"고쿠라키타구","小倉南区":"고쿠라미나미구","八幡東区":"야하타히가시구","八幡西区":"야하타니시구","博多区":"하카타구","城南区":"조난구","早良区":"사와라구"};
@@ -263,10 +265,10 @@ function renderFilters(){
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,80);
   if(F.cuisine&&!cnt[F.cuisine]&&F.doc)top.unshift([F.cuisine,0]);
   $('fzCuisine').innerHTML='<option value="">장르 전체</option>'+top.map(([c,n])=>`<option value="${esc(c)}">${esc(cuisineKo(c))}${n?' · '+fmt(n):''}</option>`).join('')+(F.cuisine&&!F.doc?`<option value="${esc(F.cuisine)}">${esc(cuisineKo(F.cuisine))}</option>`:'');
-  $('fzCuisine').value=F.cuisine;$('fzSort').value=F.sort;$('fzHours').checked=F.hours;$('fzOpen').checked=F.open;$('fzNoChain').checked=F.nochain;$('fzAud').value=F.aud;
+  $('fzCuisine').value=F.cuisine;$('fzSort').value=F.sort;$('fzHours').checked=F.hours;$('fzOpen').checked=F.open;$('fzNoChain').checked=F.nochain;$('fzKom').checked=F.kom;$('fzCard').checked=F.card;$('fzSolo').checked=F.solo;$('fzAud').value=F.aud;
   const act=[];
   if(F.kw)act.push(['kw','🔎 “'+F.kw+'”']);if(F.cuisine)act.push(['cuisine','🍜 '+cuisineKo(F.cuisine)]);if(F.kind)act.push(['kind',KIND[F.kind]]);if(F.aud)act.push(['aud',F.aud==='한국인 인기'?'🇰🇷 한국인이 자주 가는 곳':'🏠 현지인이 주로 가는 곳']);
-  if(F.hours)act.push(['hours','🕒 영업시간 있음']);if(F.open)act.push(['open','🟢 지금 영업 중']);if(F.nochain)act.push(['nochain','🏮 체인 제외']);
+  if(F.hours)act.push(['hours','🕒 영업시간 있음']);if(F.open)act.push(['open','🟢 지금 영업 중']);if(F.kom)act.push(['kom','🇰🇷 한국어 메뉴']);if(F.card)act.push(['card','💳 카드 결제']);if(F.solo)act.push(['solo','🙋 혼밥 좋음']);if(F.nochain)act.push(['nochain','🏮 체인 제외']);
   $('fzActive').innerHTML=act.map(([k,l])=>`<button type="button" class="fz-tag" data-clear="${k}">${esc(l)} ✕</button>`).join('');
   const n=act.length;$('fzFilterBtn').textContent='⚙️ 필터'+(n?' ('+n+')':'');
 }
@@ -294,7 +296,8 @@ function compute(){
   const text=p=>(p.name+' '+p.jp+' '+p.area+' '+p.sub+' '+p.genre+' '+p.menu+' '+p.desc).toLowerCase();
   if(F.kw)cur=cur.filter(p=>text(p).includes(F.kw));
   if(F.aud)cur=cur.filter(p=>p.audience===F.aud);
-  if(F.hours)cur=cur.filter(p=>p.hours);
+  if(F.hours)cur=cur.filter(p=>p.hours);if(F.open)cur=cur.filter(p=>JZWhen.openNow(p)===true);
+  if(F.kom)cur=cur.filter(p=>p.koMenu==='있음');if(F.card)cur=cur.filter(p=>p.payment==='카드 가능');if(F.solo)cur=cur.filter(p=>p.solo==='좋음');
   if(cuisineKw)cur=cur.filter(p=>text(p).includes(cuisineKw.toLowerCase()));
   if(F.food&&window.jzFoodCatsText)cur=cur.filter(p=>window.jzFoodCatsText(p.name+' '+p.jp+' '+p.sub+' '+p.menu+' '+p.genre).has(F.food));
   F.curNote='';
@@ -314,7 +317,7 @@ function curCard(p,favSet){
   return `<article class="v12-card fz-cur" data-cid="${esc(p.id)}" tabindex="0" title="누르면 상세 정보">
    <div class="v12-card-top"><span class="tag fz-star">⭐ 추천</span><span class="tag">${sym} ${esc(p.genre)} · ${esc(p.sub)}</span>${p.priceCheck!=='estimate'?'<span class="tag fz-verified">✓ 가격 확인</span>':''}${p.audience==='한국인 인기'?'<span class="tag">🇰🇷 한국인 인기</span>':p.audience==='현지 단골'?'<span class="tag">🏠 현지 단골</span>':''}</div>
    <h3>${esc(p.name)}</h3><div class="japan">${esc(p.jp)} · ${esc(p.pref)} / ${esc(p.area)}</div>
-   <p class="fz-desc">${esc(p.desc)}</p>${p.hours?`<div class="v12-hours">🕒 ${esc(p.hours)}${p.closed?` · 휴무: ${esc(p.closed)}`:''} <span class="tiny">(${p.hoursType==='official'?'공식':'관광 사이트'} · ${esc(p.hoursCheckedAt||'')} 확인)</span></div>`:''}
+   <p class="fz-desc">${esc(p.desc)}</p>${p.hours?`<div class="v12-hours">🕒 ${esc(p.hours)}${p.closed?` · 휴무: ${esc(p.closed)}`:''} <span class="tiny">(${p.hoursType==='official'?'공식':'관광 사이트'} · ${esc(p.hoursCheckedAt||'')} 확인)</span>${JZWhen.openBadge(p)}</div>`:''}${JZInfo.attrs(p)}
    <div class="fz-menu">🍽️ ${esc(p.menu)} <span>${esc(p.price)}</span></div>
    <div class="v12-actions"><button class="btn dark" type="button" data-c="detail">상세 보기</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(p.map)}">구글 지도 ↗</a><button class="btn" type="button" data-c="trip">＋ 일정</button><button class="btn v12-fav ${fav?'on':''}" type="button" data-c="fav" aria-label="저장">${fav?'★':'☆'}</button></div></article>`;
 }

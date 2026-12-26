@@ -1,0 +1,189 @@
+{
+  "イノダコーヒ 本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "카드·교통IC 가능, 좌석 예약 받지 않음",
+    "src": [
+      "https://www.inoda-coffee.co.jp/shop/honten/"
+    ]
+  },
+  "中村藤吉本店 宇治本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "카페는 예약 불가(대기 접수)",
+    "src": [
+      "https://tokichi.jp/pages/honten-store-page"
+    ]
+  },
+  "本家第一旭 たかばし本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카드·전자머니·QR 가능, 카운터 3석",
+    "src": [
+      "https://www.honke-daiichiasahi.com/shop.html"
+    ]
+  },
+  "茶寮都路里 祇園本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "현금·카드·QR 결제",
+    "src": [
+      "https://www.giontsujiri.co.jp/store/saryotsujiri-honten/"
+    ]
+  },
+  "おめん 銀閣寺本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "전화 예약만 받음, 1층 카운터 5석, PayPay 가능",
+    "src": [
+      "https://www.omen.co.jp/pages/shops/"
+    ]
+  },
+  "総本家にしんそば 松葉 本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://ja.kyoto.travel/tourism/single01.php?category_id=4&tourism_id=1291"
+    ]
+  },
+  "伊藤久右衛門 宇治本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "불가",
+    "solo": "보통",
+    "note": "전화 예약 불가·도착순 안내, 2·4인 테이블 위주",
+    "src": [
+      "https://www.itohkyuemon.co.jp/corporate/shop/uji/"
+    ]
+  },
+  "マールブランシュ 京都北山本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "예약은 상품(테이크아웃)용",
+    "src": [
+      "https://www.kyoto-quality.com/s-kitayama"
+    ]
+  },
+  "フランソア喫茶室": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "현금만, 예약 불가·줄 서서 순서대로",
+    "src": [
+      "https://www.francois1934.com/"
+    ]
+  },
+  "中村軒": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "각종 캐시리스 결제 대응",
+    "src": [
+      "https://www.nakamuraken.co.jp/"
+    ]
+  },
+  "喫茶ソワレ": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "카드 가능/현금만 정보가 엇갈림, 현금 지참 권장",
+    "src": [
+      "https://www.soiree-kyoto.com/",
+      "https://www.hotpepper.jp/strJ000744194/"
+    ]
+  },
+  "さらさ西陣": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.cafe-sarasa.com/shop/nishijin.html"
+    ]
+  },
+  "進々堂 寺町店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "좌석 예약 불가, 이트인은 음료 1개 이상",
+    "src": [
+      "https://www.shinshindo.jp/branches/teramachi.html"
+    ]
+  },
+  "亀屋良長 京都本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://kameya-yoshinaga.com/f/store"
+    ]
+  },
+  "一保堂茶舗 京都本店 喫茶室嘉木": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "현금·카드·스마트폰 결제, 카운터석 있음",
+    "src": [
+      "https://www.ippodo-tea.co.jp/pages/store-kyoto?view=store-detail"
+    ]
+  },
+  "スマート珈琲店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "보통",
+    "note": "AMEX·QR 결제 가능, 테이블석만 38석",
+    "src": [
+      "https://www.hotpepper.jp/strJ000108614/"
+    ]
+  },
+  "茶寮宝泉": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "보통",
+    "note": "좌석 예약 불가, 다다미 방·테이블석",
+    "src": [
+      "https://housendo.com/shop/"
+    ]
+  },
+  "前田珈琲 室町本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.maedacoffee.com/shopinfo/honten/"
+    ]
+  },
+  "鍵善良房 四条本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "영어 메뉴만 확인, 카드 5종·PayPay",
+    "src": [
+      "https://www.navitime.co.jp/poi?spot=02301-1301322"
+    ]
+  }
+}

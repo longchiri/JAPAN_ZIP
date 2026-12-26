@@ -1,0 +1,71 @@
+{
+ "名物ほうとう不動 東恋路店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "공식 페이지 접속 실패(SSL 오류)",
+  "src": []
+ },
+ "みうらうどん": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "麺許皆伝": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "白須うどん": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "포장은 전날 17시까지 전화 예약",
+  "src": []
+ },
+ "桜井うどん": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "手打ちうどん ムサシ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "金精軒 台ケ原店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "목요일 정기휴무, 1/1 휴무",
+  "src": []
+ },
+ "ふじやまビール レストランハーベステラス": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "주말·공휴일·성수기 좌석 예약 불가, 10월부터 수요일 휴무",
+  "src": [
+   "https://fujiyama-beer.com/"
+  ]
+ },
+ "FUJIYAMA COOKIE": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ }
+}

@@ -406,6 +406,12 @@ renderSchedule=function(){
     // 일본어 가게 이름 밑에 한글 읽기
     [...art.querySelectorAll('ol > li')].filter(li=>li.querySelector('.route-content > a')).forEach((li,k)=>{const p=items[k]?.p;if(!p?.ko||p.ko===p.name||li.querySelector('.fz-ko'))return;
       const d=document.createElement('div');d.className='fz-ko';d.textContent='🇰🇷 '+p.ko;d.title='한글 읽기 (자동 변환)';li.querySelector('.route-content > a').after(d)});
+    // 📅 날짜·휴무일 알림
+    const iso=JZWhen.dateFor(i);
+    if(iso&&!art.querySelector('.jz-date')){
+      const h=document.createElement('div');h.className='jz-dayhead';h.innerHTML=JZWhen.dayHead(i);art.querySelector('ol')?.before(h);
+      [...art.querySelectorAll('ol > li')].filter(li=>li.querySelector('.route-content > a')).forEach((li,k)=>{const n=JZWhen.note(items[k]?.p,iso);if(n)li.querySelector('.route-content > a').insertAdjacentHTML('afterend',n)});
+    }
     // 🏨 숙소 출발 / 복귀 줄
     const stay=stayFor(i),ol=art.querySelector('ol');
     if(ol&&!ol.querySelector('.jz-stay-li')){
@@ -429,8 +435,9 @@ renderSchedule=function(){
     (art.querySelector('footer')||art).append(a);
   });
   const n=cards.reduce((s,d)=>s+d.items.filter(x=>x.p.osm).length,0);
-  const info=q('#jzPlanSourceInfo');if(info)info.textContent=mode()==='cur'?'추천 도감 1,129곳만 사용 중':n?`📋 전체 가게 ${n}곳이 들어갔어요 (좌표 기준 가까운 순으로 연결)`:loading.size?'📋 전체 가게 데이터를 불러오는 중…':'';
+  const info=q('#jzPlanSourceInfo');if(info)info.textContent=mode()==='cur'?`추천 도감 ${DATA.length.toLocaleString()}곳만 사용 중`:n?`📋 전체 가게 ${n}곳이 들어갔어요 (좌표 기준 가까운 순으로 연결)`:loading.size?'📋 전체 가게 데이터를 불러오는 중…':'';
 };
+document.addEventListener('jz:start',()=>renderSchedule());
 (function ui(){
   const anchor=q('#planExplain');if(!anchor)return;
   const box=document.createElement('div');box.className='jz-plan-source';
@@ -574,11 +581,11 @@ function loadXLSX(){if(window.XLSX)return Promise.resolve();if(xlsxP)return xlsx
   xlsxP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=ok;s.onerror=()=>{xlsxP=null;no(new Error('엑셀 라이브러리를 불러오지 못했어요'))};document.head.append(s)});return xlsxP}
 function rowsMyTrip(){
   const days=st.get('jz-trip-v10',[]);const out=[];
-  (Array.isArray(days)?days:[]).forEach((d,i)=>(d.items||[]).forEach((p,j)=>out.push({'DAY':i+1,'날짜 제목':d.title||'','순서':j+1,'시간':p.time||'','장소':p.name||'','도도부현':p.pref||'','지역':p.area||'','메모':p.notes||'','구글 지도':gmaps([p.name,p.area,p.pref].filter(Boolean).join(' '))})));
+  (Array.isArray(days)?days:[]).forEach((d,i)=>(d.items||[]).forEach((p,j)=>out.push({'DAY':i+1,'날짜':JZWhen.label(JZWhen.dateFor(i)),'날짜 제목':d.title||'','순서':j+1,'시간':p.time||'','장소':p.name||'','도도부현':p.pref||'','지역':p.area||'','메모':p.notes||'','구글 지도':gmaps([p.name,p.area,p.pref].filter(Boolean).join(' '))})));
   return out;
 }
 function rowsPlan(){
-  const out=[];buildSchedule().forEach((d,i)=>d.items.forEach((o,j)=>out.push({'DAY':i+1,'지역':d.zone,'숙소':stayFor(i)?.name||'','시간':o.t,'장소':o.p.name,'한글 읽기':o.p.ko||'','일본어':o.p.jp||'','종류':o.p.genre||'','메뉴·내용':o.p.menu||'','가격·거리':o.p.price||'','출처':o.p.osm?'전체 가게(OSM)':'JAPAN ZIP 추천','구글 지도':o.p.map||gmaps(o.p.name)})));
+  const out=[];buildSchedule().forEach((d,i)=>d.items.forEach((o,j)=>out.push({'DAY':i+1,'날짜':JZWhen.label(JZWhen.dateFor(i)),'지역':d.zone,'숙소':stayFor(i)?.name||'','시간':o.t,'장소':o.p.name,'한글 읽기':o.p.ko||'','일본어':o.p.jp||'','종류':o.p.genre||'','메뉴·내용':o.p.menu||'','가격·거리':o.p.price||'','출처':o.p.osm?'전체 가게(OSM)':'JAPAN ZIP 추천','구글 지도':o.p.map||gmaps(o.p.name)})));
   return out;
 }
 function rowsSaved(){

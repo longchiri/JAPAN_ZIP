@@ -1,0 +1,119 @@
+{
+ "竹風堂 小布施本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "2027-01-27 수도공사로 임시휴업 공지",
+  "src": [
+   "https://chikufudo.com/shop/576/"
+  ]
+ },
+ "小布施堂 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "桝一市村酒造場": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "시음 카운터 てっぱ 있음",
+  "src": [
+   "https://www.masuichi.com/"
+  ]
+ },
+ "セラ真澄": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "단체 방문 사절 · 수요일 휴무",
+  "src": []
+ },
+ "軽井沢 川上庵 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "ベーカリー&レストラン 沢村 旧軽井沢": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "레스토랑 외부 예약 사이트 있음",
+  "src": [
+   "https://www.b-sawamura.com/shop/kyukaruizawa/"
+  ]
+ },
+ "ミカド珈琲 軽井沢旧道店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "丸山珈琲 軽井沢本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "珈琲まるも": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "신용카드 불가 표기, 간편결제 여부 미확인",
+  "src": [
+   "https://www.deli-koma.com/dk/shop/?clid=1003572"
+  ]
+ },
+ "刀屋そば店": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "카드·전자머니·QR 불가 · 점심 줄 서기 후기",
+  "src": [
+   "https://www.hotpepper.jp/strJ000106301/",
+   "https://www.arukikata.co.jp/tokuhain/259126/"
+  ]
+ },
+ "うずら家": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "전화 예약 불가, 현장 대기명단 기입",
+  "src": [
+   "https://togakushi.org/gourmet/uzuraya/"
+  ]
+ },
+ "草笛 小諸本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전화 예약 접수(전 지점 공통 안내)",
+  "src": [
+   "https://www.kusabue.co.jp/tenpo/index.html"
+  ]
+ },
+ "くるまや本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "JCB·AMEX·iD·QR 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ000106484/"
+  ]
+ }
+}

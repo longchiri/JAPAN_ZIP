@@ -1,0 +1,212 @@
+{
+ "かごっまふるさと屋台村 バスチカエリア": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "혼자서도 가볍게 마시기 좋은 포장마차촌",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10011"
+  ]
+ },
+ "鹿児島ラーメン豚とろ 天文館本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10265",
+   "https://r.gnavi.co.jp/47yesvrr0000/"
+  ]
+ },
+ "黒豚料理 あぢもり": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터석 있음",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10292",
+   "https://r.gnavi.co.jp/f607200/"
+  ]
+ },
+ "味のとんかつ丸一": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터석 있음",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10281",
+   "https://r.gnavi.co.jp/7frf6zn00000/"
+  ]
+ },
+ "天文館吾愛人 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10286"
+  ]
+ },
+ "正調さつま料理 熊襲亭": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "영어 메뉴 있음(한국어 미확인), 카운터석",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10312",
+   "https://r.gnavi.co.jp/26aku9hr0000/"
+  ]
+ },
+ "鹿児島県産黒豚料理 黒福多": {
+  "koMenu": "있음",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "영·중·한 메뉴, 카운터석, 1인 환영",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10282",
+   "https://r.gnavi.co.jp/7tze010k0000/"
+  ]
+ },
+ "柳川氷室": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10243"
+  ]
+ },
+ "薩摩蒸気屋 菓々子横丁": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10037"
+  ]
+ },
+ "天文館果実堂": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/20116"
+  ]
+ },
+ "市場食堂 城南店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/20076",
+   "https://r.gnavi.co.jp/ps1ee9170000/"
+  ]
+ },
+ "新港食堂": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/20077",
+   "https://r.gnavi.co.jp/awmfegnr0000/"
+  ]
+ },
+ "ラーメン 小金太": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10260",
+   "https://r.gnavi.co.jp/c953p2sw0000/"
+  ]
+ },
+ "ラーメン専門店 鷹": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10261"
+  ]
+ },
+ "うなぎの末よし": {
+  "koMenu": "미확인",
+  "payment": "간편결제 확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "라쿠텐페이 가능, 카운터석",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/20113",
+   "https://r.gnavi.co.jp/b0dw5bsh0000/"
+  ]
+ },
+ "中川両棒餅家": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10249",
+   "https://r.gnavi.co.jp/p8874zp60000/"
+  ]
+ },
+ "ぢゃんぼ餅 平田屋": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10248",
+   "https://r.gnavi.co.jp/r2f9cjd10000/"
+  ]
+ },
+ "ラーメン専門こむらさき 天文館店": {
+  "koMenu": "있음",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "영·중·한 메뉴, 카운터석",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10257",
+   "https://r.gnavi.co.jp/f142200/"
+  ]
+ },
+ "鹿児島ラーメン 我流風 天文館本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/10264"
+  ]
+ },
+ "黒豚ふくや 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "카운터 없음, 코스 중심, PayPay 가능",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/20351",
+   "https://www.hotpepper.jp/strJ004050226/"
+  ]
+ },
+ "慈眼寺そうめん流し": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.kagoshima-yokanavi.jp/gourmet/20183"
+  ]
+ }
+}

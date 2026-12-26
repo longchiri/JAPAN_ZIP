@@ -1,0 +1,211 @@
+{
+ "大内宿 三澤屋": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전날까지 전화·LINE 좌석 예약 가능",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/14911/"
+  ]
+ },
+ "大内宿 山形屋": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "신용카드 불가, 개인 좌석 예약 안 받음",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/15078/"
+  ]
+ },
+ "喜多方ラーメン 来夢 喜多方本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "신용카드 불가, 카운터석 있음",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/17792/"
+  ]
+ },
+ "らーめん 一平": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "신용카드 불가, 카운터석 있음",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/17791/"
+  ]
+ },
+ "会津ブランド馬刺し専門 大久保商店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "좌석 예약 가능(공휴일·연휴 제외)",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/14877/"
+  ]
+ },
+ "元祖円盤餃子 満腹": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불필요",
+  "solo": "좋음",
+  "note": "신용카드 불가, 카운터석 있음",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/17795/"
+  ]
+ },
+ "十文字屋": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "미확인",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/17794/"
+  ]
+ },
+ "とんかつ番番": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "예약 가능, 카운터석 있음",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/17789/"
+  ]
+ },
+ "猪苗代町そばの里センター いわはし館": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전화로 좌석 예약 가능",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/14995/"
+  ]
+ },
+ "餃子の店 山女": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불필요",
+  "solo": "미확인",
+  "note": "주말 혼잡, 일찍 방문 권장",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/17793/"
+  ]
+ },
+ "レストハウス釜山": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "식당은 카드·전자화폐 불가, 예약은 15명 이상 단체만",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/15939/"
+  ]
+ },
+ "満田屋": {
+  "koMenu": "미확인",
+  "payment": "간편결제 확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "PayPay 가능, 카드 가능 여부는 출처마다 다름. 카운터 10석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000101562/"
+  ]
+ },
+ "渋川問屋": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "영어 메뉴 있음, 핫페퍼 넷 예약 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ000101610/"
+  ]
+ },
+ "元祖輪箱飯 田季野": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "공식 예약 폼 현재 중지",
+  "src": [
+   "http://www.takino.jp/"
+  ]
+ },
+ "元祖煮込みソースカツ丼 なかじま": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "카드·전자머니·QR 불가, 도착순 안내. 카운터 12석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000294399/",
+   "https://www.nakanoshima-aizu.com/menu"
+  ]
+ },
+ "珈琲館 蔵": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카드 불가, 전자머니·QR 가능. 1층 카운터",
+  "src": [
+   "https://www.hotpepper.jp/strJ000101544/",
+   "https://www.aizukanko.com/spot/1203"
+  ]
+ },
+ "会津居酒屋 籠太": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "넷 예약 가능, 1인 카운터석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000101600/",
+   "https://www.kagota.co.jp/"
+  ]
+ },
+ "彩喰彩酒 會津っこ": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "영어 메뉴 있음, 넷 예약은 좌석만",
+  "src": [
+   "https://www.hotpepper.jp/strJ000101693/",
+   "https://www.aizukanko.com/feature/citizen01"
+  ]
+ },
+ "居酒や ゑびす亭": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.hotpepper.jp/strJ000294359/"
+  ]
+ },
+ "ぼろ蔵": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "酒菜 天味": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "1인 카운터 안내, 17석 소규모",
+  "src": [
+   "https://aizu.mypl.net/shop/00000358318/"
+  ]
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "青森魚菜センター（古川市場）": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "카드·전자머니·QR 불가, 카운터석 없음",
+  "src": [
+   "https://www.hotpepper.jp/strJ000972547/"
+  ]
+ },
+ "藤田記念庭園 大正浪漫喫茶室": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "벚꽃축제 기간은 예약 안 받음",
+  "src": [
+   "https://www.hirosaki-kanko.or.jp/edit.html?id=taishoroman_cafe"
+  ]
+ },
+ "アンジェリック": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "土手の珈琲屋 万茶ン": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "名曲＆珈琲 ひまわり": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "山忠 弘前": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "三忠 塩分町分店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "津軽三味線ライブ あいや": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "점심은 예약제(요예약)",
+  "src": [
+   "https://www.hirosaki-kanko.or.jp/details.html?id=CNT00404081554101053"
+  ]
+ },
+ "弘大カフェ 成田専蔵珈琲店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "青森エール（Be Easy Brewing／ギャレスのアジト）": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "創作郷土料理の店 菊冨士本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.hotpepper.jp/strJ000266390/"
+  ]
+ },
+ "レストラン山崎": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "카운터석 없음, 전자머니·QR도 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ004576229/"
+  ]
+ },
+ "味のめん匠": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "旨味処わらじ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "あまちゃっこ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "서서 마시는 오뎅집",
+  "src": [
+   "https://visithachinohe.com/stories/hachinohe-yokocho-arukikata/"
+  ]
+ }
+}

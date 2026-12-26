@@ -1,0 +1,209 @@
+{
+  "AFURI 恵比寿": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "완전 캐시리스 매장, 카운터 18석만",
+    "src": [
+      "https://www.afuri.com/findus/",
+      "https://www.hotpepper.jp/strJ000103879/"
+    ]
+  },
+  "日本橋海鮮丼 つじ半 日本橋本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터 12석만, 긴 줄 대기",
+    "src": [
+      "https://bimi.jorudan.co.jp/shop/37748/"
+    ]
+  },
+  "とんかつ 丸五": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카드·전자머니·QR 불가, 영어 메뉴 있음",
+    "src": [
+      "https://www.hotpepper.jp/strJ000104160/",
+      "https://r.gnavi.co.jp/jdggw3d00000/"
+    ]
+  },
+  "すしざんまい 本店": {
+    "koMenu": "있음",
+    "payment": "카드 가능",
+    "reserve": "불가",
+    "solo": "좋음",
+    "note": "24시간 영업, 1·2층 카운터석",
+    "src": [
+      "https://www.kiyomura.co.jp/store/detail/1",
+      "https://r.gnavi.co.jp/fxpcgh1d0000/"
+    ]
+  },
+  "日本橋 天丼 金子半之助 日本橋総本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터석 있음, 1시간가량 줄 서는 후기 많음",
+    "src": [
+      "https://r.gnavi.co.jp/4sa546ry0000/",
+      "https://kaneko-hannosuke.com/information/20250815-2/"
+    ]
+  },
+  "うどん 慎": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "카드·전자머니·QR 불가, 당일 정리권 운영",
+    "src": [
+      "https://www.hotpepper.jp/strJ001065733/"
+    ]
+  },
+  "ブルーボトルコーヒー 清澄白河フラッグシップカフェ": {
+    "koMenu": "있음",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "공식 페이지에 한국어 메뉴 제공, 47석",
+    "src": [
+      "https://store.bluebottlecoffee.jp/pages/kiyosumi"
+    ]
+  },
+  "浅草花月堂 本店": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "카드·전자머니·QR 모두 불가, 영어 메뉴 있음",
+    "src": [
+      "https://www.hotpepper.jp/strJ000898725/"
+    ]
+  },
+  "鳥料理 玉ひで": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "보통",
+    "note": "점심 친자동은 줄서기, 膳·저녁만 예약 가능",
+    "src": [
+      "https://tamahide.studio.site/lunch",
+      "https://tamahide.studio.site/visit"
+    ]
+  },
+  "吉祥寺 さとう": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "현금만, 메ン치카츠 테이크아웃 전문, 예약 불가",
+    "src": [
+      "https://www.shop-satou.jp/takeout.html"
+    ]
+  },
+  "かんだやぶそば": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "보통",
+    "note": "2층은 완전 예약제, 영어 메뉴 있음",
+    "src": [
+      "https://r.gnavi.co.jp/g429900/"
+    ]
+  },
+  "駒形どぜう 浅草本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "보통",
+    "note": "1층 다다미 사지키석·테이블석",
+    "src": [
+      "https://r.gnavi.co.jp/g492118/"
+    ]
+  },
+  "荻窪中華そば 春木屋 荻窪本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "완전 캐시리스(현금 불가), 카운터 12석",
+    "src": [
+      "https://www.hotpepper.jp/strJ000103265/",
+      "https://r.gnavi.co.jp/97anzhgt0000/"
+    ]
+  },
+  "銀座 天國 本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터 10석, 영·중 메뉴, 그루나비 넷예약 가능",
+    "src": [
+      "https://r.gnavi.co.jp/p8f21fw00000/"
+    ]
+  },
+  "CAFÉ DE L'AMBRE": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "카드·전자머니·QR 모두 불가, 넷예약 미접수",
+    "src": [
+      "https://www.hotpepper.jp/strJ000103185/"
+    ]
+  },
+  "浅草 梅園 本店": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "카드·전자머니·QR 불가, 82석",
+    "src": [
+      "https://www.hotpepper.jp/strJ000103356/",
+      "https://r.gnavi.co.jp/25mas5980000/"
+    ]
+  },
+  "たいめいけん": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "카드는 2층만, 교통IC 가능, 영어 메뉴",
+    "src": [
+      "https://r.gnavi.co.jp/g196200/"
+    ]
+  },
+  "神谷バー": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "",
+    "src": [
+      "https://r.gnavi.co.jp/817j02bf0000/"
+    ]
+  },
+  "ビヤホールライオン 銀座七丁目": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "1층 비어홀은 예약 받지 않음, 280석",
+    "src": [
+      "https://www.ginzalion.jp/shop/brand/lion/shop1.html"
+    ]
+  },
+  "銀座木村家": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "1층 빵 매장 기준 카드 가능",
+    "src": [
+      "https://www.mapple.net/spot/13002905/"
+    ]
+  }
+}

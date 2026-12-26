@@ -32,8 +32,20 @@ const SUB_MAP = {
 };
 const isUrl = u => /^https?:\/\/[^\s]+\.[^\s]+/.test(String(u || ''));
 
+// 가게 이용 정보(한국어 메뉴·결제·예약·혼밥): data/new/attrs/<slug>.json, 키 = jp
+const ATTR = { koMenu: ['있음', '없음'], payment: ['카드 가능', '간편결제만', '간편결제 확인', '현금만'], reserve: ['필수', '권장', '불필요', '불가'], solo: ['좋음', '보통'] };
+const FIX = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/new/_attrs_fix.json'), 'utf8')); // 검수에서 바로잡은 값
+const attrsOf = slug => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/new/attrs', slug + '.json'), 'utf8')); } catch (e) { if (e.code !== 'ENOENT') report.push(`✗ attrs/${slug}.json: ${e.message}`); return {}; } };
+let attrN = 0;
+function attrFields(a) {
+  const o = {}; const src = (a?.src || []).filter(u => isUrl(u) && !/tabelog\.com|retty\.me/.test(u)); // 직접 열어 확인하지 못한 사이트는 근거로 치지 않음
+  if (!a || !src.length) return o;   // 근거 없는 정보는 넣지 않음
+  for (const k in ATTR) if (ATTR[k].includes(a[k])) o[k] = a[k];
+  if (!Object.keys(o).length && !a.note) return o;
+  if (a.note) o.attrNote = String(a.note).slice(0, 120); o.attrSrc = src.slice(0, 3); attrN++; return o;
+}
 const report = []; const added = []; let rejected = 0;
-const files = fs.readdirSync(path.join(ROOT, 'data/new')).filter(f => f.endsWith('.json') && !f.startsWith('_')).sort();
+const files = fs.readdirSync(path.join(ROOT, 'data/new')).filter(f => f.endsWith('.json') && !f.startsWith('_') && !/^(events_|emergency)/.test(f)).sort();
 for (const f of files) {
   const slug = f.replace('.json', '');
   const info = idx[slug];
@@ -41,7 +53,8 @@ for (const f of files) {
   let arr;
   try { arr = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/new', f), 'utf8')); }
   catch (e) { report.push(`✗ ${f}: JSON 오류 ${e.message}`); continue; }
-  let ok = 0, n = 0; const errs = [];
+  let ok = 0, n = 0; const errs = []; const AT = attrsOf(slug); const jps = new Set(arr.map(p => p.jp));
+  for (const k in AT) if (!jps.has(k)) errs.push(`  - attrs 이름 불일치: ${k}`);
   arr.forEach((p, i) => {
     const miss = REQ.filter(k => !String(p[k] ?? '').trim());
     const why = [];
@@ -55,6 +68,7 @@ for (const f of files) {
     if (seen.has(key)) why.push('중복');
     if (why.length) { rejected++; errs.push(`  - ${p.name || i}: ${why.join(' / ')}`); return; }
     seen.add(key); n++;
+    if (p.skip) { errs.push(`  - ${p.name}: 제외 (${p.skip})`); return; } // 번호는 유지해 다른 장소의 id가 바뀌지 않게 함
     const low = Number.isFinite(+p.low) ? Math.max(0, Math.round(+p.low)) : 0;
     added.push({
       id: `kr26_${slug}_${String(n).padStart(2, '0')}`,
@@ -69,7 +83,7 @@ for (const f of files) {
       menuExplain: '영업시간은 확인일 기준이며 연말연시·임시휴업은 방문 전 다시 확인하세요.',
       photo: '', photoCredit: '', photoLabel: '', photoPage: '',
       source: isUrl(p.evidence) ? p.evidence : p.hoursSource,
-      hours: p.hours, closed: p.closed, hoursType: p.hoursType, hoursSource: p.hoursSource, hoursCheckedAt: p.hoursCheckedAt,
+      hours: p.hours, closed: p.closed, hoursType: p.hoursType, hoursSource: p.hoursSource, hoursCheckedAt: p.hoursCheckedAt, ...attrFields(AT[p.jp] && { ...AT[p.jp], ...FIX[slug]?.[p.jp] }),
     });
     ok++;
   });
@@ -79,7 +93,8 @@ for (const f of files) {
   report.push(...errs);
 }
 console.log(report.join('\n'));
-console.log(`\n합계: 추가 ${added.length}곳, 제외 ${rejected}곳, 기존 ${DATA.length}곳 → ${DATA.length + added.length}곳`);
+console.log(`\n이용 정보 ${attrN}곳`);
+console.log(`합계: 추가 ${added.length}곳, 제외 ${rejected}곳, 기존 ${DATA.length}곳 → ${DATA.length + added.length}곳`);
 if (!DRY && added.length) {
   fs.writeFileSync(placesPath, head + JSON.stringify(DATA.concat(added)) + ';\n');
   console.log('data/places.js 저장 완료');

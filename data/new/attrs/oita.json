@@ -1,0 +1,185 @@
+{
+ "由布まぶし心 金鱗湖本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "테이크아웃은 예약 권장(공식). 매장 예약 미확인",
+  "src": [
+   "https://yufumabushi-shin.com/",
+   "https://yufumabushi-shin.com/about.html"
+  ]
+ },
+ "由布院 鞠智": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://yufuin.gr.jp/spot/spot-1145/",
+   "https://cucuchi.jp/"
+  ]
+ },
+ "カフェ ラ リューシュ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "좌석 예약 불가, 빵 테이크아웃만 예약 가능",
+  "src": [
+   "https://yufuin.gr.jp/spot/spot-1192/",
+   "https://cafelaruche.jp"
+  ]
+ },
+ "nicoドーナツ 湯布院本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "1층 카운터석",
+  "src": [
+   "https://yufuin.gr.jp/spot/spot-4178/"
+  ]
+ },
+ "抹茶ジェラートtelato": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://yufuin.gr.jp/spot/spot-1218/"
+  ]
+ },
+ "湯布院 千家": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 1인석 있음",
+  "src": [
+   "https://yufuin.gr.jp/spot/spot-1184/",
+   "https://www.senke.info/"
+  ]
+ },
+ "明礬温泉 岡本屋売店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.jigoku-prin.com/"
+  ]
+ },
+ "別府甘味茶屋": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "평일만 일시 지정 예약·순번 접수 가능",
+  "src": [
+   "https://beppu-tourism.com/gourmet/beppuamamichaya/",
+   "https://amamichaya.greater.jp/"
+  ]
+ },
+ "胡月": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://beppu-tourism.com/gourmet/kogetsu/"
+  ]
+ },
+ "ろばた仁": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터·테이블·개별실",
+  "src": [
+   "https://beppu-tourism.com/gourmet/robatajin/"
+  ]
+ },
+ "大陸ラーメン": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://beppu-tourism.com/gourmet/tairiku-ramen/"
+  ]
+ },
+ "うた乃総本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://beppu-tourism.com/gourmet/utanosouhonten/"
+  ]
+ },
+ "海鮮いづつ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://beppu-tourism.com/gourmet/kaisenizutsu/"
+  ]
+ },
+ "喫茶なつめ": {
+  "koMenu": "미확인",
+  "payment": "간편결제 확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://beppu-tourism.com/gourmet/coffee-shop-natsume/"
+  ]
+ },
+ "冷乳果工房GENOVA": {
+  "koMenu": "미확인",
+  "payment": "간편결제 확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://beppu-tourism.com/gourmet/genova/"
+  ]
+ },
+ "茶房たかさき": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://beppu-tourism.com/gourmet/sabou-takasaki/"
+  ]
+ },
+ "想夫恋 総本店": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "공식 결제 방법: 현금",
+  "src": [
+   "https://www.sofuren.com/stores/souhonten"
+  ]
+ },
+ "蕎麦 Murata 不生庵": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://yufuin.gr.jp/spot/spot-4084/"
+  ]
+ },
+ "菊すけ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://yufuin.gr.jp/spot/spot-1242/"
+  ]
+ }
+}

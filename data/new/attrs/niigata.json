@@ -1,0 +1,187 @@
+{
+ "ラーメン東横 紫竹山本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "신용카드 불가 표기, 전자머니 여부 미확인 · 카운터석 있음",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/11508/"
+  ]
+ },
+ "とんかつ太郎": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "예약 불가, 줄 서기 많음",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/11521/"
+  ]
+ },
+ "せかい鮨": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "개별실 있음",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/11523/"
+  ]
+ },
+ "寺泊中央水産 まるなか食堂": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전화 예약 접수 · 약 280석",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/17596/"
+  ]
+ },
+ "新潟鮮魚問屋 港食堂": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "미확인",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/17601/"
+  ]
+ },
+ "海鮮家 葱ぼうず": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전화·공식 홈페이지 예약 가능",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/17598/"
+  ]
+ },
+ "わたや 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전화 예약 접수",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/17597/"
+  ]
+ },
+ "とんかつ三条": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전화·FAX 예약 접수",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/17595/"
+  ]
+ },
+ "佐渡 廻転寿司 弁慶 佐渡本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "좌석 예약 불가 · 카운터 17석",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/17208/"
+  ]
+ },
+ "わっぱ飯 田舎家": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터석 있음",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/11507/"
+  ]
+ },
+ "美食や やま信": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "좌석 예약 가능 · 24석",
+  "src": [
+   "https://www.gltjp.com/ko/directory/item/16045/"
+  ]
+ },
+ "龍馬軒": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 14석",
+  "src": [
+   "https://niigata-kankou.or.jp/feature/ramen/top"
+  ]
+ },
+ "とん汁 たちばな": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 7석",
+  "src": [
+   "https://niigata-kankou.or.jp/feature/ramen/top"
+  ]
+ },
+ "らーめん高野": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "雪ん洞": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "にぎりめし てっぺん": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "おにぎりの寿屋": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "おにぎり専家 ぬくもり屋": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "清水商店 ポッポ焼き": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "分水堂菓子舗 パンダ焼き": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "岡鶴堂菓子舗": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ }
+}

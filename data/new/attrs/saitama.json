@@ -1,0 +1,189 @@
+{
+ "うなぎ いちのや 川越本店": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "카드 불가, 현금·PayPay 등 QR. 평일 좌석 예약, 주말은 코스만",
+  "src": [
+   "https://unakoto.jp/restaurant/kawagoeichinoya.owst.jp/"
+  ]
+ },
+ "菓匠右門 一番街店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "전자머니·PayPay도 가능, 테이블·좌식",
+  "src": [
+   "https://www.hotpepper.jp/strJ000182487/"
+  ]
+ },
+ "小江戸おさつ庵": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "焼き芋 COEDO HACHI 川越": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "うなぎ傳米": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "전자머니·QR 불가, 핫페퍼 넷 예약 가능, 카운터 없음",
+  "src": [
+   "https://www.hotpepper.jp/strJ001294415/"
+  ]
+ },
+ "シマノコーヒー大正館": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카드·전자머니·QR 불가, 카운터 5석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000102654/"
+  ]
+ },
+ "豚みそ丼本舗 野さか": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카드·전자머니·QR 불가, 카운터 8석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000185456/"
+  ]
+ },
+ "阿左美冷蔵 金崎本店": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "자리에서 현금 결제",
+  "src": [
+   "https://goyururistyle.com/asamireizou/"
+  ]
+ },
+ "パリー食堂": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "카드·전자머니 불가, PayPay 가능. 카운터 없음",
+  "src": [
+   "https://www.hotpepper.jp/strJ000185459/"
+  ]
+ },
+ "鰻 むさし乃": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "평소에는 예약을 받지 않음",
+  "src": [
+   "https://chocotabi-saitama.jp/gourmet/64342/"
+  ]
+ },
+ "女郎うなぎ 福助": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "카드·전자머니 불가, QR 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ000102649/"
+  ]
+ },
+ "太田ホルモン": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "역 앞 지점 기준, 카드·전자머니·QR 불가",
+  "src": [
+   "https://www.hotpepper.jp/strJ000185347/"
+  ]
+ },
+ "高砂ホルモン": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "지점별로 결제 다름, 둘 다 카드 불가",
+  "src": [
+   "https://www.hotpepper.jp/strJ000102793/",
+   "https://www.hotpepper.jp/strJ000185709/"
+  ]
+ },
+ "みな寿し 大野原本店": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카드·전자머니 불가, PayPay 가능. 카운터석 있음",
+  "src": [
+   "https://www.hotpepper.jp/strJ001090580/",
+   "https://minazushi.ciao.jp/"
+  ]
+ },
+ "名物 秩父蕎麦 立花": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "전자머니·PayPay 가능, 테이블·좌식",
+  "src": [
+   "https://www.hotpepper.jp/strJ000684671/"
+  ]
+ },
+ "秩父そば 昌楽": {
+  "koMenu": "미확인",
+  "payment": "간편결제 확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전자머니·QR 가능, 카드 여부 불명",
+  "src": [
+   "https://www.hotpepper.jp/strJ000705657/"
+  ]
+ },
+ "荷車屋": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "相川食堂": {
+  "koMenu": "미확인",
+  "payment": "간편결제 확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전자머니·QR(PayPay) 가능, 카드 여부 불명",
+  "src": [
+   "https://www.hotpepper.jp/strJ000186277/"
+  ]
+ },
+ "ソルデシレ本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "パーラーコイズミ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ }
+}

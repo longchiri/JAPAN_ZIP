@@ -253,7 +253,7 @@
   "price": "1인 ¥700~1,200 (대략)",
   "low": 700,
   "hours": "11:00~21:00 (품절 시 종료)",
-  "closed": "목요일",
+  "closed": "수·목요일 (공식 사이트 안에서 목요일만으로 적힌 곳도 있음)",
   "hoursType": "reported",
   "hoursSource": "https://www.awanavi.jp/archives/spot/1965",
   "hoursCheckedAt": "2026-12-22",

@@ -1,0 +1,110 @@
+{
+  "大山まきば みるくの里": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "동절기(11월 하순~3월 중순) 휴업",
+    "src": [
+      "https://www.tottori-tour.jp/food/630/",
+      "https://www.tottori-tour.jp/ko/food/243/"
+    ]
+  },
+  "まつやホルモン店": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카드·전자머니·QR 불가, 카운터 12석",
+    "src": [
+      "https://www.hotpepper.jp/strJ000510001/"
+    ]
+  },
+  "香味徳 赤碕店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://tottori-iyashitabi.com/spot/area/kotoura/3998/",
+      "https://na-na.media/kamitoku_kotoura/"
+    ]
+  },
+  "たくみ珈琲店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.takumi-coffee-shop.com/"
+    ]
+  },
+  "名代 笹すし": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터 5~7석, 전화 예약 가능",
+    "src": [
+      "https://sasasushi.jp/"
+    ]
+  },
+  "天麩羅 我天": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "예약 불가·선착순, 전자결제 불가",
+    "src": [
+      "https://r.goope.jp/tempura-gaten/about"
+    ]
+  },
+  "ぐらっちぇ 本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "전화·온라인 예약 가능",
+    "src": [
+      "https://www.gurattye.com/"
+    ]
+  },
+  "すなば珈琲 \"新\"鳥取駅前店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://sunaba.coffee/store/%e6%96%b0%e9%b3%a5%e5%8f%96%e9%a7%85%e5%89%8d%e5%ba%97/"
+    ]
+  },
+  "町屋清水庵": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.tottori-tour.jp/food/582/"
+    ]
+  },
+  "山菜料理 みたき園": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "코스요리만 전날까지 예약제, 12월~3월 휴원",
+    "src": [
+      "https://ashidumitakien.jp/"
+    ]
+  },
+  "鹿野そば道場": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "소바 만들기 체험만 예약 필요",
+    "src": [
+      "https://www.tottori-tour.jp/food/544/"
+    ]
+  }
+}

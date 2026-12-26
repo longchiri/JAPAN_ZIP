@@ -1,0 +1,159 @@
+{
+ "本家ちちや 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "大澤屋 第一店舗": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "현금·카드만(전자머니·QR 불가). 예약은 20명 이상 단체만",
+  "src": [
+   "https://osawaya.co.jp/shop.html",
+   "https://www.osawaya.co.jp/contact.html"
+  ]
+ },
+ "上州地粉うどん まつもと": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://kusatsu-food.com/genre/soba_udon"
+  ]
+ },
+ "大野家": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "JCB·AMEX·Diners만, 전자머니·QR 불가",
+  "src": [
+   "https://www.hotpepper.jp/strJ000329822/"
+  ]
+ },
+ "とんかつの店 とん香": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카드·전자머니 불가, QR 가능. 카운터 9석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000102488/"
+  ]
+ },
+ "らーめん壱番": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "原嶋屋総本家": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "주말·연휴는 포장만, 전화 주문 가능",
+  "src": [
+   "https://heart23.com/archives/12598"
+  ]
+ },
+ "上州鳥めし本舗 登利平 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "전자머니 가능, QR 불가. 테이블석 위주",
+  "src": [
+   "https://www.hotpepper.jp/strJ000102569/"
+  ]
+ },
+ "太田食堂": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "카드·전자머니 불가, PayPay 가능. 테이블·좌식",
+  "src": [
+   "https://www.hotpepper.jp/strJ000323979/"
+  ]
+ },
+ "片原饅頭 前橋本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "自家製粉石臼手打ちそば ささや": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://r.gnavi.co.jp/a142f9f20000/"
+  ]
+ },
+ "石臼挽き蕎麦 三国家": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "공식 웹 예약(TableCheck) 있음",
+  "src": [
+   "https://mikunisoba.com/"
+  ]
+ },
+ "そば処 わへい": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "카드·전자머니·QR 불가, 20석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000329900/"
+  ]
+ },
+ "草津温泉プリン 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "シャンゴ 問屋町本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "전자머니 불가, 테이블석 위주",
+  "src": [
+   "https://umaimono-daisuki.com/restaurant/kitakanto/gunma/shango/"
+  ]
+ },
+ "志多美屋本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "결제 정보 출처마다 엇갈림, 카운터 없음",
+  "src": [
+   "https://www.hotpepper.jp/strJ000102541/"
+  ]
+ },
+ "藤屋本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "결제 정보 출처마다 엇갈림, 카운터석 있음",
+  "src": [
+   "https://www.hotpepper.jp/strJ000102474/"
+  ]
+ }
+}

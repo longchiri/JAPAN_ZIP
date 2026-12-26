@@ -1,0 +1,116 @@
+{
+ "炭焼きレストランさわやか 菊川本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "예약 대신 현장·스마트폰 순번 접수(발권)",
+  "src": [
+   "https://www.genkotsu-hb.com/shop/detail/210"
+  ]
+ },
+ "熱海プリン": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "丁子屋": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불필요",
+  "solo": "미확인",
+  "note": "예약제 아님(좌식 개별실만 유료 예약), PayPay 가능",
+  "src": [
+   "https://www.chojiya.info/"
+  ]
+ },
+ "石松餃子 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터·테이블 120석, 개점 직후 만석",
+  "src": [
+   "https://plus.rurubu.jp/article/lxqx43r3kj26"
+  ]
+ },
+ "ななや 静岡店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "블로그상 신용카드 불가(간편결제 여부 미확인)",
+  "src": [
+   "https://kencellara.com/entry/nanaya"
+  ]
+ },
+ "うなぎ 桜家": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "신용카드 불가·QR결제 가능, 약 100석·좌식",
+  "src": [
+   "https://tabiiro.jp/gourmet/s/316142-mishima-sakuraya/"
+  ]
+ },
+ "鉄板焼すぎ本 お宮横丁店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "근거 페이지 404",
+  "src": []
+ },
+ "三河屋": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불필요",
+  "solo": "좋음",
+  "note": "기본 예약제 아님, 카운터 8석",
+  "src": [
+   "https://www.oden-mikawaya.com/",
+   "https://www.nta.co.jp/media/tripa/articles/Rd3FH"
+  ]
+ },
+ "浜松餃子 むつぎく": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터·테이블석, 줄 각오",
+  "src": [
+   "https://plus.rurubu.jp/article/lxqx43r3kj26"
+  ]
+ },
+ "魚河岸 丸天 みなと店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "桜えび・磯料理 くらさわや": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "연회만 예약, 좌석만 예약은 불가",
+  "src": [
+   "https://sakuraebi.org/access/"
+  ]
+ },
+ "うなぎ料理 あつみ": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "신용카드 불가, 전화 예약 안내, 1인 추천 태그(rurubu)",
+  "src": [
+   "http://unagi-atsumi.com/info.html",
+   "https://rurubu.jp/andmore/spot/80021790"
+  ]
+ }
+}

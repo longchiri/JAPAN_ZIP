@@ -1,0 +1,184 @@
+{
+  "手打十段 うどんバカ一代": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "http://www.udonbakaichidai.co.jp/company.html"
+    ]
+  },
+  "本場讃岐うどん 上原屋本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://ueharayahonten.com/"
+    ]
+  },
+  "手打ちうどん 鶴丸": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "신용카드 불가(공식), 간편결제 여부 미확인",
+    "src": [
+      "https://teuchiudon-tsurumaru.com/shopinfo/"
+    ]
+  },
+  "さか枝うどん 本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.kagawa-guide-ranking.com/shops/ChIJC_VmoZXrUzURqKwqDf9kWZg"
+    ]
+  },
+  "骨付鳥 一鶴 丸亀本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "VISA·JCB·AMEX 등 신용카드 가능",
+    "src": [
+      "https://www.ikkaku.co.jp/honten/info.html"
+    ]
+  },
+  "山越うどん": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://yamagoeudon.com/%E5%9F%BA%E6%9C%AC%E6%83%85%E5%A0%B1%E3%83%BB%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93/"
+    ]
+  },
+  "釜あげうどん 長田in香の香": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "신용카드 불가, 예약은 단체만(성수기 불가)",
+    "src": [
+      "https://www.kanoka.jp/"
+    ]
+  },
+  "神椿": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "카페는 예약 불가(레스토랑은 예약 권장)",
+    "src": [
+      "https://kamitsubaki.com/cafe",
+      "https://kamitsubaki.com/faq"
+    ]
+  },
+  "日の出製麺所": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "식사 후 계산대에서 자진 신고 결제",
+    "src": [
+      "https://www.hinode.net/view/page/about"
+    ]
+  },
+  "讃岐うどん がもう": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://sakaide-kankou.com/spots/1208/"
+    ]
+  },
+  "谷川米穀店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://rurubu.jp/andmore/spot/80036351"
+    ]
+  },
+  "本格手打うどん おか泉": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.okasen.com/honten/info/"
+    ]
+  },
+  "セルフうどんの店 竹清": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.my-kagawa.jp/udon/513/"
+    ]
+  },
+  "天勝 本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터석·1인 손님 환영, 예약 가능",
+    "src": [
+      "https://tenkatsuhonten.jp/sp/access.html",
+      "https://tenkatsuhonten.jp/sp/"
+    ]
+  },
+  "味庄": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.kamageudon.com/entry/ajisho2026"
+    ]
+  },
+  "須崎食料品店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "단체만 사전 예약 권장",
+    "src": [
+      "https://www.suzaki-udon.com/"
+    ]
+  },
+  "うどん本陣 山田家 讃岐本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "좌석만 예약 불가, 도착순 안내",
+    "src": [
+      "https://yamada-ya.com/honten.html"
+    ]
+  },
+  "なかむら": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.shikoku-np.co.jp/udon/shop/map.aspx?id=541"
+    ]
+  },
+  "松下製麺所": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터석·입식 공간 있음",
+    "src": [
+      "https://www.my-kagawa.jp/udon/518/"
+    ]
+  }
+}

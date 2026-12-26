@@ -1,0 +1,189 @@
+{
+ "勝烈亭 新市街本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "예약 받지 않음, 카운터 19석, 영어 메뉴 있음",
+  "src": [
+   "https://www.hotpepper.jp/strJ000578421/",
+   "https://hayashi-sangyo.jp/"
+  ]
+ },
+ "あか牛丼専門店 ごとう屋 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "현 '門前町店', 전화 예약 가능. 구정보상 현금만",
+  "src": [
+   "https://kumamoto.guide/look/detail/559",
+   "https://asogotoya.jp/",
+   "https://catchmeal.jp/store/goto/"
+  ]
+ },
+ "あか牛Dining yoka-yoka 桜町店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "권장",
+  "solo": "좋음",
+  "note": "핫페퍼 인터넷 예약 가능, 정원 쪽 카운터석",
+  "src": [
+   "https://nikukobo-sankyo.co.jp/%E3%81%82%E3%81%8B%E7%89%9Bdining-yoka-yoka%E3%82%B5%E3%82%AF%E3%83%A9%E3%83%9E%E3%83%81%E5%BA%97/",
+   "https://kumamoto.guide/look/detail/415"
+  ]
+ },
+ "パティスリー麓": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불필요",
+  "solo": "미확인",
+  "note": "케이크 가게, 이트인 4석",
+  "src": [
+   "https://www.hotpepper.jp/strJ001065354/",
+   "https://www.navitime.co.jp/poi?spot=02301-1600179"
+  ]
+ },
+ "黒川温泉どら焼き家どらどら": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불필요",
+  "solo": "미확인",
+  "note": "PayPay 가능(신용카드 정보 없음)",
+  "src": [
+   "https://retty.me/area/PRE43/ARE304/SUB51502/100000797333/",
+   "https://map.yahoo.co.jp/v3/place/Qt2nQSaeusQ"
+  ]
+ },
+ "わろく屋": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "카운터석 있음, 품절 시 종료",
+  "src": [
+   "https://www.kurokawaonsen.or.jp/omise/detail.php?intSKey=17",
+   "https://tabelog.com/kumamoto/A4302/A430203/43000331/dtlrvwlst/B112353293/"
+  ]
+ },
+ "白玉っ子": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "보통",
+  "note": "테이블석 24석, 구로카와엔 ATM 없음 현금 준비",
+  "src": [
+   "https://kumarism.jp/shiratamakkokanmichaya_info/",
+   "https://www.kurokawaonsen.or.jp/faq/"
+  ]
+ },
+ "火の国文龍 総本店": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "카드·전자머니·QR 불가, 카운터 유무 상충",
+  "src": [
+   "https://www.hotpepper.jp/strJ000675065/",
+   "https://www.bunryu.com/"
+  ]
+ },
+ "大黒ラーメン": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터석 있음",
+  "src": [
+   "https://www.hotpepper.jp/strJ000113323/",
+   "https://kumamoto.guide/look/detail/582"
+  ]
+ },
+ "好来ラーメン": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "1인 테이블·카운터석, 품절 시 종료",
+  "src": [
+   "https://www.hotpepper.jp/strJ000581526/",
+   "https://kumamoto.guide/look/detail/582"
+  ]
+ },
+ "玉名ラーメン 千龍": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "현금 전용 식권기, 카운터석",
+  "src": [
+   "https://tadanoramenzukiblog.com/20241027senryuu/",
+   "https://tabelog.com/en/kumamoto/A4303/A430302/43000878/"
+  ]
+ },
+ "天外天 熊本駅店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 13석만, 결제 출처 상충",
+  "src": [
+   "https://www.hotpepper.jp/strJ001267476/",
+   "https://ramen-muscle.com/77246.html/"
+  ]
+ },
+ "会楽園": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "점심 예약 불가, 저녁 코스는 4명~ 사전예약",
+  "src": [
+   "https://www.hotpepper.jp/strJ000650607/",
+   "https://www.gltjp.com/ja/directory/item/16675/"
+  ]
+ },
+ "天草瓢六": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "권장",
+  "solo": "좋음",
+  "note": "카운터 8석, 예약 가능",
+  "src": [
+   "https://ama-kusa.com/",
+   "https://kumamoto.guide/look/detail/458"
+  ]
+ },
+ "いろは食堂": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "신용카드 불가, PayPay·전자머니 가능. 10석",
+  "src": [
+   "https://kumamoto.guide/look/detail/499",
+   "https://kumalike.com/2021/06/05/iroha/"
+  ]
+ },
+ "肥後屋": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불필요",
+  "solo": "미확인",
+  "note": "PayPay 가능(신용카드 정보 없음), 테이크아웃",
+  "src": [
+   "https://www.higosyokuhin.com/pages/company",
+   "https://sarukuma.info/gourmet/post-31055/"
+  ]
+ },
+ "お菓子の香梅 白山本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불필요",
+  "solo": "미확인",
+  "note": "현금·카드·くまモンIC, 카페 영업",
+  "src": [
+   "https://www.kobai.jp/store"
+  ]
+ }
+}

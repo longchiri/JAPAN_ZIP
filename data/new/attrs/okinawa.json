@@ -1,0 +1,176 @@
+{
+ "ポーたま 牧志市場店": {
+  "koMenu": "미확인",
+  "payment": "간편결제 확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "PayPay·교통IC 등 가능, 신용카드 표기 없음",
+  "src": [
+   "https://porktamago.com/shop/001-mks/"
+  ]
+ },
+ "ジャッキーステーキハウス": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "예약 불가(공식)",
+  "src": [
+   "https://steak.co.jp/"
+  ]
+ },
+ "ぶくぶく茶屋 嘉例山房": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "신용카드 불가(관광협회). 간편결제 미확인",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600007344"
+  ]
+ },
+ "我部祖河食堂 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600021058",
+   "https://www.gabusokasoba.com/"
+  ]
+ },
+ "ブルーシール牧港本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600005394"
+  ]
+ },
+ "御菓子御殿 読谷本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/1037"
+  ]
+ },
+ "中本鮮魚てんぷら店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600010214",
+   "https://nakamotosengyoten.com/ko/"
+  ]
+ },
+ "首里そば": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600004409",
+   "https://shurisoba.live-web.jp/"
+  ]
+ },
+ "新山そば": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600013259"
+  ]
+ },
+ "浜屋そば": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600004584",
+   "https://okinawa-hamayasoba.com/"
+  ]
+ },
+ "大城てんぷら店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600011800"
+  ]
+ },
+ "糸満漁民食堂": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600011717"
+  ]
+ },
+ "琉球料理 美榮": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "필수",
+  "solo": "보통",
+  "note": "점심·저녁 모두 요예약, 개별실 중심(1인 이용 가능)",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600004012"
+  ]
+ },
+ "海洋食堂": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "좌석 예약 불가",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600004405"
+  ]
+ },
+ "首里殿内": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600011667",
+   "https://omorokikaku.com/sui/"
+  ]
+ },
+ "古謝そば屋": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600011549",
+   "http://kojasoba.com"
+  ]
+ },
+ "すずらん食堂": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600010447"
+  ]
+ },
+ "海中茶屋": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "신용카드·전자머니 가능",
+  "src": [
+   "https://www.okinawastory.jp/gourmet/600011352"
+  ]
+ }
+}

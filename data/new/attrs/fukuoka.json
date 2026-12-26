@@ -1,0 +1,142 @@
+{
+ "一風堂 大名本店": {
+  "koMenu": "있음",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "카운터 10석 중심, 다국어 메뉴(영·중·한)",
+  "src": [
+   "https://stores.ippudo.com/1001",
+   "https://www.crossroadfukuoka.jp/inbound-shop/15167",
+   "https://tabelog.com/en/fukuoka/A4001/A400103/40025391/"
+  ]
+ },
+ "かさの家": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "카드·교통IC·PayPay 등 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ000112562/"
+  ]
+ },
+ "元祖本吉屋": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "예약은 전화로만 접수, 140석·개별실 위주",
+  "src": [
+   "https://www.hotpepper.jp/strJ000112496/",
+   "https://www.motoyoshiya.jp/reserve/"
+  ]
+ },
+ "博多もつ鍋 前田屋 総本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "권장",
+  "solo": "좋음",
+  "note": "카운터석 있음, 활오징어는 1층 한정이라 층 지정 예약 권장",
+  "src": [
+   "https://tabihime.com/restaurant/motsunabe-maedaya-sohonten/",
+   "https://motsunabe-maedaya.com/store/honten/"
+  ]
+ },
+ "シロヤ 小倉店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불필요",
+  "solo": "미확인",
+  "note": "신용카드 불가, 현금·PayPay만 가능. 테이크아웃 빵집",
+  "src": [
+   "https://www.naruhodo-fukuoka.com/shiroya",
+   "https://tabelog.com/fukuoka/A4004/A400401/40000704/dtlrvwlst/B531649215/"
+  ]
+ },
+ "BEAR FRUITS 門司港本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "카드·PayPay 가능(일부 구정보는 카드 불가), 26석",
+  "src": [
+   "https://r.gnavi.co.jp/hdymwxdj0000/",
+   "https://www.navitime.co.jp/poi?spot=02301-13500045"
+  ]
+ },
+ "一蘭の森 糸島": {
+  "koMenu": "있음",
+  "payment": "미확인",
+  "reserve": "불필요",
+  "solo": "보통",
+  "note": "결제 출처 상충(현금만/카드 가능). 10명 이상 단체만 사전예약, 테이블석",
+  "src": [
+   "https://r.gnavi.co.jp/ggh35xvv0000/",
+   "https://www.crossroadfukuoka.jp/inbound-shop/15211",
+   "https://www.crossroadfukuoka.jp/spot/11795"
+  ]
+ },
+ "大砲ラーメン 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "카운터 15석, 만석 시 이름 적고 대기",
+  "src": [
+   "https://www.hotpepper.jp/strJ000112503/"
+  ]
+ },
+ "柳屋食堂": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "L자 카운터 중심 노포",
+  "src": [
+   "https://gurunavi.nishinippon.co.jp/article/1807/",
+   "https://www.migaki1203.com/20268.html"
+  ]
+ },
+ "九州つるや": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카드·전자머니·QR 모두 불가, 카운터 있음",
+  "src": [
+   "https://www.hotpepper.jp/strJ000567687/"
+  ]
+ },
+ "麺屋 あおい": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 11석, 카드·IC·QR 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ000834593/"
+  ]
+ },
+ "立花うどん": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "PayPay 가능(카드는 출처 상충), 테이블·좌식 136석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000566746/"
+  ]
+ },
+ "ドライブインかわら 立喰いうどん": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "불필요",
+  "solo": "좋음",
+  "note": "식권제 서서 먹는 우동",
+  "src": [
+   "https://tabelog.com/fukuoka/A4007/A400703/40068605/",
+   "https://ameblo.jp/divo-divo/entry-12661324891.html"
+  ]
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "スープカレーGARAKU 札幌本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "보통",
+  "note": "예약 불가, 카운터석 없음, 긴 줄 잦음",
+  "src": [
+   "https://johnny88.jp/garaku/",
+   "https://www.hotpepper.jp/strJ000697432/"
+  ]
+ },
+ "味の三平": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 10석뿐, 카드·전자머니·QR 불가",
+  "src": [
+   "https://www.hotpepper.jp/strJ000100003/"
+  ]
+ },
+ "成吉思汗 だるま 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "카운터 14석, 거의 항상 줄 섬",
+  "src": [
+   "https://sapporo-jingisukan.info/main/"
+  ]
+ },
+ "すみれ 札幌本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "교통IC·QR 결제도 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ000302330/"
+  ]
+ },
+ "おたる政寿司 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 30석, 외국어(영어) 메뉴 있음",
+  "src": [
+   "https://otaru.gr.jp/shop/masazushi_honten",
+   "https://www.hotpepper.jp/strJ000100296/"
+  ]
+ },
+ "小樽洋菓子舗ルタオ本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "きくよ食堂 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "보통",
+  "note": "본점은 좌석 예약 안 받음, 테이블석만",
+  "src": [
+   "https://hakodate-kikuyo.com/locations.html",
+   "https://www.hotpepper.jp/strJ000100184/"
+  ]
+ },
+ "六花亭 帯広本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "찻집 예약 안 받음",
+  "src": [
+   "https://www.rokkatei.co.jp/shop/"
+  ]
+ },
+ "雪印パーラー 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "若鶏時代なると 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "彩未": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카드 불가, 전자머니·PayPay 가능, 카운터 10석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000303376/"
+  ]
+ },
+ "スープカリー 藍色": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "おざわ": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터석 있음(16석), 카드·전자머니·QR 불가",
+  "src": [
+   "https://www.hotpepper.jp/strJ001068419/"
+  ]
+ },
+ "北の味 大助": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터석 있음, 1인 손님 안내, 오토시 440엔",
+  "src": [
+   "https://www.hotpepper.jp/strJ001227152/"
+  ]
+ },
+ "小樽・蕎麦屋・籔半": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "외국어(영어) 메뉴 있음",
+  "src": [
+   "https://otaru.gr.jp/shop/yabuhan"
+  ]
+ },
+ "あまとう本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://otaru.gr.jp/shop/amato-honten"
+  ]
+ },
+ "伊勢鮨": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "전화로 2개월 전부터 예약 접수",
+  "src": [
+   "https://otaru.gr.jp/shop/isezushi",
+   "https://www.hotpepper.jp/strJ000256504/"
+  ]
+ },
+ "茶房ひし伊": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "1층 카운터석·박스석, 카드·전자머니·QR 불가",
+  "src": [
+   "https://hakodate-kankou.com/spot/706/",
+   "https://www.hotpepper.jp/strJ000100226/"
+  ]
+ },
+ "やきだんご 銀月": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "카드 불가, 전자머니·PayPay 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ000940299/"
+  ]
+ },
+ "千秋庵総本家 宝来町本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "JCB·AMEX, 전자머니 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ000946194/"
+  ]
+ },
+ "あさひかわラーメン村": {
+  "koMenu": "미확인",
+  "payment": "간편결제 확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "PayPay·LINE Pay·Alipay, 외국어 메뉴 있음",
+  "src": [
+   "https://www.ramenmura.com/"
+  ]
+ },
+ "北の屋台": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ }
+}

@@ -1,0 +1,201 @@
+{
+  "北極星 心斎橋本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "보통",
+    "note": "카드·Edy·iD 가능, QR 불가, 카운터석 없음(74석)",
+    "src": [
+      "https://www.hotpepper.jp/strJ000109256/"
+    ]
+  },
+  "りくろーおじさんの店 なんば本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "매장 예약 불가, 2·3층 카페는 TableCheck 안내",
+    "src": [
+      "https://www.rikuro.co.jp/shoplist/134.html"
+    ]
+  },
+  "五感 北浜本館": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "살롱은 도착순 안내, 영어 메뉴 있음",
+    "src": [
+      "https://patisserie-gokan.co.jp/salon/"
+    ]
+  },
+  "お好み焼き 福太郎 本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "현재 예약 받지 않음",
+    "src": [
+      "https://2951.jp/"
+    ]
+  },
+  "モンシェール 堂島本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.mon-cher.com/"
+    ]
+  },
+  "たこ梅 本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "전화 예약만 가능(15시~), 24석·90분제",
+    "src": [
+      "https://www.takoume.jp/store/"
+    ]
+  },
+  "吉野寿司": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "본점 2층 식사, 평일만 영업",
+    "src": [
+      "https://www.yoshino-sushi.co.jp/"
+    ]
+  },
+  "純喫茶 アメリカン": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "현재 예약 받지 않음",
+    "src": [
+      "https://www.junkissa-american.com/"
+    ]
+  },
+  "TAKAMURA Wine & Coffee Roasters": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.takamuranet.com/"
+    ]
+  },
+  "551蓬莱 本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "보통",
+    "note": "카드만(전자머니·QR 불가), 112석 테이블·원탁, 카운터 없음",
+    "src": [
+      "https://www.hotpepper.jp/strJ000508267/"
+    ]
+  },
+  "八重勝": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카드·전자머니·QR 불가, 49석 전부 카운터, 개점 전 줄",
+    "src": [
+      "https://www.hotpepper.jp/strJ000109277/"
+    ]
+  },
+  "お好み焼 きじ 本店": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "불가",
+    "solo": "좋음",
+    "note": "카드 불가·예약 불가, 20석, 철판 앞 카운터",
+    "src": [
+      "https://shinume.com/shop/%E3%81%8D%E3%81%98/"
+    ]
+  },
+  "道頓堀本店 はり重グリル": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "카드 5종 가능, 전자머니·QR 불가, 58석",
+    "src": [
+      "https://www.hotpepper.jp/strJ000109305/"
+    ]
+  },
+  "丸福珈琲店 千日前本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "보통",
+    "note": "카드·교통IC·PayPay 등 가능, 117석 카운터 없음",
+    "src": [
+      "https://www.hotpepper.jp/strJ000109584/"
+    ]
+  },
+  "元祖たこ焼き 会津屋 本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "카드 불가(2021 정보), PayPay 가능 여부 엇갈림",
+    "src": [
+      "https://www.hotpepper.jp/strJ000109472/"
+    ]
+  },
+  "丸万寿司本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "카드 가능, 예약 가능",
+    "src": [
+      "https://www.tenjin123.com/shops/%e4%b8%b8%e4%b8%87%e5%af%bf%e5%8f%b8%e6%9c%ac%e5%ba%97/"
+    ]
+  },
+  "喫茶モンブラン": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "보통",
+    "note": "신용카드 불가(기타 결제 미기재), 테이블 14석",
+    "src": [
+      "https://www.tenjin123.com/shops/%e5%96%ab%e8%8c%b6%e3%83%a2%e3%83%b3%e3%83%96%e3%83%a9%e3%83%b3/"
+    ]
+  },
+  "甘党喫茶 菊水": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "보통",
+    "note": "테이블 30석",
+    "src": [
+      "https://www.tenjin123.com/shops/%e7%94%98%e5%85%9a%e5%96%ab%e8%8c%b6-%e8%8f%8a%e6%b0%b4/"
+    ]
+  },
+  "人類みな麺類 本店": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "현금만(2025 방문기), 오픈키친 카운터석, 1시간 대기도",
+    "src": [
+      "https://reerac.net/blog/2025/10/02/%E7%B4%841%E6%99%82%E9%96%93%E5%BE%85%E3%81%A1%E3%81%AE%E8%A1%8C%E5%88%97%E3%81%A0%E3%81%A3%E3%81%9F%E3%81%91%E3%81%A9%E7%A2%BA%E3%81%8B%E3%81%AB%E7%BE%8E%E5%91%B3%E3%81%97%E3%81%8B%E3%81%A3%E3%81%9F/",
+      "https://jinrui-minamenrui.com/"
+    ]
+  },
+  "ぼてぢゅう本店 道頓堀": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카드·교통IC·QR 모두 가능, 43석 카운터 있음",
+    "src": [
+      "https://www.hotpepper.jp/strJ000444896/"
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+{
+ "伊達の牛たん本舗 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전화·웹 예약 가능",
+  "src": [
+   "https://www.sentabi.jp/features/42",
+   "https://www.dategyu.jp/restaurant/"
+  ]
+ },
+ "かき松島こうは 松島海岸駅前1号店": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://www.hotpepper.jp/strJ000939544/"
+  ],
+  "note": "카드·전자머니·QR 불가, 14석"
+ },
+ "田里津庵": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전자머니·QR도 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ001270347/"
+  ]
+ },
+ "ちゅんちゅん堂": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "영어 대응",
+  "src": [
+   "https://www.sentabi.jp/spots/219"
+  ]
+ },
+ "旨味太助": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 12석",
+  "src": [
+   "https://www.sentabi.jp/spots/303",
+   "https://www.hotpepper.jp/strJ000302298/"
+  ]
+ },
+ "牛たん 一福": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "QR 결제도 가능, 전화·메일 예약 가능",
+  "src": [
+   "https://www.sentabi.jp/features/42",
+   "https://www.hotpepper.jp/strJ000100947/"
+  ]
+ },
+ "炭焼き牛たん おやま": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "좋음",
+  "note": "1층 카운터석, 16석",
+  "src": [
+   "https://www.sentabi.jp/features/42",
+   "https://www.gyuutan.net/"
+  ]
+ },
+ "牛屋 たん兵衛": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "QR 결제도 가능",
+  "src": [
+   "https://www.sentabi.jp/features/42"
+  ]
+ },
+ "奥州仙台七福 牛タンの一仙": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터석 있음",
+  "src": [
+   "https://www.sentabi.jp/features/42",
+   "https://t029600.gorp.jp/"
+  ]
+ },
+ "地酒と宮城のうまいもん処 斎太郎": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "통풍나베는 전날까지 전화 예약 필요",
+  "src": [
+   "https://www.sentabi.jp/spots/315"
+  ]
+ },
+ "ほそやのサンド": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 12석뿐",
+  "src": [
+   "https://www.hotpepper.jp/strJ000277420/"
+  ]
+ },
+ "定義とうふ店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "牛たんの店 赤間精肉店": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "테이블 15석",
+  "src": [
+   "https://www.hotpepper.jp/strJ001069742/"
+  ]
+ },
+ "松月食堂": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "味処 さんとり茶屋": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "GREAT DANE BREWING": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "QR·교통IC 가능",
+  "src": [
+   "https://www.sentabi.jp/spots/218"
+  ]
+ },
+ "塩竈 すし哲 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": [
+   "https://sushitetsu2917.gorp.jp/"
+  ],
+  "note": "30석"
+ },
+ "中国料理 龍亭": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터석 있음",
+  "src": [
+   "https://www.hotpepper.jp/strJ001219246/",
+   "https://sendaiminami-tusin.com/ryutei/"
+  ]
+ }
+}

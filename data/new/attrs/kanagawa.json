@@ -1,0 +1,193 @@
+{
+  "しらす問屋 とびっちょ 江の島本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "신용카드 불가(전자머니 미확인), 48석",
+    "src": [
+      "https://www.hotpepper.jp/strJ000105106/"
+    ]
+  },
+  "田むら銀かつ亭": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "예약 불가, 유료 FastPass로 대기 단축",
+    "src": [
+      "http://ginkatsutei.jp/"
+    ]
+  },
+  "ホテルニューグランド コーヒーハウス ザ・カフェ": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불필요",
+    "solo": "미확인",
+    "note": "대부분 예약 없이 입장, 식사 손님만 일부 예약석",
+    "src": [
+      "https://www.hotel-newgrand.co.jp/the-cafe/"
+    ]
+  },
+  "景徳鎮 本館": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카드는 3,000엔 이상, 1인 주문 코스 있음",
+    "src": [
+      "http://www.keitokuchin.co.jp/information/",
+      "https://r.gnavi.co.jp/g274800/"
+    ]
+  },
+  "はつ花そば 本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "JCB·AMEX·Diners만, 전자머니·QR 불가",
+    "src": [
+      "https://www.hotpepper.jp/strJ000104989/"
+    ]
+  },
+  "家系総本山 吉村家": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "식권제, 카운터석 교대 입장, 일부 토핑은 현금",
+    "src": [
+      "https://compass-travel.hatenablog.com/entry/yokohama-yoshimuraya"
+    ]
+  },
+  "勝烈庵 馬車道総本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "1층 카운터석, 좌석 예약은 평일 2명 이상만",
+    "src": [
+      "https://katsuretsuan.co.jp/restaurants/"
+    ]
+  },
+  "萬里 野毛本店": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카드·전자머니·QR 불가, 1층 카운터 7석",
+    "src": [
+      "https://www.hotpepper.jp/strJ000210255/"
+    ]
+  },
+  "ホッピー仙人": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "8석 좁은 가게, 못 앉으면 서서 마시기",
+    "src": [
+      "https://www.hotpepper.jp/strJ000249884/"
+    ]
+  },
+  "だるま料理店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "",
+    "src": [
+      "https://hacooda.com/facility/%E3%81%A0%E3%82%8B%E3%81%BE%E6%96%99%E7%90%86%E5%BA%97/"
+    ]
+  },
+  "くろば亭": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "좋음",
+    "note": "카운터 8석·좌식 22석",
+    "src": [
+      "https://kurobatei.com/"
+    ]
+  },
+  "TSUNAMI": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "신용카드·PayPay 가능, 70석",
+    "src": [
+      "https://www.navyburger.com/tsunami.php"
+    ]
+  },
+  "あさひ本店": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "현금만, 줄 중간 식권기로 구매",
+    "src": [
+      "https://www.tabiulala.com/kamasho/spot077/"
+    ]
+  },
+  "豊島屋 本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "카드·iD·QUICPay·PayPay 등 가능",
+    "src": [
+      "https://www.hotpepper.jp/strJ001065165/"
+    ]
+  },
+  "玉泉亭 本店": {
+    "koMenu": "미확인",
+    "payment": "현금만",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "카드·전자머니·QR 불가, 42석",
+    "src": [
+      "https://www.hotpepper.jp/strJ000104692/"
+    ]
+  },
+  "元祖ニュータンタンメン本舗 京町店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "신용카드·전자머니 불가, PayPay만 가능",
+    "src": [
+      "https://www.hotpepper.jp/strJ000207373/"
+    ]
+  },
+  "Bergfeld 雪ノ下本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "카드·교통IC 가능, 카페 병설",
+    "src": [
+      "https://kamakura.boooon.site/restaurant/bergfeld-yukinoshita/"
+    ]
+  },
+  "段葛こ寿々": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "보통",
+    "note": "신용카드·전자머니 불가, d払い만 가능, 좌식석",
+    "src": [
+      "https://www.hotpepper.jp/strJ000104796/"
+    ]
+  },
+  "ういろう": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "신용카드 불가(전자머니 미확인), 찻집 18석",
+    "src": [
+      "https://tabiiro.jp/gourmet/s/303610-odawara-uirou/"
+    ]
+  }
+}

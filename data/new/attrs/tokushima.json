@@ -1,0 +1,158 @@
+{
+  "ラーメン東大 大道本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://ramen-todai.com/topics/shop/43/"
+    ]
+  },
+  "渭水苑": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "필수",
+    "solo": "미확인",
+    "note": "디너만 예약제, 점심은 미확인",
+    "src": [
+      "https://www.awanavi.jp/archives/spot/1540"
+    ]
+  },
+  "UZUrhythm（ウズリズム）": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.awanavi.jp/archives/spot/2367",
+      "https://uzurhythm.jp/information"
+    ]
+  },
+  "うづ乃家": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.awanavi.jp/archives/spot/2378",
+      "https://www.udunoya.com/"
+    ]
+  },
+  "レストラン大歩危峡まんなか": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.awanavi.jp/archives/spot/2255"
+    ]
+  },
+  "阿波麦酒（直営店・焼鳥酒蔵 よい鳥）": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불필요",
+    "solo": "좋음",
+    "note": "1인 손님 환영·카운터석, 예약도 가능",
+    "src": [
+      "https://www.awanavi.jp/archives/spot/3050",
+      "https://www.awa-mugishu.com/yoidori"
+    ]
+  },
+  "徳島ラーメン奥屋本店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "신용카드·QR 결제 가능(공식)",
+    "src": [
+      "https://www.awanavi.jp/archives/spot/1451",
+      "https://okuya.co.jp/honten/index.html"
+    ]
+  },
+  "中華そば ふく利 北島本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.awanavi.jp/archives/spot/1962"
+    ]
+  },
+  "中華そば 田村": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "공식 사이트 정기휴무 수·목",
+    "src": [
+      "https://www.awanavi.jp/archives/spot/1965",
+      "https://tamura-men.com/wp/access/"
+    ]
+  },
+  "山のせ 石井本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.awanavi.jp/archives/spot/1536",
+      "https://www.yamanoce.co.jp/yamanose/shop"
+    ]
+  },
+  "手打ちそば 無有庵": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.awanavi.jp/archives/spot/1538",
+      "https://muyuuan.jp/store/"
+    ]
+  },
+  "中華そば いのたに本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.awanavi.jp/archives/spot/2430"
+    ]
+  },
+  "支那そば 巽屋": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://r.gnavi.co.jp/68jhe9ch0000/"
+    ]
+  },
+  "RISE & WIN Brewing Co. BBQ & General Store": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "공식 예약 페이지 있음",
+    "src": [
+      "https://www.kamikatz.jp/brewery/"
+    ]
+  },
+  "岡本中華 小松島本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://okamoto1951.jp/store/"
+    ]
+  },
+  "舩本うどん 高島本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://naruto-tourism.jp/jp/27190"
+    ]
+  }
+}

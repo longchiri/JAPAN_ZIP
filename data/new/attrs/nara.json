@@ -1,0 +1,133 @@
+{
+  "志津香 公園店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "보통",
+    "note": "의자석 43석, 예약 안내 페이지 별도",
+    "src": [
+      "https://kamameshi-shizuka.jp/free/kouen"
+    ]
+  },
+  "平宗 奈良店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "점심 예약은 10명 이상 단체만",
+    "src": [
+      "https://hiraso.jp/shop/shop-nara/"
+    ]
+  },
+  "まほろば大仏プリン本舗 本店 プリンの森・カフェ": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://daibutsu-purin.com/shop/"
+    ]
+  },
+  "くるみの木 一条店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.kuruminoki.co.jp/ichijyo/"
+    ]
+  },
+  "中谷堂": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://nakatanidou.jp/shop"
+    ]
+  },
+  "ゐざさ 東大寺門前夢風ひろば店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "note": "현금·카드·PayPay·Alipay·WeChatPay, 2층 식사처",
+    "src": [
+      "https://www.izasa.co.jp/shop/todaiji-new/"
+    ]
+  },
+  "春鹿 今西清兵衛商店": {
+    "koMenu": "미확인",
+    "payment": "카드 가능",
+    "reserve": "불필요",
+    "solo": "미확인",
+    "note": "시음 예약 불필요(4~8명 단체만 예약), 현금·카드",
+    "src": [
+      "https://www.harushika.com/visit-brewery/"
+    ]
+  },
+  "本家菊屋 本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.kikuya.co.jp/"
+    ]
+  },
+  "吉野本葛 天極堂 奈良本店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://narashikanko.or.jp/feature/gourmet"
+    ]
+  },
+  "釜飯茶漬け GRANCHA": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://narashikanko.or.jp/feature/gourmet"
+    ]
+  },
+  "鹿の舟 竈": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "불가",
+    "solo": "미확인",
+    "note": "좌석 예약·식사 보관 받지 않음",
+    "src": [
+      "https://www.kuruminoki.co.jp/shikanofune/kamado/"
+    ]
+  },
+  "はり新": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://narashikanko.or.jp/feature/gourmet"
+    ]
+  },
+  "江戸川 ならまち店": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://narashikanko.or.jp/feature/gourmet"
+    ]
+  },
+  "樫舎": {
+    "koMenu": "미확인",
+    "payment": "미확인",
+    "reserve": "미확인",
+    "solo": "미확인",
+    "src": [
+      "https://www.kasiya.jp/tenpo/index.html"
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+ "大洗町漁協「かあちゃんの店」": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "별관은 평일 단체 예약 전용",
+  "src": [
+   "https://weekendibaraki.com/introduce/kaachan/"
+  ]
+ },
+ "SEA BiRDS CAFE": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "결제 정보가 출처마다 엇갈림(공식 사이트 접속 불가)",
+  "src": []
+ },
+ "サザコーヒー本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "현금·카드·간편결제 가능",
+  "src": [
+   "https://hitachinaka-sa.com/eat"
+  ]
+ },
+ "海鮮すし 海花亭": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "신용카드 불가, 테이블석만. 단체는 전화 예약",
+  "src": [
+   "https://www.hotpepper.jp/strJ000101851/",
+   "https://www.nakaminato-osakanaichiba.jp/en/shoplist/kaikatei"
+  ]
+ },
+ "港食堂かじま": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "낮 10~16시 영업, 밤은 예약제",
+  "src": [
+   "https://www.oarai-info.jp/spot/postid_3067/"
+  ]
+ },
+ "味の店 たかはし": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "보통",
+  "note": "카드·전자머니·QR 불가, 테이블 8석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000975108/"
+  ]
+ },
+ "大洗シーサイドホテル レストラン ウィスタリア": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "불가",
+  "solo": "미확인",
+  "note": "예약 안 받음, 도착순 안내(10명 이상 점심 별도)",
+  "src": [
+   "http://ooarai-seasidehotel.co.jp/restaurant",
+   "https://www.ibarakiguide.jp/spot.php?mode=detail&code=704"
+  ]
+ },
+ "元祖あんこう鍋 山翠": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "영어 메뉴 있음, 넷 예약 가능, 카운터석 있음",
+  "src": [
+   "https://www.hotpepper.jp/strJ000101799/",
+   "https://www.ibarakiguide.jp/spot.php?mode=detail&code=678"
+  ]
+ },
+ "村屋東亭": {
+  "koMenu": "미확인",
+  "payment": "간편결제만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "카드·전자머니 불가, PayPay 가능",
+  "src": [
+   "https://www.hotpepper.jp/strJ000102210/"
+  ]
+ },
+ "大津漁協直営 市場食堂": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "예약은 가능한 범위에서 받음(주말·성수기 거절 가능)",
+  "src": [
+   "https://ootsuichisyoku.main.jp/question.html"
+  ]
+ },
+ "大洗 老舗すし店 栗崎屋": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "평일만 전화 예약, 주말·공휴일 점심 예약 불가",
+  "src": [
+   "http://www.kurisakiya.co.jp/category/2107016.html"
+  ]
+ },
+ "味ごよみ宮田": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "QR 가능, 전자머니 불가",
+  "src": [
+   "https://www.hotpepper.jp/strJ000305709/"
+  ]
+ },
+ "お好み焼き 道": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 몇 석",
+  "src": [
+   "https://www.hotpepper.jp/strJ000305730/"
+  ]
+ },
+ "寿司 藤": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터석 있음",
+  "src": [
+   "https://www.ibarakiguide.jp/spot.php?mode=detail&code=1474"
+  ]
+ },
+ "山賊料理 前原": {
+  "koMenu": "미확인",
+  "payment": "현금만",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "카드·전자머니·QR 불가",
+  "src": [
+   "https://www.hotpepper.jp/strJ000307961/"
+  ]
+ }
+}

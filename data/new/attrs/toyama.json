@@ -1,0 +1,101 @@
+{
+ "宇奈月麦酒館": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "레스토랑 정기휴무 수요일, 겨울 시간 변경",
+  "src": []
+ },
+ "鮨金": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "카운터 8석 · 전날까지 예약 특전",
+  "src": [
+   "https://www.toyamawan-sushi.jp/shop/764/",
+   "https://www.info-toyama.com/attractions/90022"
+  ]
+ },
+ "歩寿司本家": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전날까지 예약 특전 · 좌식 위주 50석",
+  "src": [
+   "https://www.toyamawan-sushi.jp/shop/687/"
+  ]
+ },
+ "美喜鮨本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "재료비 상승으로 도야마만 스시 제공 일시 중단",
+  "src": [
+   "https://www.toyamawan-sushi.jp/shop/736/"
+  ]
+ },
+ "浪花鮨 本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전날까지 예약 특전",
+  "src": [
+   "https://www.toyamawan-sushi.jp/shop/955/"
+  ]
+ },
+ "川喜": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "신용카드 불가 표기, 간편결제 여부 미확인",
+  "src": [
+   "https://www.toyamawan-sushi.jp/shop/838/"
+  ]
+ },
+ "小政寿し": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전날까지 예약 특전",
+  "src": [
+   "https://www.toyamawan-sushi.jp/shop/817/"
+  ]
+ },
+ "魚市場食堂": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "현금·캐시리스 결제 표기(종류 미기재)",
+  "src": [
+   "https://www.kitokitohimi.com/site/gourmet/uoichibashokudou.html"
+  ]
+ },
+ "うどん茶屋 海津屋": {
+  "koMenu": "미확인",
+  "payment": "간편결제 확인",
+  "reserve": "미확인",
+  "solo": "좋음",
+  "note": "현금·PayPay·히미Pay · 카운터석 있음",
+  "src": [
+   "https://www.kitokitohimi.com/site/gourmet/udonchaya-kaizuya.html"
+  ]
+ },
+ "とやま鮨 海富山": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "전날까지 예약 특전",
+  "src": [
+   "https://www.toyamawan-sushi.jp/shop/1078/"
+  ]
+ }
+}

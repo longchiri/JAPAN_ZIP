@@ -453,7 +453,7 @@
   "price": "1인 ¥1,300~3,000",
   "low": 1300,
   "hours": "월~토 10:00~21:20 / 일 09:00~21:00",
-  "closed": "히로메 시장 휴관일 (1/1 등, 임시휴업 공지 확인)",
+  "closed": "히로메 시장 휴관일 (1/1 등), 2026/12/22, 2026/12/31, 2027/1/2, 2027/1/3, 임시휴업 공지 확인",
   "hoursType": "official",
   "hoursSource": "https://hirome.co.jp/shop-details.php?id=36",
   "hoursCheckedAt": "2026-12-22",

@@ -1,0 +1,157 @@
+{
+ "ラ コリーナ近江八幡": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "つるやパン 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "近江肉せんなり亭 伽羅": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "넷 예약 창구 있음",
+  "src": [
+   "https://global.biwako-visitors.jp/ko/things-to-do/23681/",
+   "http://kyara.sennaritei.jp/"
+  ]
+ },
+ "近江牛 岡喜本店": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "NFC 결제 가능",
+  "src": [
+   "https://global.biwako-visitors.jp/ko/things-to-do/23669/"
+  ]
+ },
+ "叶匠壽庵 長等総本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "체크카드 가능 표기(신용카드 미표기)",
+  "src": [
+   "https://global.biwako-visitors.jp/ko/things-to-do/23530/"
+  ]
+ },
+ "逢坂山 かねよ": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "본점은 전화 예약만, 레스토랑동은 예약 불가",
+  "src": [
+   "https://global.biwako-visitors.jp/ko/things-to-do/23543/",
+   "http://www.kaneyo.in/"
+  ]
+ },
+ "ブルーベリーフィールズ紀伊國屋": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "長浜浪漫ビール": {
+  "koMenu": "미확인",
+  "payment": "카드 가능",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "NFC 결제 가능",
+  "src": [
+   "https://global.biwako-visitors.jp/ko/things-to-do/23736/"
+  ]
+ },
+ "鳥喜多 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "翼果楼": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "茂美志屋 本店": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "京極寿司": {
+  "koMenu": "없음",
+  "payment": "미확인",
+  "reserve": "권장",
+  "solo": "좋음",
+  "note": "메뉴 일본어만, 카운터는 기본 예약제(전화·방문만)",
+  "src": [
+   "https://kyougokuzushi.jp/"
+  ]
+ },
+ "住茂登": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "필수",
+  "solo": "미확인",
+  "note": "사전 예약제(당일 예약 가능)",
+  "src": [
+   "http://sumimoto-kamo.com/"
+  ]
+ },
+ "手打ち蕎麦 みたに": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "本家鶴喜そば": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "徳山鮓": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "src": []
+ },
+ "醒井楼": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "저녁은 예약 필요, 점심 예약 여부 미확인",
+  "src": [
+   "https://kitabiwako.jp/spot/spot_473"
+  ]
+ },
+ "鳥新": {
+  "koMenu": "미확인",
+  "payment": "미확인",
+  "reserve": "미확인",
+  "solo": "미확인",
+  "note": "가모스키는 예약 필요(2인~)",
+  "src": [
+   "https://kitabiwako.jp/spot/spot_2688"
+  ]
+ }
+}
