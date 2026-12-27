@@ -15,7 +15,23 @@ function attrs(p,full){
   const src=(p.attrSrc||[]).map(link).filter(Boolean).map((u,i)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">근거${i+1} ↗</a>`).join(' · ');
   return `<div><b>🙋 이용 정보</b><div class="jz-attrs">${tags}</div>${p.attrNote?`<p>${esc(p.attrNote)}</p>`:''}<small>표시가 없는 항목은 확인하지 못한 내용이에요.${src?' '+src:''}</small></div>`;
 }
-window.JZInfo={attrs};
+function smokeText(p){
+  if(!p||!p.smoking)return '';
+  const label=p.smokingLabel||(p.smoking==='room'?'흡연실 있음':p.smoking==='no'?'금연':'흡연 가능');
+  return (p.smoking==='no'?'🚭 ':'🚬 ')+label;
+}
+function badges(p){
+  if(!p)return '';const b=[];
+  if(p.tabelogRating!=null&&Number.isFinite(Number(p.tabelogRating)))b.push(`<span class="jz-badge jz-badge-rating">⭐ ${esc(Number(p.tabelogRating).toFixed(2))}</span>`);
+  if(p.award)b.push(`<span class="jz-badge jz-badge-award">🏆 ${esc(p.award)}</span>`);
+  if(p.historicTag)b.push(`<span class="jz-badge jz-badge-historic">${String(p.historicTag).indexOf('100')>=0?'🏯':'🏮'} ${esc(p.historicTag)}${p.foundedYear?' · '+esc(p.foundedYear)+'년':''}</span>`);
+  else if(p.foundedYear)b.push(`<span class="jz-badge jz-badge-founded">🏮 창업 ${esc(p.foundedYear)}년</span>`);
+  if(p.smoking)b.push(`<span class="jz-badge ${p.smoking==='no'?'jz-badge-smokefree':'jz-badge-smoke'}">${esc(smokeText(p))}</span>`);
+  if(p.priceLabel)b.push(`<span class="jz-badge jz-badge-price">💴 ${esc(p.priceLabel)}</span>`);
+  if(p.lateNight)b.push(`<span class="jz-badge jz-badge-late">🌙 ${esc(p.lateNightNote||'심야 영업')}</span>`);
+  return b.length?`<div class="jz-badges">${b.join('')}</div>`:'';
+}
+window.JZInfo={attrs,badges,smokeText};
 // 전화번호는 눌러서 바로 걸 수 있게
 const tel=v=>esc(v).replace(/(\+?\d[\d-]{7,}\d)|^(\d{3})$/g,m=>`<a href="tel:${m.replace(/-/g,'')}">${m}</a>`);
 const root=document.getElementById('jzEmergency'),E=window.JZ_EMERGENCY;if(!root)return;

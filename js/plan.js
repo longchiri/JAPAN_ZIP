@@ -196,19 +196,17 @@ function jzMenuLine(r,place){
 window.jzGuess=jzGuess;window.jzMenuLine=jzMenuLine;
 /* ---------- 🍽️ 뭐 먹을까? 음식 분류 12개 (가게 종류 기준 · 추정) ---------- */
 // [키, 이름, 가게 종류 키들, 체인 종류/텍스트 정규식, 이 분류에 넣는 OSM kind]
+/* 일본 음식 위주 메뉴 바: [키, 라벨, jzGuess 키, 텍스트 정규식, OSM kind] — 2026-12 개편 */
 const FOODCATS=[
- ['beef','🥩 소고기',['yakiniku','gyudon','steak','gyutan','shabu','teppan'],/소고기|규동|규메시|야키니쿠|스테이크|우설|규탄|함바그|햄버그|와규|스키야키|샤부샤부|焼肉|牛|すき焼|精肉|肉料理/,[]],
- ['pork','🐷 돼지고기',['tonkatsu','kushikatsu','okisoba'],/돼지|돈카츠|가츠동|쿠시카츠|생강구이|豚|とんかつ/,[]],
- ['chicken','🍗 닭고기',['yakitori','motsunabe'],/닭|야키토리|가라아게|치킨|오야코동|미즈타키|焼鳥|焼き鳥|鶏/,[]],
- ['sea','🐟 회·초밥·해산물',['sushi','kaiten','seafood','unagi','fugu','crab'],/초밥|스시|회전초밥|생선회|모둠회|회덮밥|사시미|해산물|생선|장어|대게|털게|게살|게 요리|굴|카이센|고마사바|寿司|鮨|海鮮|うなぎ|鰻|鮎|蒲鉾|しらす|魚|あんこう|海産/,[]],
- ['noodle','🍜 면',['ramen','udon','soba','champon','okisoba'],/라멘|우동|소바|짬뽕|츠케멘|탄멘|냉면|소면|ラーメン|うどん|そば|蕎麦|麺/,[]],
- ['rice','🍚 밥·정식·덮밥',['teishoku','washoku','gyudon','tempura','onigiri','tonkatsu'],/정식|덮밥|규동|텐동|가츠동|오야코동|밥|오니기리|도시락|定食|料亭|料理屋|京料理|懐石|割烹|精進|会席|料理旅館|日本料理|有職|仕出し|弁当|湯豆腐|豆富料理/,[]],
- ['curry','🍛 카레',['curry','soupcurry','indian'],/카레|カレー/,[]],
- ['asian','🥟 중화·한식·아시아',['chinese','korean','thai','champon'],/중화|중식|교자|만두|한식|태국|베트남|쌀국수|中華|中国|餃子/,[]],
- ['western','🍝 양식',['italian','pizza','french','yoshoku','famires','burger','steak','kitchen','bal'],/양식|이탈리안|파스타|피자|프렌치|오므라이스|함바그|햄버거|버거|패밀리|도리아|イタリア|フランス|洋食/,[]],
- ['teppan','🍢 철판·길거리 간식',['okonomi','takoyaki','taiyaki','crepe'],/오코노미|타코야키|몬자|타이야키|크레페|お好み|たこ焼/,[]],
- ['drink','🍺 술·안주',['izakaya','yakitori','oden','bar','snack','bal','kushikatsu'],/술집|술과|이자카야|사케|타치노미|와인|야키토리|居酒屋|焼鳥|酒造|焼酎|おでん/,['i','b','p']],
- ['sweet','☕ 카페·디저트',['cafe','kissa','starbucks','bakery','sweets','gelato','crepe','taiyaki'],/카페|커피|디저트|빵|케이크|화과자|킷사|도넛|아이스크림|パン|カフェ|喫茶|スイーツ|和菓子|菓子|甘味|茶屋|茶房|団子|餅|煎餅|八ツ橋|羊羹|フルーツ/,['c','k']],
+ ['sashimi','🍣 사시미·스시',['sushi','kaiten','seafood','fugu','crab'],/스시|초밥|사시미|해산물|회덮밥|카이센|고마사바|刺身|さしみ|寿司|鮨|すし|海鮮|海鮮丼|魚/,[]],
+ ['izakaya','🏮 이자카야·야키토리',['izakaya','yakitori','oden','bar','snack','bal','kushikatsu','motsunabe'],/이자카야|야키토리|꼬치|모츠|술집|居酒屋|酒場|やきとり|焼鳥|焼き鳥|もつ|立飲|立ち飲み|おでん|串カツ/,['i','b','p']],
+ ['ramen','🍜 라멘·츠케멘',['ramen'],/라멘|츠케멘|ラーメン|らーめん|らぁめん|つけ麺|中華そば|中華ソバ|中華麺|麺屋|麺処/,[]],
+ ['gyutan','🥩 우설·야키니쿠',['yakiniku','gyutan','shabu','steak','gyudon','teppan'],/우설|규탄|야키니쿠|호르몬|스키야키|샤부샤부|스테이크|牛タン|牛たん|焼肉|焼き肉|ホルモン|すき焼|ジンギスカン|ステーキ/,[]],
+ ['tonkatsu','🍱 돈카츠·양식',['tonkatsu','yoshoku','kitchen','burger','famires','curry','italian','pizza','french'],/돈카츠|돈가스|양식|오므라이스|함박|경양식|카레|とんかつ|豚カツ|洋食|オムライス|ハンバーグ|グリル|カレー|ハンバーガー|パスタ|ピザ|フレンチ/,[]],
+ ['soba','🍲 소바·우동',['soba','udon','champon','okisoba'],/소바|우동|蕎麦|そば|うどん|饂飩|짬뽕|皿うどん|沖縄そば/,[]],
+ ['eel','🍢 장어·텐푸라',['unagi','tempura'],/장어|텐푸라|덴푸라|텐동|튀김|うなぎ|鰻|天ぷら|天麩羅|天丼|ひつまぶし/,[]],
+ ['monja','🥟 몬자·오코노미야키',['okonomi','takoyaki'],/몬자|오코노미야키|타코야키|もんじゃ|お好み焼|たこ焼/,[]],
+ ['sweet','☕ 카페·디저트',['cafe','kissa','starbucks','bakery','sweets','gelato','crepe','taiyaki'],/카페|커피|디저트|빵|케이크|화과자|킷사|파르페|도넛|아이스크림|パン|カフェ|喫茶|スイーツ|和菓子|菓子|甘味|茶屋|茶房|団子|餅|八ツ橋|羊羹|フルーツ|パフェ/,['c','k']],
 ];
 function jzFoodCats(r){
   if(r._fc)return r._fc;
