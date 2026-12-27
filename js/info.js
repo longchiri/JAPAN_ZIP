@@ -32,7 +32,14 @@ function badges(p){
   if(p.lateNight)b.push(`<span class="jz-badge jz-badge-late">🌙 ${esc(p.lateNightNote||'심야 영업')}</span>`);
   return b.length?`<div class="jz-badges">${b.join('')}</div>`:'';
 }
-window.JZInfo={attrs,badges,smokeText};
+function reserveChip(p){
+  if(!p||p.reserveUrl||!p.reserve)return '';
+  if(p.reserve==='불가')return '<span class="btn btn-reserve-off" title="온라인 예약 없음 · 현장 대기">🚶 예약 불가</span>';
+  if(p.reserve==='불필요')return '<span class="btn btn-reserve-off" title="예약 없이 입장">🚶 예약 없이 입장</span>';
+  const note=p.reserveNote?esc(p.reserveNote):'전화 예약 문의';
+  return `<span class="btn btn-reserve-alt" title="온라인 예약 링크는 확인되지 않음">☎️ ${note}</span>`;
+}
+window.JZInfo={attrs,badges,smokeText,reserveChip};
 // 전화번호는 눌러서 바로 걸 수 있게
 const tel=v=>esc(v).replace(/(\+?\d[\d-]{7,}\d)|^(\d{3})$/g,m=>`<a href="tel:${m.replace(/-/g,'')}">${m}</a>`);
 const root=document.getElementById('jzEmergency'),E=window.JZ_EMERGENCY;if(!root)return;
