@@ -271,7 +271,8 @@ function quickDefs(){
     ['hyaku','🏯 100년+ 노포',p=>p.historicTag==='100년+ 노포'],
     ['nopo','🏮 노포',p=>!!p.historicTag],
     ['smoke','🚬 흡연 가능',p=>p.smoking==='all'||p.smoking==='room'],
-    ['late','🌙 심야·새벽',p=>p.lateNight===true||/새벽|심야|다음날\s*0?[1-5]:/.test(p.hours||'')||(/24시간/.test(p.hours||'')&&/일식|중식|양식|술집|카페/.test(p.genre||''))]
+    ['late','🌙 심야·새벽',p=>p.lateNight===true||/새벽|심야|다음날\s*0?[1-5]:/.test(p.hours||'')||(/24시간/.test(p.hours||'')&&/일식|중식|양식|술집|카페/.test(p.genre||''))],
+    ['reserve','📅 예약 가능',p=>p.reserve==='가능'||p.reserve==='필수'||p.reserve==='권장']
   ];
 }
 function quickPreds(){const o={};for(const [k,l,fn] of quickDefs())o[k]=fn;return o}
@@ -328,7 +329,8 @@ function compute(){
   if(F.hours)cur=cur.filter(p=>p.hours);if(F.open)cur=cur.filter(p=>JZWhen.openNow(p)===true);
   if(F.kom)cur=cur.filter(p=>p.koMenu==='있음');if(F.card)cur=cur.filter(p=>p.payment==='카드 가능');if(F.solo)cur=cur.filter(p=>p.solo==='좋음');
   if(cuisineKw)cur=cur.filter(p=>text(p).includes(cuisineKw.toLowerCase()));
-  if(F.food&&window.jzFoodCatsText)cur=cur.filter(p=>window.jzFoodCatsText(p.name+' '+p.jp+' '+p.sub+' '+p.menu+' '+p.genre+' '+(p.desc||'')).has(F.food));
+  if(F.food&&window.jzFoodCatsPlace)cur=cur.filter(p=>window.jzFoodCatsPlace(p).has(F.food));
+  else if(F.food&&window.jzFoodCatsText)cur=cur.filter(p=>window.jzFoodCatsText(p.name+' '+p.jp+' '+p.sub+' '+p.menu+' '+p.genre+' '+(p.desc||'')).has(F.food));
   const qp=quickPreds();for(const k in qp)if(F.quick[k])cur=cur.filter(qp[k]);
   F.curNote='';
   const area=F.curArea||(F.city!==''&&F.city!=='-1'&&F.doc?(F.doc.cities[+F.city]||[]):null);
@@ -352,7 +354,7 @@ function curCard(p,favSet){
    ${window.JZInfo?JZInfo.badges(p):''}
    <p class="fz-desc">${esc(p.desc)}</p>${hoursHtml}${JZInfo.attrs(p)}
    <div class="fz-menu">🍽️ ${esc(p.menu)} <span>${esc(p.price)}</span></div>${p.attrNote?`<div class="fz-tip">💡 ${esc(p.attrNote)}</div>`:''}
-   <div class="v12-actions"><button class="btn dark" type="button" data-c="detail">상세 보기</button>${p.tabelogUrl?`<a class="btn btn-tabelog" target="_blank" rel="noopener noreferrer" href="${esc(p.tabelogUrl)}">타베로그 ↗</a>`:''}<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(p.map)}">구글 지도 ↗</a><button class="btn" type="button" data-c="trip">＋ 일정</button><button class="btn v12-fav ${fav?'on':''}" type="button" data-c="fav" aria-label="저장">${fav?'★':'☆'}</button></div></article>`;
+   <div class="v12-actions"><button class="btn dark" type="button" data-c="detail">상세 보기</button>${p.tabelogUrl?`<a class="btn btn-tabelog" target="_blank" rel="noopener noreferrer" href="${esc(p.tabelogUrl)}">타베로그 ↗</a>`:''}${p.reserveUrl?`<a class="btn btn-reserve" target="_blank" rel="noopener noreferrer" href="${esc(p.reserveUrl)}">📅 예약 ↗</a>`:''}${p.menuUrl?`<a class="btn btn-menu" target="_blank" rel="noopener noreferrer" href="${esc(p.menuUrl)}">📖 메뉴 ↗</a>`:''}<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(p.map)}">구글 지도 ↗</a><button class="btn" type="button" data-c="trip">＋ 일정</button><button class="btn v12-fav ${fav?'on':''}" type="button" data-c="fav" aria-label="저장">${fav?'★':'☆'}</button></div></article>`;
 }
 function renderCur(){
   const favSet=curFavs();
@@ -426,7 +428,7 @@ function renderFoodLT(){
   if(!show)return;
   const base=osmBase();const cnt={};const curBase=curScopeBase(true);
   if(window.jzFoodCats)for(const r of base)for(const k of window.jzFoodCats(r))cnt[k]=(cnt[k]||0)+1;
-  if(window.jzFoodCatsText)for(const p of curBase)for(const k of window.jzFoodCatsText(p.name+' '+p.jp+' '+p.sub+' '+p.menu+' '+p.genre+' '+(p.desc||'')))cnt[k]=(cnt[k]||0)+1;
+  if(window.jzFoodCatsPlace)for(const p of curBase)for(const k of window.jzFoodCatsPlace(p))cnt[k]=(cnt[k]||0)+1;
   const spotOs=base.filter(r=>'omha'.includes(r[3])).length;const spotCur=curBase.filter(p=>p.genre==='볼거리·체험').length;
   $('fzFood').innerHTML=(window.JZ_FOODCATS||[]).map(([k,l])=>`<button type="button" class="pill ${F.food===k&&F.cat!=='spot'&&F.cat!=='mart'?'on':''}" data-food="${k}">${l}${(F.doc||curBase.length)?` <small>${fmt(cnt[k]||0)}</small>`:''}</button>`).join('')+
     `<button type="button" class="pill pill-spot ${F.cat==='spot'?'on':''}" data-food="spot">⛩️ 명소·관광 <small>${fmt(spotCur+spotOs)}</small></button>`;

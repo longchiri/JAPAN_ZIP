@@ -263,6 +263,10 @@ details.zip-details .source-list{margin:2px 0 0}
 .v12-actions .btn{padding:7px 11px;font-size:12.5px;border-radius:10px}
 .btn-tabelog{background:#fff4df;border-color:#e5c78a;color:#7a4e06;font-weight:800}
 .btn-tabelog:hover{background:#ffe8bd;border-color:#d9b064}
+.btn-reserve{background:#e9f3ff;border-color:#a8c9ec;color:#1f4e88;font-weight:800}
+.btn-reserve:hover{background:#d6e9ff;border-color:#8fb8e4}
+.btn-menu{background:#eef8ee;border-color:#a9d5ae;color:#1f5c2c;font-weight:800}
+.btn-menu:hover{background:#dcf0de;border-color:#8fc697}
 .v12-hours{font-size:12px;line-height:1.55;background:#f6f9f7;border-radius:9px;padding:6px 9px;border:1px solid #e7eee9}
 .jz-badges{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 3px}
 .jz-badge{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;border:1px solid transparent;line-height:1.3;white-space:nowrap}
@@ -274,8 +278,12 @@ details.zip-details .source-list{margin:2px 0 0}
 .jz-badge-smokefree{background:#eef7f1;color:#236247;border-color:#c5e1d0}
 .jz-badge-price{background:#eef5ff;color:#274f86;border-color:#c8dbf1}
 .jz-badge-late{background:#1d2a47;color:#fff;border-color:#1d2a47}
+.jz-badge-reserve-on{background:#e9f3ff;color:#1f4e88;border-color:#b5d2ef}
+.jz-badge-reserve-no{background:#f1f2f4;color:#4b5563;border-color:#d7dbe0}
 .place .jz-badges{margin:4px 0 6px}
 .tabelog-link{color:#7a4e06;font-weight:800;text-decoration:underline}
+.reserve-link{color:#1f4e88;font-weight:800;text-decoration:underline}
+.menu-link{color:#1f5c2c;font-weight:800;text-decoration:underline}
 
 /* Block headers */
 .fz-block{padding-top:30px}

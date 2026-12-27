@@ -199,7 +199,8 @@ window.jzGuess=jzGuess;window.jzMenuLine=jzMenuLine;
 /* 일본 음식 위주 메뉴 바: [키, 라벨, jzGuess 키, 텍스트 정규식, OSM kind] — 2026-12 개편 */
 const FOODCATS=[
  ['sashimi','🍣 사시미·스시',['sushi','kaiten','seafood','fugu','crab'],/스시|초밥|사시미|해산물|회덮밥|카이센|고마사바|刺身|さしみ|寿司|鮨|すし|海鮮|海鮮丼|魚/,[]],
- ['izakaya','🏮 이자카야·야키토리',['izakaya','yakitori','oden','bar','snack','bal','kushikatsu','motsunabe'],/이자카야|야키토리|꼬치|모츠|술집|居酒屋|酒場|やきとり|焼鳥|焼き鳥|もつ|立飲|立ち飲み|おでん|串カツ/,['i','b','p']],
+ ['izakaya','🏮 이자카야·야키토리',['izakaya','yakitori','oden','bal','kushikatsu','motsunabe'],/이자카야|야키토리|꼬치|모츠|술집|居酒屋|酒場|やきとり|焼鳥|焼き鳥|もつ|立飲|立ち飲み|おでん|串カツ/,['i']],
+ ['bar','🍸 바·위스키',['bar','snack'],/위스키|칵테일|バー(?!ガー|ベキュー|ムクーヘン|コード)|BAR\b|バル(?!ーン)|スナック|ラウンジ|スタンド|立ち飲み|立ち呑み|立飲|타치노미|카쿠우치|角打|サケバ|ワインバー|クラフトビール/,['b','p']],
  ['ramen','🍜 라멘·츠케멘',['ramen'],/라멘|츠케멘|ラーメン|らーめん|らぁめん|つけ麺|中華そば|中華ソバ|中華麺|麺屋|麺処/,[]],
  ['gyutan','🥩 우설·야키니쿠',['yakiniku','gyutan','shabu','steak','gyudon','teppan'],/우설|규탄|야키니쿠|호르몬|스키야키|샤부샤부|스테이크|牛タン|牛たん|焼肉|焼き肉|ホルモン|すき焼|ジンギスカン|ステーキ/,[]],
  ['tonkatsu','🍱 돈카츠·양식',['tonkatsu','yoshoku','kitchen','burger','famires','curry','italian','pizza','french'],/돈카츠|돈가스|양식|오므라이스|함박|경양식|카레|とんかつ|豚カツ|洋食|オムライス|ハンバーグ|グリル|カレー|ハンバーガー|パスタ|ピザ|フレンチ/,[]],
@@ -215,7 +216,24 @@ function jzFoodCats(r){
   r._fc=out;return out;
 }
 function jzFoodCatsText(text){const out=new Set();for(const c of FOODCATS)if(c[3].test(text))out.add(c[0]);return out}
-window.JZ_FOODCATS=FOODCATS.map(c=>[c[0],c[1]]);window.jzFoodCats=jzFoodCats;window.jzFoodCatsText=jzFoodCatsText;
+/* 🍸 바·위스키 분리: 사용자 장소(p) 기준 판정 — 이자카야·야키토리와 겹치지 않게 */
+function jzBarPlace(p){
+  if(!p||typeof p!=='object'||p.genre!=='술집')return false;
+  const sub=String(p.sub||''),name=String(p.name||''),jp=String(p.jp||'');
+  if(/(^|[·\s])바([·\s]|$)|위스키|칵테일|와인바|재즈|크래프트\s?맥주|수제맥주|스탠딩|카쿠우치|사케바/.test(sub))return true;
+  const t=(jp+' '+name).replace(/ハンバーグ|ハンバーガー|バーガー|バーベキュー|バームクーヘン|バーコード|ダイバー|ハーバー|リバー|アイバー|オーバー|メンバー|ナンバー|ランバー|インクレディブル/g,'');
+  if(/バー|BAR\b|スタンド|立ち飲み|立ち呑み|立呑|たちのみ|スナック|ラウンジ|角打|stand/i.test(t))return true;
+  if(/타치노미|스탠드|사케바|카쿠우치|위스키|칵테일|(^|[·\s])바([·\s]|$)/.test(name))return true;
+  if(/타치노미/.test(sub)&&!/おでん|オデン|오뎅|酒肴|おばんざい|季節料理/.test(name+jp))return true;
+  return false;
+}
+function jzFoodCatsPlace(p){
+  if(p._fcp)return p._fcp;
+  const s=jzFoodCatsText(p.name+' '+p.jp+' '+p.sub+' '+p.menu+' '+p.genre+' '+(p.desc||''));
+  if(jzBarPlace(p)){s.add('bar');s.delete('izakaya')}else s.delete('bar');
+  p._fcp=s;return s;
+}
+window.JZ_FOODCATS=FOODCATS.map(c=>[c[0],c[1]]);window.jzFoodCats=jzFoodCats;window.jzFoodCatsText=jzFoodCatsText;window.jzBarPlace=jzBarPlace;window.jzFoodCatsPlace=jzFoodCatsPlace;
 
 /* ---------- 🍱 지역 먹거리: 문화청 「100年フード」 표시 ---------- */
 (function hyakunenFood(){

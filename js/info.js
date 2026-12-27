@@ -7,7 +7,7 @@ function attrs(p,full){
   if(!p)return '';const t=[];
   if(p.koMenu==='있음')t.push('🇰🇷 한국어 메뉴');else if(full&&p.koMenu==='없음')t.push('한국어 메뉴 없음');
   if(known(p.payment))t.push({'현금만':'💴 현금만','간편결제만':'📱 간편결제·현금 (신용카드 불가)','간편결제 확인':'📱 간편결제 가능 · 카드 미확인','카드 가능':'💳 카드 가능'}[p.payment]);
-  if(known(p.reserve))t.push({'필수':'📞 예약 필수','권장':'📞 예약 권장','불필요':'예약 없이 가능','불가':'예약 불가 · 줄 서기'}[p.reserve]||'');
+  if(full&&p.reserveNote)t.push('📅 '+p.reserveNote);
   if(p.solo==='좋음')t.push('🙋 혼밥 좋음');else if(full&&p.solo==='보통')t.push('혼밥 보통');
   const tags=t.filter(Boolean).map(x=>`<span class="jz-attr">${esc(x)}</span>`).join('');
   if(!full)return tags?`<div class="jz-attrs">${tags}</div>`:'';
@@ -26,6 +26,7 @@ function badges(p){
   if(p.award)b.push(`<span class="jz-badge jz-badge-award">🏆 ${esc(p.award)}</span>`);
   if(p.historicTag)b.push(`<span class="jz-badge jz-badge-historic">${String(p.historicTag).indexOf('100')>=0?'🏯':'🏮'} ${esc(p.historicTag)}${p.foundedYear?' · '+esc(p.foundedYear)+'년':''}</span>`);
   else if(p.foundedYear)b.push(`<span class="jz-badge jz-badge-founded">🏮 창업 ${esc(p.foundedYear)}년</span>`);
+  if(p.reserve){const rl={'가능':'📅 예약 가능','필수':'📅 예약 필수','권장':'📅 예약 권장','불필요':'🚶 예약 없이 입장','불가':'🚶 예약 불가(현장 대기)'}[p.reserve];if(rl)b.push(`<span class="jz-badge ${p.reserve==='불가'||p.reserve==='불필요'?'jz-badge-reserve-no':'jz-badge-reserve-on'}">${rl}</span>`)}
   if(p.smoking)b.push(`<span class="jz-badge ${p.smoking==='no'?'jz-badge-smokefree':'jz-badge-smoke'}">${esc(smokeText(p))}</span>`);
   if(p.priceLabel)b.push(`<span class="jz-badge jz-badge-price">💴 ${esc(p.priceLabel)}</span>`);
   if(p.lateNight)b.push(`<span class="jz-badge jz-badge-late">🌙 ${esc(p.lateNightNote||'심야 영업')}</span>`);
