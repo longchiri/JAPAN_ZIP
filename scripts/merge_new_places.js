@@ -7,11 +7,16 @@ const DRY = process.argv.includes('--dry');
 const placesPath = path.join(ROOT, 'data/places.js');
 const src = fs.readFileSync(placesPath, 'utf8');
 const head = src.slice(0, src.indexOf('['));
-const DATA = JSON.parse(src.slice(src.indexOf('['), src.lastIndexOf(']') + 1)).filter(d => !String(d.id).startsWith('kr26_')); // 다시 돌려도 같은 결과
+const RAW = JSON.parse(src.slice(src.indexOf('['), src.lastIndexOf(']') + 1));
+const DATA = RAW.filter(d => !String(d.id).startsWith('kr26_')); // 다시 돌려도 같은 결과
 const idx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/osm/index.json'), 'utf8')).prefs;
 
 const regionOf = {}; DATA.forEach(d => { if (d.pref && d.region) regionOf[d.pref] = d.region; });
 const norm = s => String(s || '').replace(/[\s　・·()（）「」]/g, '').toLowerCase();
+// 검증 메타데이터(창업연도·노포·흡연·타베로그 평점/백명점 등)는 다시 합쳐도 유지
+const ENR_KEYS = ['areaDetail', 'foundedYear', 'historicTag', 'historicNote', 'smoking', 'smokingLabel', 'tabelogRating', 'award', 'tabelogUrl', 'priceLabel', 'lateNight', 'lateNightNote'];
+const ENR = new Map(RAW.map(d => [d.pref + '|' + norm(d.jp), d]));
+const enrOf = (pref, jp) => { const o = ENR.get(pref + '|' + norm(jp)); if (!o) return {}; const r = {}; for (const k of ENR_KEYS) if (o[k] !== undefined) r[k] = o[k]; return r; };
 const seen = new Set(DATA.map(d => d.pref + '|' + norm(d.jp)));
 const CATS = new Set(['food', 'cafe', 'izakaya', 'bakery', 'spot', 'mart']);
 const AUD = new Set(['한국인 인기', '현지 단골']);
@@ -83,7 +88,7 @@ for (const f of files) {
       menuExplain: '영업시간은 확인일 기준이며 연말연시·임시휴업은 방문 전 다시 확인하세요.',
       photo: '', photoCredit: '', photoLabel: '', photoPage: '',
       source: isUrl(p.evidence) ? p.evidence : p.hoursSource,
-      hours: p.hours, closed: p.closed, hoursType: p.hoursType, hoursSource: p.hoursSource, hoursCheckedAt: p.hoursCheckedAt, ...attrFields(AT[p.jp] && { ...AT[p.jp], ...FIX[slug]?.[p.jp] }),
+      hours: p.hours, closed: p.closed, hoursType: p.hoursType, hoursSource: p.hoursSource, hoursCheckedAt: p.hoursCheckedAt, ...attrFields(AT[p.jp] && { ...AT[p.jp], ...FIX[slug]?.[p.jp] }), ...enrOf(info.ko, p.jp),
     });
     ok++;
   });
