@@ -414,3 +414,9 @@ details.zip-details .source-list{margin:2px 0 0}
 .fz-osm-info a{color:#1f604a;font-weight:700;text-decoration:none}
 .fz-osm-info a:hover{text-decoration:underline}
 .fz-osm-addr{word-break:break-word}
+
+/* 🎰 가챠·덕질 탭 강조 */
+.fz-cats .pill[data-cat="gacha"]{background:#fbf1ff;border-color:#dfb9ee;color:#6b2b86;font-weight:800}
+.fz-cats .pill[data-cat="gacha"]:hover{background:#f4e2ff;border-color:#c78fdc}
+.fz-cats .pill[data-cat="gacha"].on{background:linear-gradient(135deg,#8e3bb3,#5b2a86);border-color:#5b2a86;color:#fff;box-shadow:0 4px 12px rgba(91,42,134,.25)}
+.fz-cur .tag.fz-gacha{background:#f6e8fb;color:#6b2b86}

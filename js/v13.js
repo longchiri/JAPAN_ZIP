@@ -75,8 +75,12 @@ const CATS=[
  ['cafe','☕ 카페·디저트',['c','k'],['카페·디저트']],
  ['drink','🍶 술집',['i','b','p'],['술집']],
  ['mart','🛒 마트·편의점',['s','v'],['마트·쇼핑']],
- ['spot','⛩️ 관광·온천',['o','m','h','a'],['볼거리·체험']]
+ ['spot','⛩️ 관광·온천',['o','m','h','a'],['볼거리·체험']],
+ ['gacha','🎰 가챠·덕질',[],null]
 ];
+// 기존 데이터(2,745곳) 중 서브컬처·캐릭터 관련 항목을 수정 없이 새 탭에 함께 분류
+const LEGACY_SUBCUL=new Set(['kr26_tokyo_13','kr26_aichi_11','kr26_kochi_29','kr26_tottori_13','kyushu_078','sendai_v7_30','nation_v2_87','nation_v2_84','jp2026_034']);
+const isGachaPlace=p=>p.genre==='가챠·덕질'||LEGACY_SUBCUL.has(p.id);
 const CUR_FAV_KEY='japan-atlas-faves';
 const F={index:null,indexErr:'',region:'',pref:'',city:'',ward:'',cat:'all',kind:'',cuisine:'',kw:'',food:'',lt:'',awType:'',shownAw:9,aud:'',kom:false,card:false,solo:false,hours:false,open:false,nochain:false,sort:'rich',
   fav:false,quick:{},curArea:'',showAllCities:false,cityFilter:'',filtersOpen:false,doc:null,docs:new Map(),osm:[],cur:[],curNote:'',shownOsm:40,shownCur:6,user:null,map:null,cluster:null,mapOn:false,curMapOn:false,curMap:null,curCluster:null,places:null};
@@ -130,10 +134,10 @@ function fzShell(){
   $('fzPicker').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const [t,v]=[b.dataset.pick,b.dataset.v];F.fav=false;
     if(t==='region'){F.region=v;refresh()}else if(t==='pref'){choosePref(v)}else if(t==='city'){F.city=v;F.ward='';F.curArea='';refresh()}else if(t==='ward'){F.ward=v;refresh()}else if(t==='allcities'){F.showAllCities=!F.showAllCities;renderPicker()}});
   $('fzPicker').addEventListener('input',e=>{if(e.target.id==='fzCityFilter'){F.cityFilter=e.target.value;renderPicker();const i=$('fzCityFilter');i.focus();i.setSelectionRange(i.value.length,i.value.length)}});
-  $('fzCats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;F.cat=b.dataset.cat;F.kind='';F.fav=false;if(F.cat==='spot'||F.cat==='mart'){F.food='';F.lt=''}refresh()});
+  $('fzCats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;F.cat=b.dataset.cat;F.kind='';F.fav=false;if(F.cat==='spot'||F.cat==='mart'||F.cat==='gacha'){F.food='';F.lt=''}refresh()});
   $('fzFood').addEventListener('click',e=>{const b=e.target.closest('[data-food]');if(!b)return;const k=b.dataset.food;
     if(k==='spot'){F.cat=F.cat==='spot'?'all':'spot';F.food='';}
-    else{if(F.cat==='spot'||F.cat==='mart')F.cat='all';F.food=F.food===k?'':k;}
+    else{if(F.cat==='spot'||F.cat==='mart'||F.cat==='gacha')F.cat='all';F.food=F.food===k?'':k;}
     F.fav=false;refresh()});
   $('fzQuick').addEventListener('click',e=>{const b=e.target.closest('[data-quick]');if(!b)return;const k=b.dataset.quick;F.quick[k]=!F.quick[k];F.fav=false;refresh()});
   $('fzLT').addEventListener('click',e=>{const b=e.target.closest('[data-lt]');if(!b)return;F.lt=b.dataset.lt;F.fav=false;refresh()});
@@ -231,6 +235,7 @@ async function choosePref(ko,silent){
 }
 
 window.jzFindPref=ko=>{if(SLUG[ko])choosePref(ko)};
+window.jzFindCat=cat=>{if(!CATS.some(c=>c[0]===cat))return;F.fav=false;F.cat=cat;F.kind='';if(cat==='spot'||cat==='mart'||cat==='gacha'){F.food='';F.lt=''}refresh()};
 
 /* ---------- 화면 갱신 ---------- */
 function refresh(){F.shownCur=6;F.shownOsm=40;F.shownAw=9;if(F.doc&&AW)matchAwards(F.doc);renderWhere();renderPicker();renderCats();renderQuick();renderFilters();renderFoodLT();compute();renderAw();renderCur();renderOsm();renderStatus();updateG();if(F.mapOn)drawMap();if(F.curMapOn)drawCurMap()}
@@ -288,7 +293,7 @@ function quickPreds(){const o={};for(const [k,l,fn] of quickDefs())o[k]=fn;retur
 function curScopeBase(ignoreCat){
   if(typeof DATA==='undefined')return [];
   const genres=catDef()[3];
-  return DATA.filter(p=>(!F.region||(REGIONS[F.region]||[]).includes(p.pref))&&(!F.pref||p.pref===F.pref)&&(ignoreCat||!genres||genres.includes(p.genre)));
+  return DATA.filter(p=>(!F.region||(REGIONS[F.region]||[]).includes(p.pref))&&(!F.pref||p.pref===F.pref)&&(ignoreCat||(F.cat==='gacha'?isGachaPlace(p):(!genres||genres.includes(p.genre)))));
 }
 function renderQuick(){
   const el=$('fzQuick');if(!el)return;const base=curScopeBase();
@@ -308,6 +313,7 @@ function renderFilters(){
   if(F.food){const f=(window.JZ_FOODCATS||[]).find(x=>x[0]===F.food);if(f)act.push(['food',f[1]]);}
   if(F.lt)act.push(['lt',F.lt==='local'?'🏠 로컬 가게':'🧳 관광객 많은 곳']);
   if(F.cat==='spot')act.push(['cat','⛩️ 명소·관광']);
+  if(F.cat==='gacha')act.push(['cat','🎰 가챠·덕질']);
   $('fzActive').innerHTML=act.map(([k,l])=>`<button type="button" class="fz-tag" data-clear="${k}">${esc(l)} ✕</button>`).join('');
   const n=act.length;$('fzFilterBtn').textContent='⚙️ 필터'+(n?' ('+n+')':'');
 }
@@ -336,6 +342,7 @@ function compute(){
   const genres=catDef()[3];const cuisineKw=F.cuisine?cuisineKo(F.cuisine):'';
   let cur=DATA.filter(p=>(!F.region||(REGIONS[F.region]||[]).includes(p.pref))&&(!F.pref||p.pref===F.pref)&&(!genres||genres.includes(p.genre)));
   if(F.cat==='mart'&&!genres)cur=cur.filter(p=>p.genre==='마트·쇼핑');
+  if(F.cat==='gacha')cur=cur.filter(isGachaPlace);
   const text=p=>(p.name+' '+p.jp+' '+p.area+' '+p.sub+' '+p.genre+' '+p.menu+' '+p.desc).toLowerCase();
   if(F.kw)cur=cur.filter(p=>text(p).includes(F.kw));
   if(F.aud)cur=cur.filter(p=>p.audience===F.aud);
@@ -361,7 +368,7 @@ function compute(){
   F.cur=cur;
 }
 function curCard(p,favSet){
-  const sym={'일식':'🍜','중식':'🥟','양식':'🍛','술집':'🍢','카페·디저트':'☕','마트·쇼핑':'🛒','볼거리·체험':'⛩️'}[p.genre]||'🍽️';
+  const sym={'일식':'🍜','중식':'🥟','양식':'🍛','술집':'🍢','카페·디저트':'☕','마트·쇼핑':'🛒','볼거리·체험':'⛩️','가챠·덕질':'🎰'}[p.genre]||'🍽️';
   const fav=favSet.has(p.id);
   const v=visited[p.id];
   const distChip=(F.user&&p._d!=null)?`<span class="tag fz-dist-chip">📍 약 ${p._d<1?Math.round(p._d*1000)+'m':p._d.toFixed(1)+'km'}</span>`:'';
@@ -487,8 +494,8 @@ function ltOf(r,doc){
 }
 function ltBadge(r,doc){const t=ltOf(r,doc);return t==='local'?'<span class="tag fz-local">🏠 로컬(추정)</span>':t==='tourist'?'<span class="tag fz-tourist">🧳 관광객 많음(추정)</span>':''}
 function renderFoodLT(){
-  const show=!F.fav&&F.cat!=='mart';
-  $('fzFoodRow').hidden=!show||!window.JZ_FOODCATS;$('fzLTRow').hidden=F.fav||!F.doc||F.cat==='spot'||F.cat==='mart';
+  const show=!F.fav&&F.cat!=='mart'&&F.cat!=='gacha';
+  $('fzFoodRow').hidden=!show||!window.JZ_FOODCATS;$('fzLTRow').hidden=F.fav||!F.doc||F.cat==='spot'||F.cat==='mart'||F.cat==='gacha';
   if(!show)return;
   const base=osmBase();const cnt={};const curBase=curScopeBase(true);
   if(window.jzFoodCats)for(const r of base)for(const k of window.jzFoodCats(r))cnt[k]=(cnt[k]||0)+1;
@@ -496,7 +503,7 @@ function renderFoodLT(){
   const spotOs=base.filter(r=>'omha'.includes(r[3])).length;const spotCur=curBase.filter(p=>p.genre==='볼거리·체험').length;
   $('fzFood').innerHTML=(window.JZ_FOODCATS||[]).map(([k,l])=>`<button type="button" class="pill ${F.food===k&&F.cat!=='spot'&&F.cat!=='mart'?'on':''}" data-food="${k}">${l}${(F.doc||curBase.length)?` <small>${fmt(cnt[k]||0)}</small>`:''}</button>`).join('')+
     `<button type="button" class="pill pill-spot ${F.cat==='spot'?'on':''}" data-food="spot">⛩️ 명소·관광 <small>${fmt(spotCur+spotOs)}</small></button>`;
-  if(F.doc&&F.cat!=='spot'){let lc=0,tc=0;for(const r of base){const t=ltOf(r,F.doc);if(t==='local')lc++;else if(t==='tourist')tc++}
+  if(F.doc&&F.cat!=='spot'&&F.cat!=='gacha'){let lc=0,tc=0;for(const r of base){const t=ltOf(r,F.doc);if(t==='local')lc++;else if(t==='tourist')tc++}
     $('fzLT').innerHTML=[['','전체'],['local','🏠 로컬 가게 '+fmt(lc)],['tourist','🧳 관광객 많은 곳 '+fmt(tc)]].map(([k,l])=>`<button type="button" class="pill ${F.lt===k?'on':''}" data-lt="${k}">${l}</button>`).join('')+'<span class="tiny fz-lt-note">외국어 이름 등록·주변 관광지 수·체인 여부로 추정</span>';}
   else $('fzLT').innerHTML='';
 }
@@ -540,7 +547,7 @@ function awLine(a,place){
 }
 const AW_CAT_NEW={'ラーメン':'ramen','寿司':'sashimi','海鮮':'sashimi','焼肉':'gyutan','とんかつ':'tonkatsu','うどん':'soba','そば':'soba','カレー':'tonkatsu','居酒屋':'izakaya','焼鳥':'izakaya','中華':'ramen','餃子':'ramen','喫茶':'sweet','カフェ':'sweet','パン':'sweet','ケーキ':'sweet','和菓子':'sweet','天ぷら':'eel','うなぎ':'eel','お好み焼き':'monja'};
 function awCats(a){if(!a._c){const s=new Set(window.jzFoodCatsText?.(a.cu+' '+a.name+' '+a.src[1]+' '+a.src[0])||[]);if(AW_CAT_NEW[a.src[1]])s.add(AW_CAT_NEW[a.src[1]]);a._c=s}return a._c}
-const CAT_FOODS={meal:['sashimi','ramen','gyutan','tonkatsu','soba','eel','monja'],cafe:['sweet'],drink:['izakaya'],mart:[],spot:[]};
+const CAT_FOODS={meal:['sashimi','ramen','gyutan','tonkatsu','soba','eel','monja'],cafe:['sweet'],drink:['izakaya'],mart:[],spot:[],gacha:[]};
 function awardsInView(){
   if(!AW||!F.pref)return [];
   let list=AW.byPref[F.pref]||[];
@@ -579,7 +586,7 @@ function awardCard(a){
 }
 function renderAw(){
   const blk=$('fzAwBlock');if(!blk)return;
-  if(F.fav||F.cat==='spot'||F.cat==='mart'){blk.hidden=true;return}
+  if(F.fav||F.cat==='spot'||F.cat==='mart'||F.cat==='gacha'){blk.hidden=true;return}
   blk.hidden=false;$('fzAwType').innerHTML='';
   if(!AW){$('fzAwTitle').textContent='🏆 현지 평가 추천';$('fzAw').innerHTML='<div class="placeholder">현지 평가 목록을 불러오는 중이거나, data/awards.json 파일이 아직 없어요.</div>';$('fzAwMore').hidden=true;return}
   if(!F.pref){$('fzAwTitle').textContent='🏆 현지 평가 추천';$('fzAw').innerHTML='<div class="placeholder"><b>지역(도도부현)을 고르면 그 지역의 현지 평가 추천 가게가 나와요.</b><p>전국 '+fmt(Object.values(AW.byPref).reduce((s,l)=>s+l.length,0))+'곳 (타베로그 백명점 16개 장르 · 미쉐린 빕구르망)</p></div>';$('fzAwMore').hidden=true;return}
@@ -608,7 +615,7 @@ function renderStatus(){
 }
 function updateG(){
   const city=F.doc&&F.city!==''&&F.city!=='-1'?F.doc.cities[+F.city]?.[0]:'';
-  const what=F.kw||(F.cuisine?(CUISINE_JA[F.cuisine]||F.cuisine):({meal:'レストラン',cafe:'カフェ',drink:'居酒屋',mart:'スーパー',spot:'観光スポット'}[F.cat]||'グルメ'));
+  const what=F.kw||(F.cuisine?(CUISINE_JA[F.cuisine]||F.cuisine):({meal:'レストラン',cafe:'カフェ',drink:'居酒屋',mart:'スーパー',spot:'観光スポット',gacha:'ガシャポン・アニメショップ'}[F.cat]||'グルメ'));
   $('fzG').href=gmaps([F.pref?PREF_JP[F.pref]:'日本',city,F.ward,what].filter(Boolean).join(' '));
 }
 const CUISINE_JA={ramen:'ラーメン',sushi:'寿司',udon:'うどん',soba:'そば',yakiniku:'焼肉',curry:'カレー',japanese:'和食',chinese:'中華',italian:'イタリアン',yakitori:'焼鳥',tonkatsu:'とんかつ',tempura:'天ぷら',okonomiyaki:'お好み焼き',seafood:'海鮮',coffee_shop:'カフェ',burger:'ハンバーガー',korean:'韓国料理',beef_bowl:'牛丼',izakaya:'居酒屋',pizza:'ピザ',french:'フレンチ'};
@@ -991,6 +998,7 @@ loadIndex().then(async()=>{
   if(p&&SLUG[p])await choosePref(p);else refresh();
 });
 document.querySelectorAll('[data-quickpref]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.quickpref;if(SLUG[p]&&window.jzFindPref)window.jzFindPref(p)}));
+document.querySelectorAll('[data-quickcat]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.quickcat;if(window.jzFindCat)window.jzFindCat(c)}));
 window.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$('v12Big');if(o&&!o.hidden)o.hidden=true}});
 // 예산·공유 링크 초기 동기화
 setTimeout(()=>{try{document.dispatchEvent(new Event('jz:budget'));document.dispatchEvent(new Event('jz:rate'))}catch(e){}},0);
