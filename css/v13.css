@@ -420,3 +420,22 @@ details.zip-details .source-list{margin:2px 0 0}
 .fz-cats .pill[data-cat="gacha"]:hover{background:#f4e2ff;border-color:#c78fdc}
 .fz-cats .pill[data-cat="gacha"].on{background:linear-gradient(135deg,#8e3bb3,#5b2a86);border-color:#5b2a86;color:#fff;box-shadow:0 4px 12px rgba(91,42,134,.25)}
 .fz-cur .tag.fz-gacha{background:#f6e8fb;color:#6b2b86}
+
+/* 🏢 Phase 7: OSM 체인 공식 브랜드 블록 */
+.jz-brand-badge{background:#fff3d9!important;color:#7a4a06!important;border:1px solid #f0cf8a}
+.jz-brand{margin:6px 0 7px;padding:9px 11px;border:1px solid #f0d9a8;border-radius:12px;background:linear-gradient(180deg,#fffdf6,#fff8e8)}
+.jz-brand-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.jz-brand-ko{font-weight:800;font-size:15px;color:#6b3d05}
+.jz-brand-cat{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#f7ead0;color:#7a4e06}
+.jz-brand-src{font-size:10.5px;font-weight:700;color:#9a7a3d;border:1px solid #ecd7ad;border-radius:999px;padding:1px 7px}
+.jz-brand-desc{margin:4px 0 6px;font-size:13px;line-height:1.5;color:#4a4033}
+.jz-brand-menu{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:12px}
+.jz-brand-menu-label{font-weight:800;color:#7a4e06;margin-right:2px}
+.jz-brand-item{padding:2px 8px;border-radius:999px;background:#fff;border:1px solid #ead7ae;color:#5d4a27;font-weight:600}
+.jz-brand-price{margin-left:auto;font-weight:800;color:#8a5a12;white-space:nowrap}
+.jz-brand-tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}
+.v12-card .tag.jz-brand-tag{font-size:11px}
+.jz-brand-note{font-size:10.5px;color:#8a7a63}
+.jz-brand .jz-photo{margin-top:5px}
+.btn-brandmenu{background:#fff6e2;border-color:#e8cd92;color:#7a4a06;font-weight:800}
+.btn-brandmenu:hover{background:#ffedc9;border-color:#d9b064}

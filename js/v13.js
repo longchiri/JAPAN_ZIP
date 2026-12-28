@@ -70,7 +70,7 @@ function distKm(a,b,c,d){const R=6371,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,h=Math.s
 /* 1. 장소 찾기 (추천 도감 + 전체 가게 통합)                               */
 /* ------------------------------------------------------------------ */
 const CATS=[
- ['all','전체',['r','i','f','c','b','p','k','s','o','m','h','a'],null],
+ ['all','전체',['r','i','f','c','b','p','k','s','v','o','m','h','a'],null],
  ['meal','🍜 식사',['r','i','f'],['일식','중식','양식']],
  ['cafe','☕ 카페·디저트',['c','k'],['카페·디저트']],
  ['drink','🍶 술집',['i','b','p'],['술집']],
@@ -326,7 +326,7 @@ function compute(){
   // 📋 OSM
   let rows=osmBase();
   if(F.cuisine)rows=rows.filter(r=>r[4]&&r[4].toLowerCase().split(';').map(x=>x.trim()).includes(F.cuisine));
-  if(F.kw){const q=F.kw;rows=rows.filter(r=>(r[1]+' '+r[2]+' '+r[4]+' '+(window.jzGuess?.(r)?.label||'')+' '+(r[4]||'').split(';').map(c=>cuisineKo(c.trim().toLowerCase())).join(' ')).toLowerCase().includes(q))}
+  if(F.kw){const q=F.kw;rows=rows.filter(r=>(r[1]+' '+r[2]+' '+r[4]+' '+(window.jzGuess?.(r)?.label||'')+' '+(window.JZ_OSM_BRANDS?.text?.(r)||'')+' '+(r[4]||'').split(';').map(c=>cuisineKo(c.trim().toLowerCase())).join(' ')).toLowerCase().includes(q))}
   if(F.hours)rows=rows.filter(r=>r[9]);if(F.open)rows=rows.filter(r=>openNow(r[9])===true);if(F.nochain)rows=rows.filter(r=>!r[11]);
   if(F.food&&window.jzFoodCats)rows=rows.filter(r=>window.jzFoodCats(r).has(F.food));
   if(F.lt)rows=rows.filter(r=>ltOf(r,F.doc)===F.lt);
@@ -407,6 +407,9 @@ function osmRich(r){
   if(r[13]||r[2])s+=2;   // 소개·다른 이름
   if(!r[11])s+=1;        // 체인 아님
   for(let i=16;i<=20;i++)if(r[i])s+=1;  // phone·addr·smoke·pay·res (있을 때만)
+  // 🏢 체인 공식 정보(Phase 7): 브랜드 매칭 카드는 +2, 단 매장 정보가 풍부한 독립 식당(14~15점)을
+  // 밀어내지 않도록 체인 카드 총점은 13점 상한.
+  if(window.JZ_OSM_BRANDS&&window.JZ_OSM_BRANDS.find(r)){s+=2;if(s>13)s=13}
   return s;
 }
 const SMOKE_TAG={yes:'🚬 흡연 가능',no:'🚭 금연',sep:'🚬 흡연실 분리',out:'🚬 야외 흡연',iso:'🚬 흡연 부스'};
@@ -440,6 +443,22 @@ function inCuratedLists(r,doc){
   if(!set){set=new Set();for(const p of DATA){if(p.pref!==pref)continue;const a=normName(p.name);if(a)set.add(a);if(p.jp)set.add(normName(p.jp))}OSM_CURATED_SETS.set(pref,set)}
   const n=normName(r[1]);return !!n&&set.has(n);
 }
+function osmBrandHtml(r,br,photoQ){
+  if(!br)return '';
+  const tags=[];
+  // 매장 OSM 태그([18]흡연·[19]결제·[21]포장)가 있으면 매장 값이 우선 — 브랜드 기본값은 태그가 없을 때만
+  if(br.pay&&!r[19])tags.push(`<span class="tag fz-pay jz-brand-tag">💳 ${esc(br.pay)}</span>`);
+  if(br.sm==='no'&&!r[18])tags.push(`<span class="tag fz-smoke jz-brand-tag">🚭 전석 금연</span>`);
+  if(br.take&&!r[21])tags.push(`<span class="tag fz-take jz-brand-tag">🥡 포장 가능</span>`);
+  const menus=(br.m||[]).map(x=>`<span class="jz-brand-item">${esc(x)}</span>`).join('');
+  return `<div class="jz-brand" data-brand="${esc(br.id)}">
+    <div class="jz-brand-head"><span class="jz-brand-ko">🇰🇷 ${esc(br.ko)}</span><span class="jz-brand-cat">${esc(br.cat)}</span></div>
+    <p class="jz-brand-desc">${esc(br.d)}</p>
+    <div class="jz-brand-menu"><span class="jz-brand-menu-label">대표 메뉴</span>${menus}<span class="jz-brand-price">💴 1인 ${esc(br.p)}</span></div>
+    ${tags.length?`<div class="jz-brand-tags">${tags.join('')}<span class="jz-brand-note">체인 공통 기준 · 지점별 차이 있음</span></div>`:''}
+    <a class="jz-photo" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent((r[1]||'')+' '+(photoQ||'')+' メニュー')}">📷 메뉴 사진 보기 ↗</a>
+  </div>`;
+}
 function osmCard(r,doc,slug,cityOverride){
   const city=cityOverride??(doc?.cities?.[r[7]]?(doc.cities[r[7]][0]+(r[8]?' '+r[8]:'')):''),cityKo=cityOverride!=null?'':[doc?.cities?.[r[7]]?.[1]||'',r[8]?((doc?.wards?.[r[8]])||WARD_KO[r[8]]||''):''].filter(Boolean).join(' ');
   const on=openNow(r[9]);const key=slug+'|'+r[0];const fav=!!favs[key];
@@ -447,14 +466,15 @@ function osmCard(r,doc,slug,cityOverride){
   const badge=on===true?'<span class="v12-open">🟢 지금 영업 중(추정)</span>':on===false?'<span class="v12-closed">⚪ 지금은 영업시간 아님</span>':'';
   const dist=(F.user&&r._d!=null)?`<span class="v12-dist">📏 ${r._d<1?Math.round(r._d*1000)+'m':r._d.toFixed(1)+'km'}</span>`:'';
   const t=OSM_TYPE[r[0][0]]||'node',id=r[0].slice(1);
+  const br=window.JZ_OSM_BRANDS?window.JZ_OSM_BRANDS.find(r):null;
   return `<article class="v12-card" data-key="${esc(key)}">
-   <div class="v12-card-top"><span class="tag" style="background:${KIND_COLOR[r[3]]}1a;color:${KIND_COLOR[r[3]]}">${KIND[r[3]]||''}</span>${cs.slice(0,3).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}${r[11]?'<span class="tag v12-chain">체인</span>':''}${ltBadge(r,doc)}${awBadge(r,doc)}${inCuratedLists(r,doc)?'<span class="tag fz-curated">⭐ 추천 도감 수록</span>':''}${dist}</div>
-   <h3>${esc(r[1])}</h3>${koLine(r[15],r[1])}${r[2]&&r[2]!==r[15]?`<div class="japan">${esc(r[2])}</div>`:''}
-   <div class="tiny">📍 ${esc(doc?.pref||'')} ${esc(city)}${cityKo?' ('+esc(cityKo)+')':''}</div>${osmExtraHtml(r)}${window.jzMenuLine?window.jzMenuLine(r,city||doc?.jp||''):''}
+   <div class="v12-card-top"><span class="tag" style="background:${KIND_COLOR[r[3]]}1a;color:${KIND_COLOR[r[3]]}">${KIND[r[3]]||''}</span>${cs.slice(0,3).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}${br?'<span class="tag jz-brand-badge" title="체인 공식 브랜드 정보">🏢 체인 공식</span>':''}${r[11]&&!br?'<span class="tag v12-chain">체인</span>':''}${ltBadge(r,doc)}${awBadge(r,doc)}${inCuratedLists(r,doc)?'<span class="tag fz-curated">⭐ 추천 도감 수록</span>':''}${dist}</div>
+   <h3>${esc(r[1])}</h3>${br?'':koLine(r[15],r[1])}${r[2]&&r[2]!==r[15]?`<div class="japan">${esc(r[2])}</div>`:''}
+   <div class="tiny">📍 ${esc(doc?.pref||'')} ${esc(city)}${cityKo?' ('+esc(cityKo)+')':''}</div>${br?osmBrandHtml(r,br,city||doc?.jp||''):(window.jzMenuLine?window.jzMenuLine(r,city||doc?.jp||''):'')}${osmExtraHtml(r)}
    ${r[9]?`<div class="v12-hours">🕒 ${esc(hoursKo(r[9]))} ${badge}</div>`:'<div class="v12-hours tiny">🕒 영업시간 정보 없음 — 지도에서 확인</div>'}
    <div class="v12-actions">
     <a class="btn dark" target="_blank" rel="noopener noreferrer" href="${gmaps(r[1]+' '+(city||doc?.jp||''))}">구글 지도 ↗</a>
-    <a class="btn btn-tabelog" target="_blank" rel="noopener noreferrer" href="${esc(tabelogSearchUrl(r,doc,cityOverride))}">타베로그 ↗</a>
+    <a class="btn btn-tabelog" target="_blank" rel="noopener noreferrer" href="${esc(tabelogSearchUrl(r,doc,cityOverride))}">타베로그 ↗</a>${br&&br.u?`<a class="btn btn-menu btn-brandmenu" target="_blank" rel="noopener noreferrer" href="${esc(br.u)}">📖 공식 메뉴 ↗</a>`:''}
     <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${r[5]},${r[6]}">길찾기</a>
     ${r[10]?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(r[10])}">홈페이지</a>`:''}
     <button class="btn" type="button" data-v12="trip">＋ 일정</button>
