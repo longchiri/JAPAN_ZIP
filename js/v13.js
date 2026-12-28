@@ -108,10 +108,11 @@ function fzShell(){
     <div class="fz-actions"><button class="btn dark" id="fzNear" type="button">📍 내 위치 근처</button><button class="btn" id="fzMapBtn" type="button">🗺️ 지도</button><button class="btn" id="fzFavBtn" type="button">★ 저장한 곳</button><button class="btn" id="fzShareFav" type="button" title="저장한 장소(★) 목록을 링크로 공유">🔗 공유 링크 복사</button><a class="btn" id="fzG" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps">구글 지도에서 더 찾기 ↗</a></div>
     <div id="fzStatus" class="tiny" role="status"></div>
   </div>
-  <div id="fzMapWrap" class="v12-map-wrap" hidden><div id="fzMap" class="v12-map"></div><p class="tiny">지도 © OpenStreetMap contributors · 지도에는 📋 전체 가게만 표시돼요 (추천 장소는 좌표 정보가 없음).</p></div>
+  <div id="fzMapWrap" class="v12-map-wrap" hidden><div id="fzMap" class="v12-map"></div><p class="tiny">지도 © OpenStreetMap contributors · 이 지도는 📋 전체 가게(OSM) 핀만 표시해요. 추천 도감 장소의 지도는 아래 ⭐ JAPAN ZIP 추천 도감의 🗺️ 지도로 보기에서 확인하세요.</p></div>
+  <div id="fzBudget" class="jz-budget-bar" role="status" aria-live="polite"></div>
+  <section class="fz-block fz-curwrap" id="fzCurBlock" aria-label="JAPAN ZIP 추천 도감"><div class="fz-block-head"><h2 id="fzCurTitle">⭐ JAPAN ZIP 추천 도감</h2><p class="tiny" id="fzCurSub">직접 고른 장소 · 메뉴·가격·설명 포함 · 카드를 누르면 상세 정보</p></div><div class="fz-cur-mapbar"><button class="btn" id="fzCurMapBtn" type="button" aria-expanded="false" aria-controls="fzCurMapWrap">🗺️ 지도로 보기</button><span class="tiny" id="fzCurMapInfo"></span></div><div id="fzCurMapWrap" class="v12-map-wrap" hidden><div id="fzCurMap" class="v12-map v12-cur-map"></div><p class="tiny">지도 © OpenStreetMap contributors · 현재 조건의 추천 장소 중 좌표가 확인된 곳만 표시해요. 핀을 누르면 요약이, <b>상세 보기</b>를 누르면 상세 정보가 열려요.</p></div><div class="v12-list" id="fzCur"></div><div class="fz-more"><button class="btn" id="fzCurMore" type="button" hidden>추천 더 보기</button></div></section>
   <section class="fz-block" id="fzAwBlock"><div class="fz-block-head"><h2 id="fzAwTitle">🏆 현지 평가 · 🏮 노포 추천</h2><p class="tiny" id="fzAwSub">🏆 타베로그 百名店(일본 현지인 평점 상위 가게를 장르별로 선정)·미쉐린 빕구르망, 🏮 지자체가 표창한 100년 이상 노포(교토부 「京の老舗」 등) 같은 공개 목록 기준이에요. 리뷰 원문이 아니라 선정 사실만 표시해요.</p></div><div class="fz-chips" id="fzAwType" role="group" aria-label="추천 종류"></div><div class="v12-list" id="fzAw"></div><div class="fz-more"><button class="btn dark" id="fzAwMore" type="button" hidden>더 보기</button></div></section>
-  <div id="fzBudget" class="jz-budget-bar" role="status" aria-live="polite"></div><details class="fz-block fz-curwrap" id="fzCurBlock"><summary><span id="fzCurTitle">⭐ JAPAN ZIP 기존 추천</span> <small class="tiny">열기/닫기</small></summary><p class="tiny" id="fzCurSub">직접 고른 장소 · 메뉴·가격·설명 포함 · 카드를 누르면 상세 정보</p><div class="fz-cur-mapbar"><button class="btn" id="fzCurMapBtn" type="button" aria-expanded="false" aria-controls="fzCurMapWrap">🗺️ 지도로 보기</button><span class="tiny" id="fzCurMapInfo"></span></div><div id="fzCurMapWrap" class="v12-map-wrap" hidden><div id="fzCurMap" class="v12-map v12-cur-map"></div><p class="tiny">지도 © OpenStreetMap contributors · 현재 조건의 추천 장소 중 좌표가 확인된 곳만 표시해요. 핀을 누르면 요약이, <b>상세 보기</b>를 누르면 상세 정보가 열려요.</p></div><div class="v12-list" id="fzCur"></div><div class="fz-more"><button class="btn" id="fzCurMore" type="button" hidden>추천 더 보기</button></div></details>
-  <section class="fz-block" id="fzOsmBlock"><div class="fz-block-head"><h2 id="fzOsmTitle">📋 전체 가게</h2><p class="tiny">OpenStreetMap 공개 지도 데이터 · 이름·종류·영업시간·위치</p></div><div class="v12-list" id="fzOsm"></div><div class="fz-more"><button class="btn dark" id="fzOsmMore" type="button" hidden>더 보기</button></div>
+  <section class="fz-block" id="fzOsmBlock"><div class="fz-block-head"><h2 id="fzOsmTitle">📋 전체 가게</h2><p class="tiny">OpenStreetMap 공개 지도 보조 데이터 · 도감 외 매장까지 추가 탐색 (타베로그·예약 링크는 상단 ⭐ 추천 도감에 수록)</p></div><div class="v12-list" id="fzOsm"></div><div class="fz-more"><button class="btn dark" id="fzOsmMore" type="button" hidden>더 보기</button></div>
    <div class="section-note">📋 데이터 출처: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). 누구나 편집하는 공개 지도라서 폐업·이전·영업시간 변경이 늦게 반영될 수 있고, 일부 시골은 등록된 가게가 적어요. 방문 전 구글 지도에서 확인하세요.</div></section>`;
   $('fzCats').innerHTML=CATS.map(c=>`<button type="button" class="pill" data-cat="${c[0]}">${c[1]}</button>`).join('');
   const q=$('fzQ');let qt;
@@ -373,11 +374,10 @@ function curCard(p,favSet){
 }
 function renderCur(){
   const favSet=curFavs();
-  let list=F.cur;let title='⭐ JAPAN ZIP 추천';
+  let list=F.cur;let title='⭐ JAPAN ZIP 추천 도감';
   if(F.fav){list=(typeof DATA!=='undefined'?DATA:[]).filter(p=>favSet.has(p.id));title='⭐ 저장한 추천 장소'}
   else title+=F.pref?` · ${F.pref}`:F.region?` · ${F.region}`:' · 전국';
   $('fzCurTitle').textContent=title+' ('+fmt(list.length)+')';
-  if(F.fav)$('fzCurBlock').open=true;
   $('fzCurSub').textContent=F.curNote||'직접 고른 장소 · 메뉴·가격·설명 포함 · 카드를 누르면 상세 정보';
   const cmb=$('fzCurMapBtn');if(cmb){const wc=list.filter(p=>p.lat!=null&&p.lng!=null).length;cmb.classList.toggle('on',F.curMapOn);cmb.setAttribute('aria-expanded',String(F.curMapOn));cmb.textContent=F.curMapOn?'🗺️ 지도 닫기':'🗺️ 지도로 보기';const cmi=$('fzCurMapInfo');if(cmi)cmi.textContent='지도 좌표 확인 '+fmt(wc)+' / '+fmt(list.length)+'곳';}
   $('fzCur').innerHTML=list.length?list.slice(0,F.shownCur).map(p=>curCard(p,favSet)).join(''):`<div class="placeholder"><b>${F.fav?'저장한 추천 장소가 없어요.':'이 조건의 추천 장소가 없어요.'}</b><p>${F.fav?'추천 카드의 ☆를 누르면 여기에 모여요.':'아래 📋 전체 가게에서 찾아보세요.'}</p></div>`;
@@ -644,7 +644,7 @@ function curMapList(){
 }
 async function toggleCurMap(){
   F.curMapOn=!F.curMapOn;
-  $('fzCurMapWrap').hidden=!F.curMapOn;$('fzCurBlock').open=true;
+  $('fzCurMapWrap').hidden=!F.curMapOn;
   const b=$('fzCurMapBtn');if(b){b.classList.toggle('on',F.curMapOn);b.setAttribute('aria-expanded',String(F.curMapOn));b.textContent=F.curMapOn?'🗺️ 지도 닫기':'🗺️ 지도로 보기'}
   if(!F.curMapOn)return;
   try{await loadLeaflet()}catch(e){toast('지도를 불러오지 못했어요 (인터넷 연결 확인)');F.curMapOn=false;$('fzCurMapWrap').hidden=true;if(b){b.classList.remove('on');b.setAttribute('aria-expanded','false');b.textContent='🗺️ 지도로 보기'}return}
