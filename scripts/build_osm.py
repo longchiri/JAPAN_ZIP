@@ -338,6 +338,69 @@ def short_url(u):
     return u if u.startswith(('http://', 'https://')) and len(u) <= 160 else ''
 
 
+# ---------- 추가 무료 OSM 태그 (선택 꼬리 필드 16..22 — 기존 0..15 인덱스는 그대로) ----------
+# 출력 행 인덱스: 16 phone, 17 addr, 18 smoke, 19 pay, 20 res, 21 take, 22 wifi
+SMOKE_CODE = {'yes': 'yes', 'no': 'no', 'separated': 'sep', 'outside': 'out', 'isolated': 'iso', 'dedicated': 'iso'}
+RES_CODE = {'yes': 'yes', 'required': 'req', 'no': 'no', 'only': 'only'}
+_PAY_YES = ('yes', 'only', 'accepted')
+
+def _pay_ok(v):
+    return str(v or '').strip().lower() in _PAY_YES
+
+def extract_extra(t):
+    """OSM properties → 컴팩트 추가 필드 7개 [phone, addr, smoke, pay, res, take, wifi]. 없으면 ''."""
+    # phone: phone 또는 contact:phone (첫 번호, 공백 정리·최대 40자)
+    phone = str(t.get('phone') or t.get('contact:phone') or '').split(';')[0].strip()
+    phone = re.sub(r'\s+', ' ', phone)[:40]
+
+    # addr: addr:full 또는 조각 합치기 (일본 주소는 붙여 쓰므로 공백 없이, 최대 100자)
+    full = str(t.get('addr:full') or '').strip()
+    if full:
+        addr = full[:100]
+    else:
+        parts = []
+        for k in ('addr:city', 'addr:suburb', 'addr:quarter', 'addr:street', 'addr:housenumber'):
+            v = str(t.get(k) or '').strip()
+            if v and v not in parts:
+                parts.append(v)
+        addr = ''.join(parts)[:100]
+
+    # smoke: no / yes / separated / outside / isolated → 컴팩트 코드
+    smoke = SMOKE_CODE.get(str(t.get('smoking') or '').strip().lower(), '')
+
+    # pay: 카드 / 현금 / 교통 IC 지원 표시
+    pay = []
+    if _pay_ok(t.get('payment:credit_cards')) or _pay_ok(t.get('payment:cards')):
+        pay.append('card')
+    if _pay_ok(t.get('payment:cash')):
+        pay.append('cash')
+    if _pay_ok(t.get('payment:ic')) or _pay_ok(t.get('payment:suica')) or _pay_ok(t.get('payment:pasmo')):
+        pay.append('ic')
+    pay = ','.join(pay)
+
+    # res: reservation (yes / required / no / only)
+    res = RES_CODE.get(str(t.get('reservation') or '').strip().lower(), '')
+
+    # take: takeaway (yes / only / no) 또는 delivery=yes
+    tk = str(t.get('takeaway') or '').strip().lower()
+    if tk in ('yes', 'only', 'no'):
+        take = tk
+    elif str(t.get('delivery') or '').strip().lower() == 'yes':
+        take = 'del'
+    else:
+        take = ''
+
+    # wifi: internet_access (wlan / yes / free) — 무료 표기면 free
+    iv = str(t.get('internet_access') or '').strip().lower()
+    if iv in ('wlan', 'yes', 'free'):
+        fee_free = str(t.get('internet_access:fee') or '').strip().lower() == 'no'
+        wifi = 'free' if (iv == 'free' or fee_free) else 'wlan'
+    else:
+        wifi = ''
+
+    return [phone, addr, smoke, pay, res, take, wifi]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--food', required=True)
@@ -396,7 +459,7 @@ def main():
             (t.get('brand') or t.get('brand:ja') or '')[:40],
             (t.get('wikidata') or '').strip(),
             t.get('name:ja-Hira') or t.get('name:ja_kana') or t.get('name:ja-Kana') or '',
-        ])
+        ] + extract_extra(t))
         if kind == 'l' and ('旅館' in name or t.get('guest_house') == 'ryokan' or t.get('hotel') == 'ryokan'):
             recs[-1][10] = 'ryokan'
         xs.append(x); ys.append(y)
@@ -424,7 +487,8 @@ def main():
 
     os.makedirs(args.out, exist_ok=True)
     index = {'v': 1, 'built': args.built, 'license': 'ODbL 1.0', 'attribution': '© OpenStreetMap contributors',
-             'fields': ['id', 'name', 'alt', 'kind', 'cuisine', 'lat', 'lon', 'city', 'ward', 'hours', 'web', 'chain', 'sub', 'desc', 'brand', 'ko'],
+             'fields': ['id', 'name', 'alt', 'kind', 'cuisine', 'lat', 'lon', 'city', 'ward', 'hours', 'web', 'chain', 'sub', 'desc', 'brand', 'ko',
+                        'phone', 'addr', 'smoke', 'pay', 'res', 'take', 'wifi'],
              'total': 0, 'prefs': {}}
     for ko, jp, slug in PREFS:
         rows = by_pref.get(jp, [])
@@ -445,8 +509,12 @@ def main():
                     cities.append([key, city['ko'], 0])
                 ci = cmap[key]
                 cities[ci][2] += 1
-            # id,name,alt,kind,cuisine,lat,lon,city,ward,hours,web,chain
-            out_rows.append([r[0], r[1], r[2], r[3], r[4], r[5], r[6], ci, ward if ward != (city or {}).get('name') else '', r[7], r[8], r[9], r[10], r[11], r[12], kr])
+            # id,name,alt,kind,cuisine,lat,lon,city,ward,hours,web,chain,sub,desc,brand,ko (+ 선택 꼬리: phone,addr,smoke,pay,res,take,wifi)
+            row = [r[0], r[1], r[2], r[3], r[4], r[5], r[6], ci, ward if ward != (city or {}).get('name') else '', r[7], r[8], r[9], r[10], r[11], r[12], kr]
+            extra = list(r[15:22])
+            while extra and not extra[-1]:
+                extra.pop()  # 꼬리 빈 값은 생략해 JSON을 작게 (인덱스 16..22는 그대로 유지)
+            out_rows.append(row + extra)
         kinds = collections.Counter(r[3] for r in out_rows)
         lats = [r[5] for r in out_rows] or [0]
         lons = [r[6] for r in out_rows] or [0]

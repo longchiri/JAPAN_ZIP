@@ -402,3 +402,15 @@ details.zip-details .source-list{margin:2px 0 0}
   .fz-cur-mapbar .btn{flex:1 1 auto}
   .fz-pp{max-width:210px}
 }
+/* 📋 OSM 카드 추가 태그·타베로그 검색 버튼·정보 많은 순 (OSM 업그레이드) */
+.fz-osm-extra{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0 2px}
+.v12-card .tag.fz-curated{background:#fff3cd;color:#7a5200}
+.v12-card .tag.fz-smoke{background:#f1eef7;color:#4b3b74}
+.v12-card .tag.fz-pay{background:#e9f4ef;color:#245b48}
+.v12-card .tag.fz-res{background:#fff0e6;color:#8a4a1c}
+.v12-card .tag.fz-take{background:#eef4fb;color:#2f5a86}
+.v12-card .tag.fz-wifi{background:#e8f1ff;color:#2b5aa0}
+.fz-osm-info{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#5a5a5a;min-width:0}
+.fz-osm-info a{color:#1f604a;font-weight:700;text-decoration:none}
+.fz-osm-info a:hover{text-decoration:underline}
+.fz-osm-addr{word-break:break-word}

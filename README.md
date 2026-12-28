@@ -105,5 +105,14 @@ python3 -m http.server 8000   # 이 폴더에서 실행 후 http://localhost:800
 - 검증: QuickJS 구문 검사(`DATA.length === 2649`) · `tests/when.test.js` 60/60 통과 · Playwright Phase 3 스모크 16/16 통과(지도 핀·팝업·상세 모달·모의 위치 거리순·일정 동선 지도·콘솔 오류 0) · Phase 1 회귀 스모크 68/68 통과.
 - `sw.js` 캐시 버전 `jz-v13-22` → **`jz-v13-23`**.
 
+## Phase 4 OSM 전체 가게 업그레이드 — 추가 태그·타베로그 검색 버튼·✨ 정보 많은 순 정렬 (2026-12-28)
+- **OSM 추가 무료 태그 7종 (`scripts/build_osm.py`)**: 기존 결과 행 인덱스 `0..15`는 그대로 두고, 꼬리 선택 필드 `16..22`를 추가했습니다. 값이 없으면 빈 칸이거나 꼬리가 생략되어 기존 `data/osm/*.json`과 100% 호환됩니다.
+  - `16 phone` (`phone`/`contact:phone`, 첫 번호만) · `17 addr` (`addr:full` 또는 `addr:city`/`suburb`/`quarter`/`street`/`housenumber` 합치기) · `18 smoke` (`no`/`yes`/`sep`/`out`/`iso`) · `19 pay` (`card`/`cash`/`ic` 콤마 조합) · `20 res` (`yes`/`req`/`no`/`only`) · `21 take` (`yes`/`only`/`no`/`del`) · `22 wifi` (`wlan`/`free`)
+  - `data/osm/index.json`의 `fields`에 새 7개 필드 이름을 추가했습니다. 다음 GitHub Actions `Build OSM restaurant DB` 실행(매월 자동 또는 수동) 때부터 자동으로 채워집니다(로컬에 PBF가 없으면 기존 데이터는 그대로 유지).
+- **전체 가게 카드 (OSM) 업그레이드**: 모든 OSM 카드에 **`타베로그 ↗`** 검색 버튼(`https://tabelog.com/rstLst/?sw=가게이름+도도부현/시정촌`, URL 인코딩, 새 탭)을 추가했습니다. 새 태그가 있으면 카드에 배지(🚬 흡연·💳 카드·💰 현금·🚃 교통 IC·📅 예약·🥡 포장·📶 와이파이)와 📞 전화·🏠 주소 줄이 자동으로 표시되고, 예전 16필드 데이터에서는 그대로 동작합니다. 추천 도감에 같은 이름이 있는 가게에는 `⭐ 추천 도감 수록` 배지를 붙입니다.
+- **✨ 정보 많은 순 정렬 (기본)**: ⚙️ 필터 → 정렬에 `✨ 정보 많은 순`을 추가하고 기본값으로 설정했습니다. OSM 카드는 실제 정보량(영업시간 +3, 홈페이지 +2, 음식 장르 +2, 소개·다른 이름 +2, 체인 아님 +1, 새 태그 phone·addr·smoke·pay·res 각 +1)이 많은 순, 같으면 이름순으로 정렬되어 정보가 빈 카드(예: `-io-`)는 맨 아래로 갑니다. 추천 도감 카드는 기존 정렬을 유지하고 `⭐ 타베로그 평점 높은 순`·`📍 가까운 순`도 그대로 동작합니다.
+- 검증: `scripts/build_osm.py` 합성 GeoJSON 단위·끝-끝 테스트 통과 · QuickJS 구문 검사 · `tests/when.test.js` 60/60 · `layout_smoke.py` + OSM 업그레이드 Playwright 스모크 통과.
+- `sw.js` 캐시 버전 `jz-v13-24` → **`jz-v13-25`**.
+
 ## 데이터 라이선스
 전국 음식점 DB: © OpenStreetMap contributors, ODbL 1.0 (화면과 출처 페이지에 표기되어 있음, 지우지 마세요)

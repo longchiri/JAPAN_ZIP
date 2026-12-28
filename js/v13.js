@@ -78,7 +78,7 @@ const CATS=[
  ['spot','⛩️ 관광·온천',['o','m','h','a'],['볼거리·체험']]
 ];
 const CUR_FAV_KEY='japan-atlas-faves';
-const F={index:null,indexErr:'',region:'',pref:'',city:'',ward:'',cat:'all',kind:'',cuisine:'',kw:'',food:'',lt:'',awType:'',shownAw:9,aud:'',kom:false,card:false,solo:false,hours:false,open:false,nochain:false,sort:'name',
+const F={index:null,indexErr:'',region:'',pref:'',city:'',ward:'',cat:'all',kind:'',cuisine:'',kw:'',food:'',lt:'',awType:'',shownAw:9,aud:'',kom:false,card:false,solo:false,hours:false,open:false,nochain:false,sort:'rich',
   fav:false,quick:{},curArea:'',showAllCities:false,cityFilter:'',filtersOpen:false,doc:null,docs:new Map(),osm:[],cur:[],curNote:'',shownOsm:40,shownCur:6,user:null,map:null,cluster:null,mapOn:false,curMapOn:false,curMap:null,curCluster:null,places:null};
 const regionOf=p=>Object.keys(REGIONS).find(r=>REGIONS[r].includes(p))||'';
 const curFavs=()=>new Set(store.get(CUR_FAV_KEY,[]));
@@ -101,7 +101,7 @@ function fzShell(){
       <div class="control"><label for="fzCuisine">요리 장르</label><select id="fzCuisine"></select></div>
       <div class="control"><label for="fzKind">세부 종류</label><select id="fzKind"></select></div>
       <div class="control"><label for="fzAud">누가 자주 가나요?</label><select id="fzAud"><option value="">모두 보기</option><option value="한국인 인기">🇰🇷 한국인이 자주 가는 곳</option><option value="현지 단골">🏠 현지인이 주로 가는 곳</option></select></div>
-      <div class="control"><label for="fzSort">정렬</label><select id="fzSort"><option value="name">이름순</option><option value="rating">⭐ 타베로그 평점 높은 순</option><option value="dist">📍 가까운 순 (내 위치 기준)</option><option value="city">시정촌순</option></select></div>
+      <div class="control"><label for="fzSort">정렬</label><select id="fzSort"><option value="rich">✨ 정보 많은 순</option><option value="name">이름순</option><option value="rating">⭐ 타베로그 평점 높은 순</option><option value="dist">📍 가까운 순 (내 위치 기준)</option><option value="city">시정촌순</option></select></div>
       <div class="fz-checks"><label><input type="checkbox" id="fzHours"> 🕒 영업시간 정보 있는 곳만</label><label><input type="checkbox" id="fzOpen"> 🟢 지금 영업 중 (일본시간·추정)</label><label><input type="checkbox" id="fzKom"> 🇰🇷 한국어 메뉴 (추천 장소)</label><label><input type="checkbox" id="fzCard"> 💳 카드 결제 (추천 장소)</label><label><input type="checkbox" id="fzSolo"> 🙋 혼밥 좋음 (추천 장소)</label><label><input type="checkbox" id="fzNoChain"> 🏮 체인점 빼고 로컬 가게만</label></div>
       <button class="btn" id="fzFilterReset" type="button">필터 초기화</button>
     </div>
@@ -112,7 +112,7 @@ function fzShell(){
   <div id="fzBudget" class="jz-budget-bar" role="status" aria-live="polite"></div>
   <section class="fz-block fz-curwrap" id="fzCurBlock" aria-label="JAPAN ZIP 추천 도감"><div class="fz-block-head"><h2 id="fzCurTitle">⭐ JAPAN ZIP 추천 도감</h2><p class="tiny" id="fzCurSub">직접 고른 장소 · 메뉴·가격·설명 포함 · 카드를 누르면 상세 정보</p></div><div class="fz-cur-mapbar"><button class="btn" id="fzCurMapBtn" type="button" aria-expanded="false" aria-controls="fzCurMapWrap">🗺️ 지도로 보기</button><span class="tiny" id="fzCurMapInfo"></span></div><div id="fzCurMapWrap" class="v12-map-wrap" hidden><div id="fzCurMap" class="v12-map v12-cur-map"></div><p class="tiny">지도 © OpenStreetMap contributors · 현재 조건의 추천 장소 중 좌표가 확인된 곳만 표시해요. 핀을 누르면 요약이, <b>상세 보기</b>를 누르면 상세 정보가 열려요.</p></div><div class="v12-list" id="fzCur"></div><div class="fz-more"><button class="btn" id="fzCurMore" type="button" hidden>추천 더 보기</button></div></section>
   <section class="fz-block" id="fzAwBlock"><div class="fz-block-head"><h2 id="fzAwTitle">🏆 현지 평가 · 🏮 노포 추천</h2><p class="tiny" id="fzAwSub">🏆 타베로그 百名店(일본 현지인 평점 상위 가게를 장르별로 선정)·미쉐린 빕구르망, 🏮 지자체가 표창한 100년 이상 노포(교토부 「京の老舗」 등) 같은 공개 목록 기준이에요. 리뷰 원문이 아니라 선정 사실만 표시해요.</p></div><div class="fz-chips" id="fzAwType" role="group" aria-label="추천 종류"></div><div class="v12-list" id="fzAw"></div><div class="fz-more"><button class="btn dark" id="fzAwMore" type="button" hidden>더 보기</button></div></section>
-  <section class="fz-block" id="fzOsmBlock"><div class="fz-block-head"><h2 id="fzOsmTitle">📋 전체 가게</h2><p class="tiny">OpenStreetMap 공개 지도 보조 데이터 · 도감 외 매장까지 추가 탐색 (타베로그·예약 링크는 상단 ⭐ 추천 도감에 수록)</p></div><div class="v12-list" id="fzOsm"></div><div class="fz-more"><button class="btn dark" id="fzOsmMore" type="button" hidden>더 보기</button></div>
+  <section class="fz-block" id="fzOsmBlock"><div class="fz-block-head"><h2 id="fzOsmTitle">📋 전체 가게</h2><p class="tiny">OpenStreetMap 공개 지도 보조 데이터 · 도감 외 매장까지 추가 탐색 · 카드의 <b>타베로그 ↗</b>는 타베로그 검색 결과로 연결 (가게 상세·예약 링크는 상단 ⭐ 추천 도감에 수록)</p></div><div class="v12-list" id="fzOsm"></div><div class="fz-more"><button class="btn dark" id="fzOsmMore" type="button" hidden>더 보기</button></div>
    <div class="section-note">📋 데이터 출처: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). 누구나 편집하는 공개 지도라서 폐업·이전·영업시간 변경이 늦게 반영될 수 있고, 일부 시골은 등록된 가게가 적어요. 방문 전 구글 지도에서 확인하세요.</div></section>`;
   $('fzCats').innerHTML=CATS.map(c=>`<button type="button" class="pill" data-cat="${c[0]}">${c[1]}</button>`).join('');
   const q=$('fzQ');let qt;
@@ -146,7 +146,7 @@ function fzShell(){
   $('fzSort').addEventListener('change',e=>{F.sort=e.target.value;if(F.sort==='dist'&&!F.user)locate(false);else refresh()});
   $('fzAud').addEventListener('change',e=>{F.aud=e.target.value;refresh()});
   [['fzHours','hours'],['fzOpen','open'],['fzNoChain','nochain'],['fzKom','kom'],['fzCard','card'],['fzSolo','solo']].forEach(([id,k])=>$(id).addEventListener('change',e=>{F[k]=e.target.checked;refresh()}));
-  $('fzFilterReset').addEventListener('click',()=>{Object.assign(F,{cuisine:'',kind:'',aud:'',kom:false,card:false,solo:false,hours:false,open:false,nochain:false,sort:'name',kw:'',food:'',lt:'',quick:{},cat:'all'});refresh()});
+  $('fzFilterReset').addEventListener('click',()=>{Object.assign(F,{cuisine:'',kind:'',aud:'',kom:false,card:false,solo:false,hours:false,open:false,nochain:false,sort:'rich',kw:'',food:'',lt:'',quick:{},cat:'all'});refresh()});
   $('fzActive').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;const k=b.dataset.clear;if(k==='kw')F.kw='';else if(k==='cuisine')F.cuisine='';else if(k==='kind')F.kind='';else if(k==='aud')F.aud='';else if(k.startsWith('quick:'))delete F.quick[k.slice(6)];else if(k==='food')F.food='';else if(k==='lt')F.lt='';else if(k==='cat')F.cat='all';else F[k]=false;refresh()});
   $('fzNear').addEventListener('click',()=>locate(true));
   $('fzMapBtn').addEventListener('click',toggleMap);
@@ -325,7 +325,11 @@ function compute(){
   if(F.food&&window.jzFoodCats)rows=rows.filter(r=>window.jzFoodCats(r).has(F.food));
   if(F.lt)rows=rows.filter(r=>ltOf(r,F.doc)===F.lt);
   if(F.user)rows.forEach(r=>r._d=distKm(F.user.lat,F.user.lon,r[5],r[6]));
-  if(F.sort==='dist'&&F.user)rows=[...rows].sort((a,b)=>a._d-b._d);else if(F.sort==='city')rows=[...rows].sort((a,b)=>a[7]-b[7]||a[1].localeCompare(b[1],'ja'));else rows=[...rows].sort((a,b)=>a[1].localeCompare(b[1],'ja'));
+  const cmpOsmName=(a,b)=>a[1].localeCompare(b[1],'ja');
+  if(F.sort==='dist'&&F.user)rows=[...rows].sort((a,b)=>a._d-b._d);
+  else if(F.sort==='city')rows=[...rows].sort((a,b)=>a[7]-b[7]||cmpOsmName(a,b));
+  else if(F.sort==='rich')rows=[...rows].sort((a,b)=>osmRich(b)-osmRich(a)||cmpOsmName(a,b));
+  else rows=[...rows].sort(cmpOsmName);
   F.osm=rows;
   // ⭐ curated
   if(typeof DATA==='undefined'){F.cur=[];return}
@@ -387,6 +391,48 @@ function renderCur(){
 // 일본어 가게 이름 아래 한글 읽기 (작은 글씨)
 function koLine(ko,name){return ko&&ko!==name?`<div class="fz-ko" title="한글 읽기 (자동 변환이라 실제 발음과 조금 다를 수 있어요)">🇰🇷 ${esc(ko)}</div>`:''}
 window.jzKoLine=koLine;
+/* ---------- OSM 추가 태그(꼬리 필드 16..22) + ✨ 정보 많은 순 점수 + 타베로그 검색 ---------- */
+function osmRich(r){
+  let s=0;
+  if(r[9])s+=3;          // 영업시간
+  if(r[10])s+=2;         // 홈페이지
+  if(r[4])s+=2;          // 음식 장르
+  if(r[13]||r[2])s+=2;   // 소개·다른 이름
+  if(!r[11])s+=1;        // 체인 아님
+  for(let i=16;i<=20;i++)if(r[i])s+=1;  // phone·addr·smoke·pay·res (있을 때만)
+  return s;
+}
+const SMOKE_TAG={yes:'🚬 흡연 가능',no:'🚭 금연',sep:'🚬 흡연실 분리',out:'🚬 야외 흡연',iso:'🚬 흡연 부스'};
+const PAY_TAG={card:'💳 카드',cash:'💴 현금',ic:'🚃 교통 IC'};
+const RES_TAG={yes:'📅 예약 가능',req:'📅 예약 필수',no:'🚶 예약 불가',only:'📅 예약만'};
+const TAKE_TAG={yes:'🥡 포장 가능',only:'🥡 포장만',no:'🍽️ 포장 불가',del:'🛵 배달'};
+const WIFI_TAG={wlan:'📶 와이파이',free:'📶 무료 와이파이'};
+function tabelogSearchUrl(r,doc,cityOverride){
+  const prefJp=doc?.jp||PREF_JP[doc?.pref]||'';
+  const cityJp=cityOverride!=null&&cityOverride!==''?String(cityOverride):(doc?.cities?.[r[7]]?.[0]||'');
+  const q=[r[1],prefJp||cityJp,prefJp&&cityJp&&cityJp!==prefJp?cityJp:''].filter(Boolean).join(' ');
+  return 'https://tabelog.com/rstLst/?sw='+encodeURIComponent(q);
+}
+function osmExtraHtml(r){
+  const tags=[];
+  if(r[18]&&SMOKE_TAG[r[18]])tags.push(`<span class="tag fz-smoke">${SMOKE_TAG[r[18]]}</span>`);
+  if(r[19])String(r[19]).split(',').forEach(f=>{if(PAY_TAG[f])tags.push(`<span class="tag fz-pay">${PAY_TAG[f]}</span>`)});
+  if(r[20]&&RES_TAG[r[20]])tags.push(`<span class="tag fz-res">${RES_TAG[r[20]]}</span>`);
+  if(r[21]&&TAKE_TAG[r[21]])tags.push(`<span class="tag fz-take">${TAKE_TAG[r[21]]}</span>`);
+  if(r[22]&&WIFI_TAG[r[22]])tags.push(`<span class="tag fz-wifi">${WIFI_TAG[r[22]]}</span>`);
+  const info=[];
+  if(r[16])info.push(`<a href="tel:${esc(String(r[16]).replace(/[^\d+]/g,''))}">📞 ${esc(r[16])}</a>`);
+  if(r[17])info.push(`<span class="fz-osm-addr">🏠 ${esc(r[17])}</span>`);
+  if(!tags.length&&!info.length)return '';
+  return `<div class="fz-osm-extra">${tags.join('')}${info.length?`<span class="fz-osm-info">${info.join('')}</span>`:''}</div>`;
+}
+const OSM_CURATED_SETS=new Map();
+function inCuratedLists(r,doc){
+  const pref=doc?.pref;if(!pref||typeof DATA==='undefined'||!DATA)return false;
+  let set=OSM_CURATED_SETS.get(pref);
+  if(!set){set=new Set();for(const p of DATA){if(p.pref!==pref)continue;const a=normName(p.name);if(a)set.add(a);if(p.jp)set.add(normName(p.jp))}OSM_CURATED_SETS.set(pref,set)}
+  const n=normName(r[1]);return !!n&&set.has(n);
+}
 function osmCard(r,doc,slug,cityOverride){
   const city=cityOverride??(doc?.cities?.[r[7]]?(doc.cities[r[7]][0]+(r[8]?' '+r[8]:'')):''),cityKo=cityOverride!=null?'':[doc?.cities?.[r[7]]?.[1]||'',r[8]?((doc?.wards?.[r[8]])||WARD_KO[r[8]]||''):''].filter(Boolean).join(' ');
   const on=openNow(r[9]);const key=slug+'|'+r[0];const fav=!!favs[key];
@@ -395,12 +441,13 @@ function osmCard(r,doc,slug,cityOverride){
   const dist=(F.user&&r._d!=null)?`<span class="v12-dist">📏 ${r._d<1?Math.round(r._d*1000)+'m':r._d.toFixed(1)+'km'}</span>`:'';
   const t=OSM_TYPE[r[0][0]]||'node',id=r[0].slice(1);
   return `<article class="v12-card" data-key="${esc(key)}">
-   <div class="v12-card-top"><span class="tag" style="background:${KIND_COLOR[r[3]]}1a;color:${KIND_COLOR[r[3]]}">${KIND[r[3]]||''}</span>${cs.slice(0,3).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}${r[11]?'<span class="tag v12-chain">체인</span>':''}${ltBadge(r,doc)}${awBadge(r,doc)}${dist}</div>
+   <div class="v12-card-top"><span class="tag" style="background:${KIND_COLOR[r[3]]}1a;color:${KIND_COLOR[r[3]]}">${KIND[r[3]]||''}</span>${cs.slice(0,3).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}${r[11]?'<span class="tag v12-chain">체인</span>':''}${ltBadge(r,doc)}${awBadge(r,doc)}${inCuratedLists(r,doc)?'<span class="tag fz-curated">⭐ 추천 도감 수록</span>':''}${dist}</div>
    <h3>${esc(r[1])}</h3>${koLine(r[15],r[1])}${r[2]&&r[2]!==r[15]?`<div class="japan">${esc(r[2])}</div>`:''}
-   <div class="tiny">📍 ${esc(doc?.pref||'')} ${esc(city)}${cityKo?' ('+esc(cityKo)+')':''}</div>${window.jzMenuLine?window.jzMenuLine(r,city||doc?.jp||''):''}
+   <div class="tiny">📍 ${esc(doc?.pref||'')} ${esc(city)}${cityKo?' ('+esc(cityKo)+')':''}</div>${osmExtraHtml(r)}${window.jzMenuLine?window.jzMenuLine(r,city||doc?.jp||''):''}
    ${r[9]?`<div class="v12-hours">🕒 ${esc(hoursKo(r[9]))} ${badge}</div>`:'<div class="v12-hours tiny">🕒 영업시간 정보 없음 — 지도에서 확인</div>'}
    <div class="v12-actions">
     <a class="btn dark" target="_blank" rel="noopener noreferrer" href="${gmaps(r[1]+' '+(city||doc?.jp||''))}">구글 지도 ↗</a>
+    <a class="btn btn-tabelog" target="_blank" rel="noopener noreferrer" href="${esc(tabelogSearchUrl(r,doc,cityOverride))}">타베로그 ↗</a>
     <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${r[5]},${r[6]}">길찾기</a>
     ${r[10]?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(r[10])}">홈페이지</a>`:''}
     <button class="btn" type="button" data-v12="trip">＋ 일정</button>
@@ -604,7 +651,7 @@ function locate(open){
       if(!best||bd>=1500)toast('일본 밖에 있어서 가까운 순 정렬만 적용했어요');
     }else if(open&&!F.index)toast('📋 전체 가게 데이터가 준비되면 위치 기반 검색이 돼요');
     F.city='';F.ward='';refresh();
-  },err=>{toast('위치를 가져오지 못했어요 ('+(err.code===1?'권한 거부':'오류')+')');F.sort='name';refresh()},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+  },err=>{toast('위치를 가져오지 못했어요 ('+(err.code===1?'권한 거부':'오류')+')');F.sort='rich';refresh()},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
 }
 let leafletP=null;
 function loadLeaflet(){
