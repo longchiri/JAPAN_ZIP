@@ -311,3 +311,67 @@ details.zip-details .source-list{margin:2px 0 0}
   .fz-search{position:sticky;top:60px;z-index:12;background:#fff}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ================================================================== */
+/* Phase 1 new UI: 방문체크·예산·큰글씨·공유링크·연말연시 배지          */
+/* ================================================================== */
+.v12-toast{z-index:12000}
+.jz-budget-bar{margin:10px 0;padding:10px 13px;border:1px solid #cfe0d5;border-radius:13px;background:linear-gradient(180deg,#f7fbf7,#fff);font-size:13px;line-height:1.55}
+.jz-budget-line{font-size:13px;color:#24513f}
+.jz-budget-line .tiny{font-weight:500;color:#6a7d73}
+.jz-budget-main{font-size:15px;color:#123c34;margin:2px 0}
+.jz-budget-main b{font-size:17px}
+#jzPlanBudget{margin:10px 0 4px}
+.jz-visit-wrap{margin:8px 0 4px}
+.jz-visit-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.jz-visit-edit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;width:100%}
+.jz-visit-stars{display:inline-flex;align-items:center;gap:1px}
+.jz-visit-star{border:1px solid #e2d3a8;background:#fff;color:#c9b98f;border-radius:8px;padding:2px 5px;font-size:15px;line-height:1.2;cursor:pointer}
+.jz-visit-star.on{color:#d99a1e;background:#fff8e6;border-color:#e5bf6a}
+.jz-visit-memo{flex:1 1 180px;min-width:0;padding:6px 9px;border:1px solid #d6dfd3;border-radius:8px;font:inherit;font-size:12.5px;background:#fff}
+.jz-visit-btn.on,.jz-visit-toggle.on{background:#e8f5e9;border-color:#8fc697;color:#1f5c2c;font-weight:800}
+.v12-card .tag.fz-visited-tag{background:#e8f5e9;color:#1f5c2c}
+.fz-visit-memo-show{margin:4px 0;padding:5px 9px;border-left:3px solid #8fc697;background:#f2f9f3;border-radius:0 8px 8px 0;font-size:12.5px;color:#2b4d3b;word-break:break-word}
+.btn-bigjp{background:#fff3e0;border-color:#e3b47a;color:#7a4412;font-weight:800}
+.btn-bigjp:hover{background:#ffe6c4;border-color:#d29c58}
+#jzPlanBudget .jz-budget-bar{margin:0}
+
+/* 🚕 큰 글씨 일본어 카드 (기사·점원에게 보여주기) */
+.jz-bigjp{position:fixed;inset:0;z-index:1200;background:rgba(8,22,18,.88);display:flex;align-items:center;justify-content:center;padding:12px}
+.jz-bigjp[hidden]{display:none!important}
+.jz-bigjp-card{width:100%;max-width:900px;max-height:96vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 22px 22px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.4)}
+.jz-bigjp-hint{font-size:12.5px;color:#6b7d73;font-weight:700}
+.jz-bigjp-name{font-size:clamp(34px,10vw,76px);font-weight:900;line-height:1.18;color:#0f2b26;margin:14px 0 6px;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.01em}
+.jz-bigjp-addr{font-size:clamp(16px,4.2vw,26px);font-weight:800;color:#2b4d42;line-height:1.4;margin:6px 0;word-break:keep-all;overflow-wrap:anywhere}
+.jz-bigjp-sub{font-size:13px;color:#6b7d73;margin-bottom:4px}
+.jz-bigjp-lines{margin:18px 0 14px;padding-top:16px;border-top:2px dashed #d7e3da}
+.jz-bigjp-line{font-size:clamp(26px,7vw,48px);font-weight:900;color:#123c34;line-height:1.35;word-break:keep-all}
+.jz-bigjp-please{color:#1d6b40;margin-top:4px}
+.jz-bigjp-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.jz-bigjp-btns .btn{padding:10px 16px;font-size:14px}
+
+/* 🔗 공유 링크 비파괴 배너 */
+.jz-share-banner{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(720px,calc(100vw - 20px));z-index:95;background:#fff;border:1px solid #b9d7c6;border-radius:18px;box-shadow:0 18px 55px rgba(10,40,30,.28);padding:14px 16px;max-height:70vh;overflow:auto}
+.jz-share-banner[hidden]{display:none!important}
+.jz-share-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.jz-share-title{font-weight:850;font-size:14px;color:#123c34}
+.jz-share-x{border:0;background:#e9f1e9;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:1;cursor:pointer;color:#24513f}
+.jz-share-sum{font-size:13px;margin:6px 0;color:#28493d}
+.jz-share-preview{margin:8px 0;padding:8px 10px;border:1px dashed #cfe0d5;border-radius:11px;background:#f7faf7;max-height:34vh;overflow:auto}
+.jz-share-row{padding:6px 0;border-bottom:1px dashed #dde7e0;font-size:12.5px;line-height:1.55}
+.jz-share-row:last-child{border-bottom:0}
+.jz-share-row small{color:#5f7469;margin-left:4px;word-break:break-word}
+.jz-share-row a{color:#1f604a;font-weight:700;text-decoration:underline}
+.jz-share-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.jz-share-actions .btn{padding:8px 12px;font-size:13px}
+.jz-share-note{margin:6px 0 0;color:#6b7d73}
+
+/* 🎌 연말연시 휴무 확인 필수 배지 */
+.jz-when.jz-newyear{background:linear-gradient(180deg,#fff2df,#ffe9d0);color:#8a3a0e;border:1px solid #e7b27a;font-weight:850;font-size:13px}
+@media(max-width:600px){
+  .jz-bigjp{padding:8px}
+  .jz-bigjp-card{padding:20px 14px 16px;border-radius:18px}
+  .jz-share-banner{bottom:8px;padding:12px}
+  .jz-visit-memo{flex:1 1 100%}
+}
+@media print{.jz-budget-bar,.jz-visit-wrap,.jz-visit-box,.jz-visit-edit,.btn-bigjp,.jz-bigjp,.jz-share-banner{display:none!important}}

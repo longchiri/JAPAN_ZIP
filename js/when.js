@@ -153,7 +153,9 @@ const setStart=v=>{start.set(v);if(typeof document!=='undefined'){syncStart();do
 const syncStart=()=>document.querySelectorAll('.jz-start').forEach(e=>{e.value=start.get()});
 if(typeof document!=='undefined'){syncStart();document.addEventListener('change',e=>{if(e.target.matches?.('.jz-start'))setStart(e.target.value)});document.addEventListener('click',e=>{if(e.target.closest?.('.jz-start-clear'))setStart('')})}
 const dateFor=i=>{const s=start.get();return s?addDays(s,i):''};
-const dayHead=i=>{const iso=dateFor(i);if(!iso)return '';const b=busy(iso);return `<div class="jz-date">📅 ${esc(label(iso))}${isHol(iso)?' <b>일본 공휴일</b>':''}</div>${b?`<div class="jz-when warn">❗ ${b.name} 기간 · ${b.text}</div>`:''}`};
-const api={checkClosed,rangesFor,openNow,openBadge,note,busy,isHol,label,addDays,today,toUTC,isoOf,start,setStart,dateFor,dayHead};
+// 연말연시 성수기 휴무·단축 영업 주의 구간 (12/28~1/4)
+const yearEnd=iso=>{const md=(iso||'').slice(5);if(!/^\d{2}-\d{2}$/.test(md))return false;return md>='12-28'||md<='01-04'};
+const dayHead=i=>{const iso=dateFor(i);if(!iso)return '';const b=busy(iso);const ye=yearEnd(iso);return `<div class="jz-date">📅 ${esc(label(iso))}${isHol(iso)?' <b>일본 공휴일</b>':''}</div>${ye?`<div class="jz-when jz-newyear">🎌 연말연시 휴무 확인 필수 — 12/29~1/3은 휴무·단축 영업이 많아요</div>`:b?`<div class="jz-when warn">❗ ${b.name} 기간 · ${b.text}</div>`:''}`};
+const api={checkClosed,rangesFor,openNow,openBadge,note,busy,isHol,label,addDays,today,toUTC,isoOf,start,setStart,dateFor,dayHead,yearEnd};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.JZWhen=api;
 })(typeof window!=='undefined'?window:globalThis);

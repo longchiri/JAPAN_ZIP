@@ -417,6 +417,7 @@ const nativeRender=renderSchedule;
 renderSchedule=function(){
   nativeRender();ensureDocs();
   const cards=buildSchedule();
+  const bp=q('#jzPlanBudget');if(bp&&window.JZBudget)bp.innerHTML=window.JZBudget.html(cards.flatMap(d=>d.items.map(o=>o.p)));
   q('#days')?.querySelectorAll('article.day').forEach((art,i)=>{
     const items=cards[i]?.items||[];
     // 일본어 가게 이름 밑에 한글 읽기
@@ -457,8 +458,12 @@ document.addEventListener('jz:start',()=>renderSchedule());
 (function ui(){
   const anchor=q('#planExplain');if(!anchor)return;
   const box=document.createElement('div');box.className='jz-plan-source';
-  box.innerHTML=`<label for="jzPlanSource">일정에 쓸 장소</label><select id="jzPlanSource"><option value="mix">⭐ 추천 도감 우선 + 빈 칸은 📋 전체 가게</option><option value="osm">📋 전체 가게로 가까운 동선 짜기 (시골 추천)</option><option value="cur">⭐ 추천 도감만</option></select><span class="tiny" id="jzPlanSourceInfo"></span>`;
-  anchor.after(box);const sel=q('#jzPlanSource');sel.value=mode();
+  box.innerHTML=`<label for="jzPlanSource">일정에 쓸 장소</label><select id="jzPlanSource"><option value="mix">⭐ 추천 도감 우선 + 빈 칸은 📋 전체 가게</option><option value="osm">📋 전체 가게로 가까운 동선 짜기 (시골 추천)</option><option value="cur">⭐ 추천 도감만</option></select><span class="tiny" id="jzPlanSourceInfo"></span><button type="button" class="btn" id="jzSharePlan" title="이 추천 일정을 링크로 공유">🔗 이 추천 일정 공유 링크 복사</button>`;
+  anchor.after(box);
+  const budgetBox=document.createElement('div');budgetBox.id='jzPlanBudget';budgetBox.className='jz-budget-bar';budgetBox.setAttribute('role','status');budgetBox.setAttribute('aria-live','polite');box.after(budgetBox);
+  q('#jzSharePlan')?.addEventListener('click',()=>{if(!window.JZShare)return;const tripDays=buildSchedule().map((d,i)=>({title:'DAY '+(i+1)+' · '+d.zone,items:d.items.map(o=>({id:o.p.id&&!o.p.osm?o.p.id:'',name:o.p.name,pref:o.p.pref||'',area:o.p.area||'',time:o.t||'',notes:''}))}));window.JZShare.shareTrip(tripDays,JZWhen.start.get())});
+  document.addEventListener('jz:rate',()=>{const bp=q('#jzPlanBudget');if(bp&&window.JZBudget)bp.innerHTML=window.JZBudget.html(buildSchedule().flatMap(d=>d.items.map(o=>o.p)))});
+  const sel=q('#jzPlanSource');sel.value=mode();
   sel.addEventListener('change',()=>{st.set(MODE_KEY,sel.value);EDITS={};saveEdits();renderSchedule()});
   q('#replan')?.addEventListener('click',()=>{EDITS={};saveEdits()},true);
   q('#jzResetSuggested')?.addEventListener('click',()=>{EDITS={};saveEdits();setTimeout(renderSchedule,0)});
