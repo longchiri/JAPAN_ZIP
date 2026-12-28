@@ -1,5 +1,5 @@
 /* JAPAN ZIP service worker — 오프라인 저장 (무료, 서버 없음) */
-const VERSION = 'jz-v13-27';
+const VERSION = 'jz-v13-28';
 const SHELL = ['./', 'index.html', 'data/places.js', 'data/season.js', 'data/emergency.js', 'js/when.js', 'js/info.js', 'js/season.js', 'js/plan.js', 'js/v13.js', 'css/v13.css', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
