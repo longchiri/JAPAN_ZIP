@@ -372,7 +372,7 @@ function placeFromId(id){
 }
 // 추천 도감 장소는 좌표가 없어서, 같은 이름의 전체 가게(OSM)에서 좌표를 찾아 씀
 function coordOf(p){
-  if(p.lat!=null)return {lat:p.lat,lon:p.lon};
+  if(p.lat!=null)return {lat:p.lat,lon:(p.lng!=null?p.lng:p.lon)};
   if(p._co!==undefined)return p._co;
   const doc=docs.get(SLUG[p.pref]);if(!doc){return null}
   if(!doc._byName){doc._byName=new Map();for(const r of doc.rows){const k=normN(r[1]);if(!doc._byName.has(k))doc._byName.set(k,r)}}
@@ -442,14 +442,26 @@ renderSchedule=function(){
         back.innerHTML=`<span class="time">🏨 복귀</span><div class="route-content"><b>${esc(stay.name)}</b>(으)로 돌아가기${lastC&&sc?` · 마지막 장소에서 약 ${fmtD(dist(lastC.lat,lastC.lon,sc.lat,sc.lon))}`:''}</div>`;
         const lastLi=ol.lastElementChild;if(cards[i]?.last&&lastLi)lastLi.before(back);else ol.append(back)}
     }
-    if(items.length<1||art.querySelector('.jz-route-link'))return;
-    const pt=p=>p.lat!=null?p.lat+','+p.lon:(p.jp||p.name)+' '+(p.pref||'');
+    if(items.length<1||art.querySelector('.jz-route-link,.jz-day-links'))return;
+    const pt=p=>p.lat!=null?p.lat+','+(p.lng!=null?p.lng:p.lon):(p.jp||p.name)+' '+(p.pref||'');
     const pts=items.map(o=>pt(o.p));
     if(stay){const sp=stay.lat!=null?stay.lat+','+stay.lon:stay.name+' '+(stay.pref||'');pts.unshift(sp);if(!cards[i]?.last)pts.push(sp)}
-    if(pts.length<2)return;
-    const url='https://www.google.com/maps/dir/?api=1&travelmode=transit&origin='+encodeURIComponent(pts[0])+'&destination='+encodeURIComponent(pts[pts.length-1])+(pts.length>2?'&waypoints='+encodeURIComponent(pts.slice(1,-1).join('|')):'');
-    const a=document.createElement('a');a.className='btn jz-route-link';a.target='_blank';a.rel='noopener noreferrer';a.href=url;a.textContent=stay?'🗺️ 숙소 출발·복귀 동선 구글 지도로 보기 ↗':'🗺️ 이 날 동선 구글 지도로 보기 ↗';
-    (art.querySelector('footer')||art).append(a);
+    const foot=art.querySelector('footer')||art;
+    let linkEl=null;
+    if(pts.length>=2){
+      const url='https://www.google.com/maps/dir/?api=1&travelmode=transit&origin='+encodeURIComponent(pts[0])+'&destination='+encodeURIComponent(pts[pts.length-1])+(pts.length>2?'&waypoints='+encodeURIComponent(pts.slice(1,-1).join('|')):'');
+      linkEl=document.createElement('a');linkEl.className='btn jz-route-link';linkEl.target='_blank';linkEl.rel='noopener noreferrer';linkEl.href=url;linkEl.textContent=stay?'🗺️ 숙소 출발·복귀 동선 구글 지도로 보기 ↗':'🗺️ 이 날 동선 구글 지도로 보기 ↗';
+    }
+    const hasCoord=items.some(o=>{const c=coordOf(o.p);return c&&c.lat!=null})||(stay&&stay.lat!=null);
+    if(!linkEl&&!hasCoord)return;
+    const wrap=document.createElement('div');wrap.className='jz-day-links';
+    if(linkEl)wrap.append(linkEl);
+    if(hasCoord){
+      const mb=document.createElement('button');mb.type='button';mb.className='btn jz-day-map-btn';mb.dataset.dayMap=String(i);mb.textContent='🗺️ 동선 지도 보기';mb.setAttribute('aria-expanded','false');
+      wrap.append(mb);
+    }
+    foot.append(wrap);
+    if(hasCoord){const md=document.createElement('div');md.className='jz-day-map';md.id='jzDayMap-'+i;md.hidden=true;foot.after(md)}
   });
   const n=cards.reduce((s,d)=>s+d.items.filter(x=>x.p.osm).length,0);
   const info=q('#jzPlanSourceInfo');if(info)info.textContent=mode()==='cur'?`추천 도감 ${DATA.length.toLocaleString()}곳만 사용 중`:n?`📋 전체 가게 ${n}곳이 들어갔어요 (좌표 기준 가까운 순으로 연결)`:loading.size?'📋 전체 가게 데이터를 불러오는 중…':'';
@@ -637,7 +649,44 @@ function addButtons(){
   const pl=q('#copyPlan');if(pl&&!q('#jzExcel2')){const b=document.createElement('button');b.className='btn';b.id='jzExcel2';b.type='button';b.textContent='📊 엑셀 저장';pl.after(b);b.addEventListener('click',saveExcel);
     const pr=q('#print');if(pr){const c=pr.cloneNode(true);c.textContent='📄 PDF 저장';pr.replaceWith(c);c.addEventListener('click',()=>pdf('planner'))}}
 }
+
+/* ---------- 🗺️ 하루 동선 지도 (Leaflet, 번호 핀 + 연결선) ---------- */
+const dayMaps=new Map();
+async function drawDayMap(i,art,box){
+  if(!(window.JZMap&&window.JZMap.loadLeaflet)){box.textContent='지도 라이브러리를 불러올 수 없어요.';return}
+  try{await window.JZMap.loadLeaflet()}catch(e){box.hidden=true;return}
+  const cards=buildSchedule(),items=cards[i]?.items||[],stay=stayFor(i);
+  const pts=[];
+  const addStay=()=>{if(stay&&stay.lat!=null)pts.push({lat:stay.lat,lon:stay.lon,name:'🏨 '+stay.name,stay:true})};
+  addStay();
+  for(const o of items){const c=coordOf(o.p);if(c&&c.lat!=null)pts.push({lat:c.lat,lon:c.lon,name:o.p.name,time:o.t||''})}
+  if(stay&&stay.lat!=null&&!cards[i]?.last)addStay();
+  const old=dayMaps.get(box);if(old){try{old.remove()}catch(_){};dayMaps.delete(box)}
+  if(!pts.length){box.textContent='이 날 일정에는 좌표가 확인된 장소가 없어요.';return}
+  box.innerHTML='<div class="jz-day-map-canvas"></div>';
+  const el=box.querySelector('.jz-day-map-canvas');
+  const map=L.map(el,{preferCanvas:false,scrollWheelZoom:false});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  const ll=[];let n=0;
+  pts.forEach(p=>{ll.push([p.lat,p.lon]);
+    if(p.stay){L.circleMarker([p.lat,p.lon],{radius:8,weight:2,color:'#fff',fillColor:'#1a73e8',fillOpacity:1}).bindPopup('<b>'+esc(p.name)+'</b>').addTo(map)}
+    else{n++;const ic=L.divIcon({className:'jz-day-marker',html:'<span>'+n+'</span>',iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-14]});
+      L.marker([p.lat,p.lon],{icon:ic}).bindPopup('<b>'+n+'. '+esc(p.name)+'</b>'+(p.time?'<br>'+esc(p.time):'')).addTo(map)}
+  });
+  if(ll.length>=2)L.polyline(ll,{color:'#2d6659',weight:4,opacity:.75,dashArray:'6 6'}).addTo(map);
+  map.fitBounds(L.latLngBounds(ll),{padding:[24,24],maxZoom:16});
+  setTimeout(()=>map.invalidateSize(),80);
+  dayMaps.set(box,map);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-day-map]');if(!b)return;
+  const i=+b.dataset.dayMap,art=b.closest('article.day'),box=art?.querySelector('.jz-day-map');if(!art||!box)return;
+  if(!box.hidden){box.hidden=true;const m=dayMaps.get(box);if(m){try{m.remove()}catch(_){};dayMaps.delete(box)}b.textContent='🗺️ 동선 지도 보기';b.setAttribute('aria-expanded','false');return}
+  box.hidden=false;b.textContent='🗺️ 동선 지도 닫기';b.setAttribute('aria-expanded','true');
+  drawDayMap(i,art,box);
+});
+
 addButtons();
-const css=document.createElement('style');css.textContent='.jz-plan-source{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;padding:10px 12px;border:1px solid #cfe0d4;border-radius:12px;background:#f5f9f5;font-size:13px}.jz-plan-source select{padding:7px 10px;border-radius:9px;border:1px solid #cdddcf;max-width:100%}.jz-route-link{margin-top:8px;display:inline-block;font-size:12px}@media print{.jz-plan-source,.jz-route-link{display:none!important}}';document.head.append(css);
+const css=document.createElement('style');css.textContent='.jz-plan-source{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;padding:10px 12px;border:1px solid #cfe0d4;border-radius:12px;background:#f5f9f5;font-size:13px}.jz-plan-source select{padding:7px 10px;border-radius:9px;border:1px solid #cdddcf;max-width:100%}.jz-route-link{margin-top:8px;display:inline-block;font-size:12px}@media print{.jz-plan-source,.jz-route-link,.jz-day-map,.jz-day-map-btn{display:none!important}}';document.head.append(css);
 renderSchedule();
 })();

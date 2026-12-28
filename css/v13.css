@@ -375,3 +375,29 @@ details.zip-details .source-list{margin:2px 0 0}
   .jz-visit-memo{flex:1 1 100%}
 }
 @media print{.jz-budget-bar,.jz-visit-wrap,.jz-visit-box,.jz-visit-edit,.btn-bigjp,.jz-bigjp,.jz-share-banner{display:none!important}}
+
+/* 🗺️ 추천 도감 지도 핀 + 거리 칩 (Phase 3) */
+.fz-cur-mapbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px}
+.fz-cur-mapbar .btn.on{background:#e7f1ea;border-color:#2d6659;color:#1f4c3c}
+.fz-cur-mapbar .tiny{color:#5f7469}
+.v12-cur-map{height:min(60vh,480px)}
+.fz-cur .fz-dist-chip{background:#e8f0fb;color:#1a5aa8;font-weight:800}
+.fz-pp{min-width:190px;max-width:250px;font-size:12.5px;line-height:1.45}
+.fz-pp b{display:block;font-size:14px;margin-bottom:2px;color:#173a2f}
+.fz-pp-jp{color:#5a6d66;font-size:11.5px;margin-bottom:5px}
+.fz-pp-tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+.fz-pp-chip,.fz-pp-rate{display:inline-block;padding:2px 6px;border-radius:7px;font-size:11px;font-weight:750;background:#eef3ef;color:#2c4b40}
+.fz-pp-rate{background:#fff4d6;color:#7a5200}
+.fz-pp-act{display:flex;flex-wrap:wrap;gap:6px}
+.fz-pp-act .btn{padding:6px 10px;font-size:12px;text-decoration:none}
+/* 🗺️ 일정 동선 지도 (Phase 3) */
+.jz-day-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.jz-day-map{margin:10px 0 4px}
+.jz-day-map-canvas{height:min(52vh,380px);border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.jz-day-marker{background:#2d6659;color:#fff;border:2px solid #fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:850;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.leaflet-div-icon.jz-day-marker{background:#2d6659}
+@media(max-width:600px){
+  .v12-cur-map{height:52vh}
+  .fz-cur-mapbar .btn{flex:1 1 auto}
+  .fz-pp{max-width:210px}
+}
