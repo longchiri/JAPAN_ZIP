@@ -122,10 +122,11 @@ main{max-width:1280px}
 <meta name="theme-color" content="#163c35"/>
 <link rel="icon" href="icons/icon-192.png"/>
 <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+<script id="jz-theme-boot">(function(){try{var s=localStorage.getItem('jz-theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <link rel="stylesheet" href="css/v13.css"/>
 </head><body>
-<nav><div class="navin zip-nav"><a aria-label="JAPAN ZIP 홈" class="brand zip-brand" data-go="home" href="#home">JAPAN <em>ZIP</em><small>일본 여행 정보를 한곳에</small></a><button aria-controls="zipNavLinks" aria-expanded="false" class="zip-menu-toggle" id="zipToggle" type="button">☰ 메뉴</button><div aria-label="메인 메뉴" class="navs zip-nav-links" id="zipNavLinks" role="navigation"><a data-go="home" href="#home">홈</a><a data-go="find" href="#find">🔍 장소 찾기</a><a data-go="planner" href="#planner">🗓️ 여행 일정</a><a data-go="food-guide" href="#food-guide">🍱 지역 먹거리</a><a data-go="tools" href="#tools">🧰 여행 도구</a><a data-go="emergency" href="#emergency">🚨 비상 정보</a><a data-go="sources" href="#sources">📚 안내</a></div></div></nav>
-<main><section aria-label="JAPAN ZIP 홈" class="zip-home zip-view" data-view="home" id="home"><div class="zip-hero"><div class="zip-eyebrow">JAPAN ZIP · 47개 도도부현 맛집·여행 도감</div><h1>일본 여행의 모든 조각을<br/><span>한곳에 ZIP!</span></h1><p>도쿄·오사카·교토·삿포로·후쿠오카까지. 2,500곳이 넘는 선별 맛집·카페·술집·명소를 배지와 빠른 필터로 한눈에 찾고, 나만의 일정까지 만들어 보세요.</p><div class="zip-hero-stats"><span id="v12HomeOsmCount" hidden></span><span>🗾 전국 47개 도도부현</span><span>📍 <strong id="bigcount">2944</strong>곳 수록</span><span>🎰 가챠·덕질 80곳</span><span>⭐ 타베로그 백명점·고평점</span><span>🏯 100년+ 노포</span></div><div class="zip-hero-actions"><button class="zip-primary" data-open="find" type="button">🍣 장소 도감 살펴보기 ↗</button><button class="zip-secondary" data-open="planner" type="button">🗓️ 여행 일정 만들기</button></div><div class="zip-hero-quick" aria-label="인기 지역 바로가기"><span>인기 지역</span><button type="button" data-go="find" data-quickpref="도쿄">🍣 도쿄</button><button type="button" data-go="find" data-quickpref="오사카">🐙 오사카</button><button type="button" data-go="find" data-quickpref="교토">🍵 교토</button><button type="button" data-go="find" data-quickpref="홋카이도">🦀 홋카이도</button><button type="button" data-go="find" data-quickpref="후쿠오카">🍜 후쿠오카</button><button type="button" data-go="find" data-quickpref="오키나와">🌺 오키나와</button><button type="button" data-go="find" data-quickcat="gacha">🎰 가챠·덕질</button></div></div><section id="jzSeason" class="jz-season" aria-label="이번 시기 볼거리"></section><div class="zip-intro"><div><span class="zip-section-label">EXPLORE THE SITE</span><h2>어떤 여행을 준비하고 계세요?</h2><p>위쪽 메뉴를 누르면 선택한 화면으로 이동합니다. 아래에서도 원하는 기능을 바로 열 수 있어요.</p></div></div><div class="zip-feature-grid"><button class="zip-feature" data-open="find" type="button"><span class="zip-feature-icon">🔍</span><b>장소 찾기</b><span>지명만 치면 끝. 추천 장소와 시골 마을까지 전국 식당·카페·술집·관광지를 한 화면에서 봐요.</span><strong>찾아보기 →</strong></button><button class="zip-feature" data-open="planner" type="button"><span class="zip-feature-icon">🗓️</span><b>여행 일정</b><span>추천 일정을 만들고, 직접 편집하고, 이동 수단까지 비교해요.</span><strong>일정 만들기 →</strong></button><button class="zip-feature" data-open="food-guide" type="button"><span class="zip-feature-icon">🍱</span><b>지역 먹거리</b><span>47개 도도부현의 꼭 먹어야 할 향토음식과 먹킷리스트.</span><strong>먹거리 보기 →</strong></button><button class="zip-feature" data-open="tools" type="button"><span class="zip-feature-icon">🧰</span><b>여행 도구</b><span>엔화 계산·면세·경비, 준비물 체크, 일본어 회화(음성), 알레르기 카드, 실전 가이드.</span><strong>도구 열기 →</strong></button><button class="zip-feature zip-feature-favs" id="zipFavorites" type="button"><span class="zip-feature-icon">⭐</span><b>저장한 장소</b><span>추천 장소와 전체 가게에서 ★로 저장한 곳을 한 번에 봐요.</span><strong>저장 목록 →</strong></button><button class="zip-feature" data-open="emergency" type="button"><span class="zip-feature-icon">🚨</span><b>비상·현지 생활 정보</b><span>긴급 전화, 영사관, 병원, 분실물, 지진 대처, Wi-Fi·짐 보관.</span><strong>연락처 보기 →</strong></button><button class="zip-feature" data-open="sources" type="button"><span class="zip-feature-icon">📚</span><b>출처·이용 안내</b><span>데이터 범위와 방문 전 확인할 점.</span><strong>안내 읽기 →</strong></button></div><details class="zip-details zip-home-note"><summary>ℹ️ 이용 전에 확인하세요 · 데이터 범위 안내</summary><p>JAPAN ZIP의 수록 장소는 일본 전체 매장·관광명소의 일부입니다. 사진·메뉴·가격·영업 정보는 매장마다 검증 범위가 다르며, 여행 전 공식 사이트와 구글 지도에서 최신 정보를 확인해 주세요. 전국 추가 검색은 외부 지도를 여는 기능입니다.</p></details></section>
+<nav><div class="navin zip-nav"><a aria-label="JAPAN ZIP 홈" class="brand zip-brand" data-go="home" href="#home">JAPAN <em>ZIP</em><small>일본 여행 정보를 한곳에</small></a><button aria-controls="zipNavLinks" aria-expanded="false" class="zip-menu-toggle" id="zipToggle" type="button">☰ 메뉴</button><div aria-label="메인 메뉴" class="navs zip-nav-links" id="zipNavLinks" role="navigation"><a data-go="home" href="#home">홈</a><a data-go="find" href="#find">🔍 장소 찾기</a><a data-go="planner" href="#planner">🗓️ 여행 일정</a><a data-go="food-guide" href="#food-guide">🍱 지역 먹거리</a><a data-go="tools" href="#tools">🧰 여행 도구</a><a data-go="emergency" href="#emergency">🚨 비상 정보</a><a data-go="sources" href="#sources">📚 안내</a></div><button aria-label="다크 모드로 전환" aria-pressed="false" class="zip-theme-toggle" id="jzThemeToggle" type="button" title="다크 모드"><span class="jz-theme-icon" aria-hidden="true">🌙</span></button></div></nav>
+<main><section aria-label="JAPAN ZIP 홈" class="zip-home zip-view" data-view="home" id="home"><div class="zip-hero"><div class="zip-eyebrow">JAPAN ZIP · 47개 도도부현 맛집·여행 도감</div><h1>일본 여행의 모든 조각을<br/><span>한곳에 ZIP!</span></h1><p>도쿄·오사카·교토·삿포로·후쿠오카까지. <strong id="zipHomeCuratedCount">2,944</strong>곳의 선별 맛집·카페·술집·명소를 배지와 빠른 필터로 한눈에 찾고, 나만의 일정까지 만들어 보세요.</p><form class="zip-home-search" id="zipHomeSearchForm" role="search" autocomplete="off"><span class="zip-home-search-icon" aria-hidden="true">🔍</span><input id="zipHomeSearch" type="search" enterkeyhint="search" placeholder="어디로 가세요? 예: 도쿄 라멘, 시부야 이자카야, 스타벅스" aria-label="어디로 가세요? 장소·음식 검색"/><button type="submit" id="zipHomeSearchBtn">검색</button></form><div class="zip-home-search-hints" aria-label="빠른 검색 예시"><button type="button" data-home-q="도쿄 라멘">🍜 도쿄 라멘</button><button type="button" data-home-q="시부야 이자카야">🏮 시부야 이자카야</button><button type="button" data-home-q="오사카 타코야키">🐙 오사카 타코야키</button><button type="button" data-home-q="스타벅스">☕ 스타벅스</button></div><div class="zip-hero-stats"><span id="v12HomeOsmCount">📋 전체 309,545곳</span><span>🗾 전국 47개 도도부현</span><span>📍 <strong id="bigcount">2944</strong>곳 수록</span><span id="jzGachaStat">🎰 가챠·덕질 89곳</span><span id="jzChainStat">🏢 체인 공식 80,735곳</span><span>⭐ 타베로그 백명점·고평점</span><span>🏯 100년+ 노포</span></div><div class="zip-hero-actions"><button class="zip-primary" data-open="find" type="button">🍣 장소 도감 살펴보기 ↗</button><button class="zip-secondary" data-open="planner" type="button">🗓️ 여행 일정 만들기</button></div><div class="zip-hero-quick" aria-label="인기 지역 바로가기"><span>인기 지역</span><button type="button" data-go="find" data-quickpref="도쿄">🍣 도쿄</button><button type="button" data-go="find" data-quickpref="오사카">🐙 오사카</button><button type="button" data-go="find" data-quickpref="교토">🍵 교토</button><button type="button" data-go="find" data-quickpref="홋카이도">🦀 홋카이도</button><button type="button" data-go="find" data-quickpref="후쿠오카">🍜 후쿠오카</button><button type="button" data-go="find" data-quickpref="오키나와">🌺 오키나와</button><button type="button" data-go="find" data-quickcat="gacha">🎰 가챠·덕질</button></div></div><section id="jzSeason" class="jz-season" aria-label="이번 시기 볼거리"></section><div class="zip-intro"><div><span class="zip-section-label">EXPLORE THE SITE</span><h2>어떤 여행을 준비하고 계세요?</h2><p>위쪽 메뉴를 누르면 선택한 화면으로 이동합니다. 아래에서도 원하는 기능을 바로 열 수 있어요.</p></div></div><div class="zip-feature-grid"><button class="zip-feature" data-open="find" type="button"><span class="zip-feature-icon">🔍</span><b>장소 찾기</b><span>지명만 치면 끝. 추천 장소와 시골 마을까지 전국 식당·카페·술집·관광지를 한 화면에서 봐요.</span><strong>찾아보기 →</strong></button><button class="zip-feature" data-open="planner" type="button"><span class="zip-feature-icon">🗓️</span><b>여행 일정</b><span>추천 일정을 만들고, 직접 편집하고, 이동 수단까지 비교해요.</span><strong>일정 만들기 →</strong></button><button class="zip-feature" data-open="food-guide" type="button"><span class="zip-feature-icon">🍱</span><b>지역 먹거리</b><span>47개 도도부현의 꼭 먹어야 할 향토음식과 먹킷리스트.</span><strong>먹거리 보기 →</strong></button><button class="zip-feature" data-open="tools" type="button"><span class="zip-feature-icon">🧰</span><b>여행 도구</b><span>엔화 계산·면세·경비, 준비물 체크, 일본어 회화(음성), 알레르기 카드, 실전 가이드.</span><strong>도구 열기 →</strong></button><button class="zip-feature zip-feature-favs" id="zipFavorites" type="button"><span class="zip-feature-icon">⭐</span><b>저장한 장소</b><span>추천 장소와 전체 가게에서 ★로 저장한 곳을 한 번에 봐요.</span><strong>저장 목록 →</strong></button><button class="zip-feature" data-open="emergency" type="button"><span class="zip-feature-icon">🚨</span><b>비상·현지 생활 정보</b><span>긴급 전화, 영사관, 병원, 분실물, 지진 대처, Wi-Fi·짐 보관.</span><strong>연락처 보기 →</strong></button><button class="zip-feature" data-open="sources" type="button"><span class="zip-feature-icon">📚</span><b>출처·이용 안내</b><span>데이터 범위와 방문 전 확인할 점.</span><strong>안내 읽기 →</strong></button></div><details class="zip-details zip-home-note"><summary>ℹ️ 이용 전에 확인하세요 · 데이터 범위 안내</summary><p>JAPAN ZIP의 수록 장소는 일본 전체 매장·관광명소의 일부입니다. 사진·메뉴·가격·영업 정보는 매장마다 검증 범위가 다르며, 여행 전 공식 사이트와 구글 지도에서 최신 정보를 확인해 주세요. 전국 추가 검색은 외부 지도를 여는 기능입니다.</p></details></section>
 <section class="zip-view" data-view="planner" hidden="" id="planner"><div class="zip-view-header"><span>JAPAN ZIP / 여행 일정 만들기</span><h1>여행 일정 만들기</h1><p>일본 여행의 출발점을 선택하고 일정표를 구성해 보세요.</p></div><div class="titlebar"><div><div class="eyebrow">01 · BUILD YOUR OWN ROUTE</div><h2>내 취향대로 여행 루틴 만들기</h2><p class="subtxt">날짜 없이 여행 기간·중심 지역·음식·테마를 선택하면 추천 일정과 방문 장소를 구성합니다. 각 장소의 수정 버튼으로 같은 동네·같은 현 후보를 찾아 바꿀 수 있습니다.</p></div><div class="controls-row"><button class="btn" id="copyPlan">📋 일정 복사</button><button class="btn" id="print">🖨 인쇄</button></div></div>
 <div class="card"><div class="kyushu-note"><b>🚆 교통 안내</b> · 일본 전국은 장소를 비교하는 검색 범위이며 2~5일에 전국을 순회하는 일정이 아닙니다. <b>도도부현을 골라야 해당 지역만</b> 일정에 배정됩니다. 광역 지역만 선택하면 그 권역 안의 여러 도도부현을 날짜별로 순환합니다. 다른 도시를 함께 이동한다면 열차·항공 시간 및 숙박지를 별도로 조정하세요.</div><div class="panel-title">🗾 전국 지역 탐색</div><div class="formgrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:8px 0 19px"><div class="control"><label for="regionPick">광역 지역 (9개)</label><select id="regionPick"><option value="전체">일본 전국</option><option value="홋카이도">홋카이도</option><option value="도호쿠">도호쿠</option><option value="간토">간토</option><option value="주부">주부</option><option value="간사이">간사이</option><option value="주고쿠">주고쿠</option><option value="시코쿠">시코쿠</option><option value="규슈">규슈</option><option value="오키나와">오키나와</option></select></div><div class="control"><label for="prefPick">도도부현 (47개)</label><select id="prefPick"></select></div></div><div class="count-tally" id="selectionCount" role="status"></div><div class="citychips" id="cityQuick" style="display:none!important"></div><div class="zip-town-explorer" id="zipTownExplorer" style=";display:none!important"><div class="district-heading">🏘️ 일본 전국 소도시·온천마을·섬 탐색 <small id="zipTownTotal"></small></div><p class="subtxt">먼저 광역 지역과 도도부현을 선택하세요. 이곳의 지명 목록은 <b>여행지 검색용</b>이며 매장 데이터가 등록되어 있다는 뜻은 아닙니다.</p><div class="zip-town-tools"><label class="control"><span>도시·마을 이름 검색</span><input id="zipTownQuery" placeholder="예: 다카야마, 유후인, 오타루, 이네" type="search"/></label><label class="control"><span>여행지 선택</span><select id="zipTownSelect"><option value="">도시·마을 선택</option></select></label></div><div class="zip-town-list" id="zipTownList"></div><div aria-live="polite" class="zip-town-detail" id="zipTownDetail">지역을 선택하면 소도시별 검색 버튼이 나옵니다.</div></div><div class="panel-title">① 여행 기간</div><div class="choicebar" id="durations"><button class="pill" data-days="3">2박 3일</button><button class="pill on" data-days="4">3박 4일</button><button class="pill" data-days="5">4박 5일</button></div>
 <div class="panel-title" style="margin-top:20px">② 여행할 지역 여러 개 선택</div>
@@ -195,8 +196,15 @@ main{max-width:1280px}
 <div class="card"><div class="jz-toolbar"><button class="btn dark" id="jzSeed">✨ 자동 추천 일정 가져오기</button><button class="btn" id="jzNewDay">＋ 날짜 추가</button><button class="btn" id="jzImportFavs">★ 장소 즐겨찾기 담기</button><button class="btn" id="jzImportFoods">🍱 먹킷리스트 담기</button><button class="btn" id="jzSaveJson">JSON 저장</button><label class="btn jz-file">📂 JSON 불러오기<input type="file" id="jzLoadJson" accept=".json,application/json" hidden></label><button class="btn" id="jzShare">🔗 공유 링크 복사</button><button class="btn" id="jzPrint">🖨 PDF로 인쇄</button></div><p class="tiny">편집 내용은 이 브라우저에 자동 저장됩니다. 공유 링크에는 일정과 선택 장소 이름이 담기므로 개인정보를 적지 마세요. 공유 링크가 너무 길면 JSON 파일을 사용하세요.</p><div class="formgrid"><div class="control"><label for="jzDay">장소를 추가할 날짜</label><select id="jzDay"></select></div><div class="control"><label for="jzPlaceQuery">장소 이름 검색</label><input id="jzPlaceQuery" placeholder="예: 센다이 규탄, 다카야마, 교토"></div><div class="control"><label for="jzManualPlace">직접 입력 장소 (없어도 됨)</label><input id="jzManualPlace" placeholder="등록 안 된 장소 직접 추가"></div></div><div class="jz-toolbar"><button class="btn" id="jzAddManual">＋ 입력 장소 추가</button><span class="tiny" id="jzEditStatus"></span></div><div id="jzMatches" class="jz-match-list"></div></div><div class="jz-startbar"><label>📅 여행 시작일 <input type="date" class="jz-start" aria-label="여행 시작일"></label><button type="button" class="btn jz-start-clear">날짜 지우기</button><span class="tiny">시작일을 넣으면 휴무일·일본 공휴일·연휴를 날짜별로 알려 드려요. 영업 정보가 조사된 장소에만 표시됩니다.</span></div><div id="jzEditBudget" class="jz-budget-bar" role="status" aria-live="polite"></div><div id="jzEditableDays" class="jz-days"></div></section>
 <section id="zip-transport" class="zip-view" data-view="planner" hidden><div class="zip-view-header"><div class="eyebrow">JAPAN ZIP / ROUTE COMPARE</div><h2>🚆 이동 경로·교통비 비교</h2><p class="subtxt">일정의 장소를 출발지·도착지로 선택하고, 교통수단별 실제 경로 검색으로 이동합니다. 조회 결과의 시간·요금을 입력하면 비용을 비교합니다.</p></div><div class="card"><div class="formgrid"><div class="control"><label for="jzFrom">출발지</label><input id="jzFrom" list="jzStops" placeholder="예: 센다이역"></div><div class="control"><label for="jzTo">도착지</label><input id="jzTo" list="jzStops" placeholder="예: 마쓰시마"></div><div class="control"><label for="jzRouteDay">여행 날짜 참고</label><select id="jzRouteDay"></select></div></div><datalist id="jzStops"></datalist><div class="jz-toolbar"><a class="btn dark" id="jzTransitMap" target="_blank" rel="noopener noreferrer">🚆 구글 지도 대중교통</a><a class="btn" id="jzDrivingMap" target="_blank" rel="noopener noreferrer">🚗 운전 경로</a><a class="btn" href="https://japantravel.navitime.com/en/area/jp/route/" target="_blank" rel="noopener noreferrer">NAVITIME 실시간 조회</a><a class="btn" href="https://world.jorudan.co.jp/mln/en/" target="_blank" rel="noopener noreferrer">JORUDAN 조회</a></div><details class="zip-details section-note note-warn"><summary>⚠️ 교통비 비교 안내 펼치기</summary><p>이 HTML은 JR/구글 지도/지도 업체의 실시간 요금 API에 연결되어 있지 않습니다. 정확한 환승·소요시간·운임을 자동 산출하지 않으며, 외부 조회 결과를 입력해 비교합니다.</p></details><div class="jz-route-grid" id="jzRouteOptions"></div><div id="jzRouteResult" class="jz-result"></div></div></section>
 <section id="zip-practical" class="zip-view" data-view="tools" hidden><div class="zip-view-header"><div class="eyebrow">JAPAN ZIP / PRACTICAL JAPAN</div><h2>🧳 일본 여행 실전 가이드</h2><p class="subtxt">교통패스·공항 이동·짐 보관·결제·예약. 구매나 탑승 전에는 공식 페이지에서 해당 날짜 조건을 확인하세요.</p></div><div class="jz-info-grid"><article class="card"><h3>🚅 전국 JR 패스</h3><p>일본 전역 장거리 열차를 자주 이용할 때 개별 승차권과 비용 비교가 필요합니다. 2026년 11월 기준 공식 온라인 7일 보통차 성인 <b>¥50,000</b>, 해외 판매 대리점 구매는 <b>¥53,000</b>으로 구매 경로별 차이가 있습니다.</p><a href="https://japanrailpass.net/kr/purchase/price/" target="_blank" rel="noopener noreferrer">JR 패스 공식 가격 확인 ↗</a></article><article class="card"><h3>🚃 지역 교통패스</h3><p>JR 홋카이도·JR 동일본·JR 서일본·JR 규슈 등 지역별 패스 및 지하철·버스 1일권을 여행 지역에 맞춰 비교하세요. 이용 가능 구간·조건은 서로 다릅니다.</p><a href="https://www.japan.travel/en/plan/getting-around/" target="_blank" rel="noopener noreferrer">JNTO 교통 안내 ↗</a></article><article class="card"><h3>✈️ 공항 이동</h3><p>간사이국제공항, 나리타·하네다, 신치토세, 후쿠오카, 센다이 공항 등에서 시내 이동은 철도·공항버스·택시를 비교하세요. 운행시간과 심야 편수에 주의하세요.</p><a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">공항→숙소 지도 조회 ↗</a></article><article class="card"><h3>🧳 짐 보관</h3><p>역 코인로커, 호텔 프런트, 일부 예약형 보관 서비스를 이용할 수 있습니다. 큰 캐리어는 크기·빈자리·보관 기간을 먼저 확인하세요.</p><a href="https://www.japan.travel/en/" target="_blank" rel="noopener noreferrer">일본 관광 안내 ↗</a></article><article class="card"><h3>💳 결제·현금·교통 IC</h3><p>카드 사용이 널리 퍼졌지만 소규모 가게·시장·일부 교통수단에는 현금이 필요할 수 있습니다. Suica/PASMO 등 IC 교통카드의 사용 범위를 확인하세요.</p><a href="https://www.japan.travel/en/faq/" target="_blank" rel="noopener noreferrer">JNTO FAQ ↗</a></article><article class="card"><h3>🍽️ 매장·열차 예약</h3><p>인기 음식점, 료칸, 신칸센 지정석은 날짜·인원·취소 규정 확인이 중요합니다. 검색·지도 결과는 예약 확정이 아닙니다.</p><a href="https://japantravel.navitime.com/en/area/jp/route/" target="_blank" rel="noopener noreferrer">교통편 확인 ↗</a></article></div></section>
-<div class="jz-modal" id="jzModal" hidden><div class="jz-modal-backdrop" data-close-modal></div><div class="jz-modal-card" role="dialog" aria-modal="true" aria-labelledby="jzModalTitle"><button type="button" class="jz-close" data-close-modal aria-label="닫기">×</button><div id="jzModalBody"></div></div></div>
+<div class="jz-modal" id="jzModal" hidden><div class="jz-modal-backdrop" data-close-modal></div><div class="jz-modal-card" role="dialog" aria-modal="true" aria-labelledby="jzModalTitle"><div class="jz-sheet-handle" aria-hidden="true"></div><button type="button" class="jz-close" data-close-modal aria-label="닫기">×</button><div id="jzModalBody" class="jz-modal-body"></div><div id="jzSheetQuick" class="jz-sheet-quick"></div></div></div>
 </main>
+<nav class="jz-bottom-nav" id="jzBottomNav" aria-label="하단 메뉴">
+ <button type="button" class="jz-bn-item" data-bn="home"><span class="jz-bn-ico" aria-hidden="true">🏠</span><span class="jz-bn-tx">홈</span></button>
+ <button type="button" class="jz-bn-item" data-bn="find"><span class="jz-bn-ico" aria-hidden="true">🔍</span><span class="jz-bn-tx">찾기</span></button>
+ <button type="button" class="jz-bn-item" data-bn="planner"><span class="jz-bn-ico" aria-hidden="true">🗓️</span><span class="jz-bn-tx">일정</span></button>
+ <button type="button" class="jz-bn-item" data-bn="tools"><span class="jz-bn-ico" aria-hidden="true">🧰</span><span class="jz-bn-tx">도구</span></button>
+ <button type="button" class="jz-bn-item" data-bn="saved"><span class="jz-bn-ico" aria-hidden="true">⭐</span><span class="jz-bn-tx">저장</span><span class="jz-bn-badge" id="jzBnSavedCount" hidden></span></button>
+</nav>
 <script src="data/places.js"></script>
 <script src="js/when.js"></script>
 <script src="data/emergency.js"></script>
@@ -456,12 +464,34 @@ updateDiscoveryLink();setDiscovery();nationSearchUpdate();
 $('#bigcount').textContent=DATA.length;$('#discoveryCount').textContent=DATA.length+'곳';update();setBudgetPreset();fare();
 
 
-// JAPAN ZIP independent screen navigation (existing atlas behavior retained).
+// JAPAN ZIP independent screen navigation (existing atlas behavior retained) + Phase 8 theme/bottom nav/home search.
 (function(){
  const viewAliases={'home':'home','planner':'planner','find':'find','directory':'find','osm-db':'find','food-guide':'food-guide','nation-discovery':'find','fuk-discovery':'find','explore':'find','budget':'tools','tools':'tools','sources':'sources','zip-editor':'planner','zip-transport':'planner','zip-practical':'tools','emergency':'emergency'};
  const sections=[...document.querySelectorAll('.zip-view[data-view]')];
  const navs=[...document.querySelectorAll('[data-go]')];
  const menu=document.querySelector('#zipNavLinks'),toggle=document.querySelector('#zipToggle');
+ const themeBtn=document.getElementById('jzThemeToggle');
+ function syncThemeBtn(){
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  if(themeBtn){const ic=themeBtn.querySelector('.jz-theme-icon');if(ic)ic.textContent=dark?'☀️':'🌙';themeBtn.setAttribute('aria-label',dark?'라이트 모드로 전환':'다크 모드로 전환');themeBtn.setAttribute('title',dark?'라이트 모드':'다크 모드');themeBtn.setAttribute('aria-pressed',String(dark));}
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#11161d':'#163c35');
+ }
+ themeBtn?.addEventListener('click',()=>{
+  const next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  try{localStorage.setItem('jz-theme',next)}catch(e){}
+  syncThemeBtn();
+ });
+ syncThemeBtn();
+ function updateBottomNav(current){
+  const favOn=!!(window.jzFindState&&window.jzFindState().fav);
+  const activeTab=current==='find'?(favOn?'saved':'find'):({home:'home',planner:'planner',tools:'tools'}[current]||'');
+  document.querySelectorAll('#jzBottomNav [data-bn]').forEach(b=>{
+   const on=b.dataset.bn===activeTab;b.classList.toggle('on',on);b.classList.toggle('active',on);
+   if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  if(window.jzSavedCount){const c=document.getElementById('jzBnSavedCount');if(c){const n=window.jzSavedCount();c.textContent=n>99?'99+':String(n);c.hidden=!n;}}
+ }
  function navigate(name,opts={}){
   const current=viewAliases[name]||'home';
   for(const section of sections){section.hidden=section.dataset.view!==current;}
@@ -471,6 +501,7 @@ $('#bigcount').textContent=DATA.length;$('#discoveryCount').textContent=DATA.len
   if(!opts.fromHash){const h=(name&&viewAliases[name]===current)?name:current;if(location.hash!=='#'+h)history.pushState(null,'','#'+h);}
   if(!opts.noScroll){const anchor=document.getElementById(name);const first=sections.find(x=>!x.hidden);if(anchor&&anchor.matches('section.zip-view')&&anchor!==first)setTimeout(()=>anchor.scrollIntoView({behavior:'instant',block:'start'}),0);else window.scrollTo({top:0,behavior:'instant'});}
   document.title='JAPAN_ZIP | '+({home:'여행 일정부터 맛집·관광지 추천까지',planner:'여행 일정',directory:'맛집·장소 도감','food-guide':'지역별 먹거리',explore:'전국 추가 검색',budget:'여행 경비',sources:'출처·이용 안내',find:'장소 찾기',tools:'여행 도구',emergency:'비상·현지 생활 정보'}[current]||'일본 여행');
+  updateBottomNav(current);
  }
  document.querySelectorAll('[data-go],[data-open]').forEach(el=>el.addEventListener('click',event=>{
   event.preventDefault(); navigate(el.dataset.go||el.dataset.open);
@@ -483,6 +514,21 @@ $('#bigcount').textContent=DATA.length;$('#discoveryCount').textContent=DATA.len
   if(ch && !ch.checked){ch.checked=true;ch.dispatchEvent(new Event('change',{bubbles:true}));}
   else if(typeof update==='function')update();
  });
+ // 📱 Phase 8 mobile bottom tab bar
+ document.querySelectorAll('#jzBottomNav [data-bn]').forEach(btn=>btn.addEventListener('click',()=>{
+  const bn=btn.dataset.bn;
+  if(bn==='saved'){navigate('find');if(window.jzSetFavMode)window.jzSetFavMode(true);else setTimeout(updateBottomNav,0);}
+  else if(bn==='find'){if(window.jzSetFavMode)window.jzSetFavMode(false);navigate('find');}
+  else navigate(bn);
+  updateBottomNav((sections.find(x=>!x.hidden)||{}).dataset?.view||'home');
+ }));
+ // 🔍 Phase 8 home direct search → find view with query applied
+ const homeForm=document.getElementById('zipHomeSearchForm'),homeInput=document.getElementById('zipHomeSearch');
+ function runHomeSearch(q){q=String(q||'').trim();if(!q){homeInput?.focus();return}if(homeInput)homeInput.value=q;navigate('find');if(window.jzHomeSearch)window.jzHomeSearch(q);}
+ homeForm?.addEventListener('submit',e=>{e.preventDefault();runHomeSearch(homeInput?.value)});
+ document.querySelectorAll('[data-home-q]').forEach(b=>b.addEventListener('click',()=>runHomeSearch(b.dataset.homeQ)));
+ window.jzNavigate=navigate;
+ window.jzSyncNav=function(){const cur=(sections.find(s=>!s.hidden)||{}).dataset?.view||'home';updateBottomNav(cur);};
  window.addEventListener('hashchange',()=>navigate(location.hash.slice(1),{fromHash:true}));
  window.addEventListener('popstate',()=>navigate(location.hash.slice(1),{fromHash:true}));
  navigate(location.hash.slice(1)||'home',{fromHash:true,noScroll:true});
@@ -640,11 +686,134 @@ const routes=[{key:'rail',name:'🚅 열차·지하철',note:'JR / 신칸센 / �
 el('jzRouteOptions').innerHTML=routes.map(r=>`<div class="jz-option"><b>${r.name}</b><div class="jz-muted">${r.note}</div><label for="jz-min-${r.key}">예상 이동시간 (분)</label><input id="jz-min-${r.key}" type="number" min="0" step="1" placeholder="외부 검색 결과 입력"><label for="jz-yen-${r.key}">총 교통비 (엔)</label><input id="jz-yen-${r.key}" type="number" min="0" step="1" placeholder="외부 검색 결과 입력"><label for="jz-transfer-${r.key}">환승 횟수</label><input id="jz-transfer-${r.key}" type="number" min="0" step="1" placeholder="조회 후 입력"></div>`).join('');
 function routeCompare(){const arr=routes.map(r=>({name:r.name,minutes:el('jz-min-'+r.key).value,cost:el('jz-yen-'+r.key).value,transfers:el('jz-transfer-'+r.key).value})).filter(x=>x.minutes!==''&&x.cost!=='');if(!arr.length){el('jzRouteResult').textContent='외부 경로 검색 후 각 수단의 시간·요금을 입력하면 가장 빠른 선택과 저렴한 선택을 비교합니다.';return}const cheap=[...arr].sort((a,b)=>Number(a.cost)-Number(b.cost))[0],fast=[...arr].sort((a,b)=>Number(a.minutes)-Number(b.minutes))[0];el('jzRouteResult').innerHTML=`<b>💴 가장 저렴한 선택: ${esc(cheap.name)} — ¥${Number(cheap.cost).toLocaleString()}</b><div>⏱️ 가장 빠른 선택: ${esc(fast.name)} — ${esc(fast.minutes)}분</div><div class="jz-muted">입력된 값으로만 비교했습니다. 환승·요금·시간은 직접 확인한 외부 조회값입니다.</div>`;}
 el('jzRouteOptions').addEventListener('input',routeCompare);route();routeCompare();
-// Place details: linked to existing catalog and itinerary editor.
-const modal=el('jzModal'),body=el('jzModalBody');let active=null;
-const photoHtml=p=>p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)} 이미지" style="width:100%;max-height:220px;object-fit:cover;border-radius:11px" loading="lazy" onerror="this.style.display='none'">`:`<div class="jz-note">📷 이 장소의 실사진은 HTML에 확보되지 않았습니다. 이미지 검색에서 실제 매장·메뉴 사진을 확인하세요. <a href="${img(mapQuery(p)+' '+p.menu)}" target="_blank" rel="noopener noreferrer">사진 검색 ↗</a></div>`;
-function detail(p){active=p;modal.hidden=false;document.body.style.overflow='hidden';body.innerHTML=`<span class="jz-badgelabel">${esc(p.pref||'지역 미확인')} · ${esc(p.area||'')} · ${esc(p.genre||'장소')}</span><h2 id="jzModalTitle">${esc(p.name)}</h2><p class="jz-muted">${esc(p.jp||'')} · ${esc(p.origin||'여행 후보')}</p>${window.JZInfo?JZInfo.badges(p):''}<div id="jzVisitBox" class="jz-visit-wrap" data-visit-id="${esc(p.id||'')}">${window.JZVisit&&p.id?JZVisit.editor(p.id):''}</div>${photoHtml(p)}<p>${esc(p.desc||'장소 설명은 추가 확인이 필요합니다.')}</p><div class="jz-modal-grid"><div><b>🍱 메뉴·관람 포인트</b><p>${esc(p.menu||'매장 확인 필요')}</p></div><div><b>💴 가격</b><p>${esc(p.price||'가격 확인 전')}</p><small>${p.priceCheck==='official'?'공식 메뉴·코스 요금 확인':p.priceCheck==='reported'?'타베로그 매장 예산·코스 요금 (2026-12 확인)':'리뷰 집계 참고가 (매장 예산 미표기)'}</small></div><div><b>📍 주소·위치</b><p>${esc((p.pref||'')+' · '+(p.area||'')+(p.areaDetail&&p.areaDetail!==p.area?' · '+p.areaDetail:''))}</p><small>${p.lat!=null?'✓ 지도 좌표 확인됨 (약 30~100m 오차 있을 수 있음).':'상세 도로명 주소는 미확인.'} 구글 지도에서 확인하세요.</small></div>${(p.hours||p.closed)?`<div><b>🕒 영업시간·휴무일</b><p>${p.hours?esc(p.hours):'영업시간 미확인'}${p.closed?'<br>휴무: '+esc(p.closed):''}</p>${p.hours?JZWhen.openBadge(p):''}<small>${p.hours?((p.hoursType==='official'?'✓ 공식 안내':'◉ 공식 관광·예약 사이트 참고')+' · '+esc(p.hoursCheckedAt||'')+' 확인'+(p.hoursSource?' · <a href="'+esc(p.hoursSource)+'" target="_blank" rel="noopener noreferrer">근거 ↗</a>':'')):'휴무일은 목록·공개 자료 기준 · 방문 전 확인'}</small></div>`:'<div><b>🕒 영업시간·휴무일</b><p>개별 확인 자료 없음</p><small>매장 공식 페이지에서 방문 당일 확인</small></div>'}${JZInfo.attrs(p,true)}</div><div class="jz-toolbar">${p.tabelogUrl?`<a class="btn btn-tabelog" target="_blank" rel="noopener noreferrer" href="${esc(p.tabelogUrl)}">타베로그 ↗</a>`:''}${p.reserveUrl?`<a class="btn btn-reserve" target="_blank" rel="noopener noreferrer" href="${esc(p.reserveUrl)}">📅 예약 ↗</a>`:''}${p.menuUrl?`<a class="btn btn-menu" target="_blank" rel="noopener noreferrer" href="${esc(p.menuUrl)}">📖 메뉴 ↗</a>`:''}${window.JZInfo?JZInfo.reserveChip(p):''}<a class="btn dark" target="_blank" rel="noopener noreferrer" href="${esc(p.map||maps(mapQuery(p)))}">📍 구글 지도</a><a class="btn" target="_blank" rel="noopener noreferrer" href="${img(mapQuery(p)+' '+p.menu)}">📷 사진 검색</a>${p.source?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(p.source)}">출처·참고 자료</a>`:''}${p.priceEvidence?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(p.priceEvidence)}">가격 근거</a>`:''}<button class="btn btn-bigjp" type="button" id="jzBigJp">🚕 큰 글씨로 보여주기</button><button class="btn dark" id="jzDetailAdd">＋ 일정에 추가</button></div><details class="zip-details jz-linknote"><summary>📱 타베로그·예약·메뉴 버튼은 어떻게 열려요?</summary><p>타베로그 앱이 설치돼 있으면 앱으로, 설치돼 있지 않으면 모바일 웹 브라우저로 바로 열려요. <b>앱을 설치하지 않아도 열립니다.</b></p><p>📅 예약 버튼은 타베로그 온라인 예약 페이지(또는 코스 예약 페이지)가 실제로 확인된 가게에만 표시돼요. 온라인 예약 페이지가 없는 가게는 ☎️ 전화 예약·현장 대기 등 예약 방법을, 예약을 받지 않는 가게는 🚶 예약 불가 표시를 대신 보여줘요. 📖 메뉴 버튼은 타베로그 코스 목록 페이지가 확인된 가게에만 표시돼요.</p></details><div class="jz-note">출처 링크가 장소의 개별 영업 정보를 보증하지 않을 수 있습니다. 메뉴·가격·영업시간은 변동될 수 있습니다.</div>`;el('jzDetailAdd').addEventListener('click',()=>{addPlace(p);closeModal();location.hash='zip-editor';});const bigBtn=el('jzBigJp');if(bigBtn)bigBtn.addEventListener('click',()=>{if(window.JZBig)JZBig.show(p);else alert(p.jp||p.name);});}
-function closeModal(){modal.hidden=true;document.body.style.overflow='';active=null}
+// Place details: unified bottom sheet / centered modal for curated & OSM places (Phase 8).
+const modal=el('jzModal'),body=el('jzModalBody'),sheetQuick=el('jzSheetQuick');let active=null;
+const photoHtml=p=>p.photo?`<div class="jz-photo-wrap"><img src="${esc(p.photo)}" alt="${esc(p.name)} 이미지" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px" loading="lazy" onerror="this.style.display='none'">${(p.photoCredit||p.photoPage)?`<small class="jz-photo-credit">${esc(p.photoCredit||p.photoLabel||'')}${p.photoPage?` · <a href="${esc(p.photoPage)}" target="_blank" rel="noopener noreferrer">사진 출처 ↗</a>`:''}</small>`:''}</div>`:`<div class="jz-note">📷 이 장소의 실사진은 HTML에 확보되지 않았습니다. 이미지 검색에서 실제 매장·메뉴 사진을 확인하세요. <a href="${img(mapQuery(p)+' '+p.menu)}" target="_blank" rel="noopener noreferrer">사진 검색 ↗</a></div>`;
+function detailQuickHtml(p){
+  const isOsm=!!p._osm;
+  const favOn=window.jzIsFavPlace?!!window.jzIsFavPlace(p):false;
+  const dirUrl=isOsm
+    ?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent((p._osm.row[5]??'')+','+(p._osm.row[6]??''))
+    :'https://www.google.com/maps/dir/?api=1&destination='+(p.lat!=null&&p.lng!=null?encodeURIComponent(p.lat+','+p.lng):encodeURIComponent([p.jp||p.name,p.pref||'',p.area||''].filter(Boolean).join(' ')));
+  const reserveUrl=p.reserveUrl||'';
+  const menuUrl=p.menuUrl||(isOsm&&p._osm.brand?.u?p._osm.brand.u:'');
+  const menuLabel=isOsm&&!p.menuUrl?'📖 공식 메뉴 ↗':'📖 메뉴 ↗';
+  let html=`<button type="button" class="jz-qbtn jz-qfav ${favOn?'on':''}" id="jzQuickFav" data-jz-quick="fav" aria-pressed="${favOn?'true':'false'}"><span aria-hidden="true">★</span> 저장</button>`;
+  html+=`<button type="button" class="jz-qbtn jz-qbig" id="jzQuickBig" data-jz-quick="bigjp"><span aria-hidden="true">🚕</span> 큰 글씨</button>`;
+  if(reserveUrl)html+=`<a class="jz-qbtn jz-qreserve" id="jzQuickReserve" href="${esc(reserveUrl)}" target="_blank" rel="noopener noreferrer">📅 예약 ↗</a>`;
+  else if(menuUrl)html+=`<a class="jz-qbtn jz-qmenu" id="jzQuickMenu" href="${esc(menuUrl)}" target="_blank" rel="noopener noreferrer">${menuLabel}</a>`;
+  html+=`<a class="jz-qbtn jz-qdir primary" id="jzQuickDir" href="${esc(dirUrl)}" target="_blank" rel="noopener noreferrer">📍 길찾기</a>`;
+  return html;
+}
+function curatedDetailHtml(p){
+  const basis=p.priceCheck==='official'?'공식 메뉴·코스 요금 확인':p.priceCheck==='reported'?'타베로그 매장 예산·코스 요금 (2026-12 확인)':'리뷰 집계 참고가 (매장 예산 미표기)';
+  const priceItems=Array.isArray(p.priceItems)&&p.priceItems.length?`<ul class="jz-price-items">${p.priceItems.map(x=>`<li><span>${esc(x.label)}</span><b>¥${Number(x.yen||0).toLocaleString('ja-JP')}</b></li>`).join('')}</ul>`:'';
+  const tagsHtml=Array.isArray(p.tags)&&p.tags.length?`<div><b>🏷️ 태그</b><p>${p.tags.map(esc).join(' · ')}</p></div>`:'';
+  const allRows=[
+    ['분류',[p.genre,p.sub,p.cat].filter(Boolean).join(' · ')],
+    ['권역·지역',[p.region,p.pref,p.zone].filter(Boolean).join(' · ')],
+    ['동네',[p.area,p.areaDetail].filter(Boolean).join(' · ')],
+    ['누가 자주 가나요',[p.audience,p.vibe,p.kind].filter(Boolean).join(' · ')],
+    ['가격 근거',[p.exact,p.priceEvidenceType].filter(Boolean).join(' · ')],
+    ['기타 메모',[p.warning,p.historicNote].filter(Boolean).join(' · ')]
+  ].filter(x=>x[1]);
+  return `<span class="jz-badgelabel">${esc(p.pref||'지역 미확인')} · ${esc(p.area||'')}${p.areaDetail&&p.areaDetail!==p.area?' · '+esc(p.areaDetail):''} · ${esc(p.genre||'장소')}${p.sub?' · '+esc(p.sub):''}</span>
+  <h2 id="jzModalTitle">${esc(p.name)}</h2>
+  <p class="jz-muted">${esc(p.jp||'')} · ${esc(p.origin||'여행 후보')}</p>
+  ${window.JZInfo?JZInfo.badges(p):''}
+  <div id="jzVisitBox" class="jz-visit-wrap" data-visit-id="${esc(p.id||'')}">${window.JZVisit&&p.id?JZVisit.editor(p.id):''}</div>
+  ${photoHtml(p)}
+  <p class="jz-desc-full">${esc(p.desc||'장소 설명은 추가 확인이 필요합니다.')}</p>
+  ${p.warning?`<div class="jz-note jz-warning-note">${esc(p.warning)}</div>`:''}
+  <div class="jz-modal-grid">
+    <div><b>🍱 메뉴·관람 포인트</b><p>${esc(p.menu||'매장 확인 필요')}</p>${p.menuExplain?`<p class="jz-menu-explain">${esc(p.menuExplain)}</p>`:''}</div>
+    <div><b>💴 가격</b><p>${esc(p.price||'가격 확인 전')}${p.priceLabel&&p.priceLabel!==p.price?' <span class="jz-price-label">('+esc(p.priceLabel)+')</span>':''}</p><small>${basis}${p.priceCheckedAt?' · '+esc(p.priceCheckedAt)+' 확인':''}</small>${priceItems}${p.priceCaveat?`<p class="jz-price-caveat">${esc(p.priceCaveat)}</p>`:''}${p.priceEvidence?`<a class="jz-inline-link" href="${esc(p.priceEvidence)}" target="_blank" rel="noopener noreferrer">가격 근거 ↗</a>`:''}</div>
+    <div><b>📍 주소·위치</b><p>${esc((p.pref||'')+' · '+(p.area||'')+(p.areaDetail&&p.areaDetail!==p.area?' · '+p.areaDetail:''))}</p><small>${p.lat!=null?'✓ 지도 좌표 확인됨 (약 30~100m 오차 있을 수 있음).':'상세 도로명 주소는 미확인.'} 구글 지도에서 확인하세요.</small></div>
+    ${(p.hours||p.closed)?`<div><b>🕒 영업시간·휴무일</b><p>${p.hours?esc(p.hours):'영업시간 미확인'}${p.closed?'<br>휴무: '+esc(p.closed):''}</p>${p.hours?JZWhen.openBadge(p):''}<small>${p.hours?((p.hoursType==='official'?'✓ 공식 안내':p.hoursType==='tabelog'?'◉ 타베로그 등록 정보':'◉ 공식 관광·예약 사이트 참고')+' · '+esc(p.hoursCheckedAt||'')+' 확인'+(p.hoursSource?' · <a href="'+esc(p.hoursSource)+'" target="_blank" rel="noopener noreferrer">근거 ↗</a>':'')):'휴무일은 목록·공개 자료 기준 · 방문 전 확인'}</small></div>`:'<div><b>🕒 영업시간·휴무일</b><p>개별 확인 자료 없음</p><small>매장 공식 페이지에서 방문 당일 확인</small></div>'}
+    ${JZInfo.attrs(p,true)}
+    ${(p.payment||p.smoking||p.koMenu||p.solo||p.reserveNote)?`<div><b>🧾 결제·흡연·예약 상세</b><p>${[p.payment?'💳 결제: '+esc(p.payment):'',p.smoking?(p.smoking==='no'?'🚭 ':'🚬 ')+esc(p.smokingLabel||p.smoking):'',p.koMenu?'🇰🇷 한국어 메뉴: '+esc(p.koMenu):'',p.solo?'🙋 혼밥: '+esc(p.solo):'',p.reserveNote?'📅 '+esc(p.reserveNote):''].filter(Boolean).join('<br>')}</p></div>`:''}
+    ${tagsHtml}
+    ${p.tabelogGenre?`<div><b>🍽️ 타베로그 장르</b><p>${esc(p.tabelogGenre)}</p></div>`:''}
+    <div class="jz-allfields-wrap"><b>ℹ️ 기본 정보</b><p>${esc(p.exact||'')}${p.exact&&p.origin?' · ':''}${esc(p.origin||'')}</p><small>${p.source?`출처: <a href="${esc(p.source)}" target="_blank" rel="noopener noreferrer">${esc(p.source)} ↗</a>`:'공개 자료 기반'}</small></div>
+  </div>
+  <details class="zip-details jz-allfields"><summary>📋 데이터 세부 정보 더보기</summary><dl class="jz-fieldlist">${allRows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>
+  <div class="jz-toolbar detail-toolbar">
+    ${p.tabelogUrl?`<a class="btn btn-tabelog" target="_blank" rel="noopener noreferrer" href="${esc(p.tabelogUrl)}">타베로그 ↗</a>`:''}
+    ${p.reserveUrl?`<a class="btn btn-reserve" target="_blank" rel="noopener noreferrer" href="${esc(p.reserveUrl)}">📅 예약 ↗</a>`:''}
+    ${p.menuUrl?`<a class="btn btn-menu" target="_blank" rel="noopener noreferrer" href="${esc(p.menuUrl)}">📖 메뉴 ↗</a>`:''}
+    ${window.JZInfo?JZInfo.reserveChip(p):''}
+    <a class="btn dark" target="_blank" rel="noopener noreferrer" href="${esc(p.map||maps(mapQuery(p)))}">📍 구글 지도</a>
+    <a class="btn" target="_blank" rel="noopener noreferrer" href="${img(mapQuery(p)+' '+p.menu)}">📷 사진 검색</a>
+    ${p.source?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(p.source)}">출처·참고 자료</a>`:''}
+    ${p.priceEvidence?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(p.priceEvidence)}">가격 근거</a>`:''}
+    <button class="btn btn-bigjp" type="button" id="jzBigJp">🚕 큰 글씨로 보여주기</button>
+    <button class="btn dark" id="jzDetailAdd">＋ 일정에 추가</button>
+  </div>
+  <details class="zip-details jz-linknote"><summary>📱 타베로그·예약·메뉴 버튼은 어떻게 열려요?</summary><p>타베로그 앱이 설치돼 있으면 앱으로, 설치돼 있지 않으면 모바일 웹 브라우저로 바로 열려요. <b>앱을 설치하지 않아도 열립니다.</b></p><p>📅 예약 버튼은 타베로그 온라인 예약 페이지(또는 코스 예약 페이지)가 실제로 확인된 가게에만 표시돼요. 온라인 예약 페이지가 없는 가게는 ☎️ 전화 예약·현장 대기 등 예약 방법을, 예약을 받지 않는 가게는 🚶 예약 불가 표시를 대신 보여줘요. 📖 메뉴 버튼은 타베로그 코스 목록 페이지가 확인된 가게에만 표시돼요.</p></details>
+  <div class="jz-note">출처 링크가 장소의 개별 영업 정보를 보증하지 않을 수 있습니다. 메뉴·가격·영업시간은 변동될 수 있습니다.</div>`;
+}
+function osmDetailHtml(p){
+  const o=p._osm,br=o.brand,r=o.row;
+  const photoQ=encodeURIComponent((p.name||'')+' '+(o.city||'')+' メニュー');
+  const brandHtml=br?`<div class="jz-brand jz-sheet-brand" data-brand="${esc(br.id)}"><div class="jz-brand-head"><span class="jz-brand-ko">🇰🇷 ${esc(br.ko)}</span><span class="jz-brand-cat">${esc(br.cat)}</span><span class="jz-brand-src">체인 공식</span></div><p class="jz-brand-desc">${esc(br.d)}</p><div class="jz-brand-menu"><span class="jz-brand-menu-label">대표 메뉴</span>${(br.m||[]).map(x=>`<span class="jz-brand-item">${esc(x)}</span>`).join('')}<span class="jz-brand-price">💴 1인 ${esc(br.p)}</span></div><div class="jz-brand-tags">${br.pay?`<span class="tag fz-pay jz-brand-tag">💳 ${esc(br.pay)}</span>`:''}${br.sm==='no'?`<span class="tag fz-smoke jz-brand-tag">🚭 전석 금연</span>`:''}${br.take?`<span class="tag fz-take jz-brand-tag">🥡 포장 가능</span>`:''}<span class="jz-brand-note">본사 공식 안내 기준 · 지점별 차이 가능</span></div>${br.u?`<p style="margin:8px 0 0"><a class="btn btn-menu btn-brandmenu" target="_blank" rel="noopener noreferrer" href="${esc(br.u)}">📖 공식 메뉴 ↗</a></p>`:''}</div>`:'';
+  const extraTags=o.tags.length?`<div class="jz-attrs">${o.tags.map(t=>`<span class="jz-attr">${esc(t)}</span>`).join('')}</div>`:'<p>확인된 이용 정보가 없어요.</p>';
+  const rawExtra=[
+    ['OSM ID',r[0]],['종류 코드',r[3]],['음식 장르 코드',r[4]||''],
+    ['전화',o.phone||''],['주소',o.address||''],['웹사이트',o.website||''],
+    ['좌표',r[5]+', '+r[6]],['원본 영업시간',r[9]||''],['소개',o.desc||''],['다른 이름',o.alt||''],['한글 읽기',o.ko||'']
+  ].filter(x=>x[1]);
+  return `<span class="jz-badgelabel">${esc(p.pref||'')} · ${esc(o.city||'')} · ${esc(o.kindLabel||'장소')}${o.cuisines.length?' · '+esc(o.cuisines.join(' · ')):''}</span>
+  <h2 id="jzModalTitle">${esc(p.name)}</h2>
+  <p class="jz-muted">${esc([o.ko,o.alt].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(' · ')||'')}${(o.ko||o.alt)?' · ':''}OpenStreetMap 공개 지도 보조 데이터</p>
+  <div class="jz-badges"><span class="jz-badge jz-badge-price">📍 ${esc(p.pref||'')} ${esc(o.city||'')}${o.address?' · '+esc(o.address):''}</span>${o.kindLabel?`<span class="jz-badge">${esc(o.kindLabel)}</span>`:''}${o.cuisines.map(c=>`<span class="jz-badge jz-badge-historic">${esc(c)}</span>`).join('')}${br?'<span class="jz-badge jz-badge-award">🏢 체인 공식</span>':''}</div>
+  <div id="jzVisitBox" class="jz-visit-wrap" data-visit-id="${esc(p.id||'')}">${window.JZVisit&&p.id?JZVisit.editor(p.id):''}</div>
+  <div class="jz-note">📷 이 장소의 실사진은 HTML에 확보되지 않았습니다. 이미지 검색에서 실제 매장·메뉴 사진을 확인하세요. <a href="https://www.google.com/search?tbm=isch&q=${photoQ}" target="_blank" rel="noopener noreferrer">사진 검색 ↗</a></div>
+  ${brandHtml}
+  <p class="jz-desc-full">${esc(o.desc||(br?br.d:'')||'장소 소개는 OpenStreetMap 태그에 등록된 정보를 바탕으로 합니다. 방문 전 지도에서 확인하세요.')}</p>
+  <div class="jz-modal-grid">
+    <div><b>🕒 영업시간</b><p>${esc(o.hoursKo||'영업시간 정보 없음 — 지도에서 확인')}</p>${o.openLabel?`<small>${esc(o.openLabel)}</small>`:'<small>OpenStreetMap 등록 기준 · 변경될 수 있음</small>'}${r[9]?`<p class="jz-raw-hours">원본: ${esc(r[9])}</p>`:''}</div>
+    <div><b>📍 주소·위치</b><p>${esc([p.pref,o.city,o.address].filter(Boolean).join(' · ')||'주소 정보 없음')}</p><small>위도 ${esc(String(r[5]))} · 경도 ${esc(String(r[6]))} · OpenStreetMap 좌표</small></div>
+    <div><b>🏷️ 종류·메뉴</b><p>${esc(o.kindLabel||'')}${o.cuisines.length?' · '+esc(o.cuisines.join(' · ')):''}</p><small>${o.alt?'다른 이름: '+esc(o.alt):'OpenStreetMap 태그'}</small></div>
+    <div><b>🙋 이용 정보</b>${extraTags}${o.phone?`<p>📞 <a href="tel:${esc(String(o.phone).replace(/[^\d+]/g,''))}">${esc(o.phone)}</a></p>`:''}${o.website?`<p>🌐 <a href="${esc(o.website)}" target="_blank" rel="noopener noreferrer">공식 홈페이지 ↗</a></p>`:''}<small>OpenStreetMap·매장 태그·체인 공식 기준 · 지점별 차이 있음</small></div>
+    ${o.brandNote?`<div class="jz-allfields-wrap"><b>🏢 체인 정보</b><p>${esc(o.brandNote)}</p></div>`:''}
+    <div class="jz-allfields-wrap"><b>ℹ️ 기본 정보</b><p>${esc(o.kindLabel||'')}${o.cuisines.length?' · '+esc(o.cuisines.join(' · ')):''}</p><small>${br?'본사 공식 메뉴·가격 기준 (지점별 차이 가능) · ':''}OpenStreetMap 기여자 데이터 (ODbL)</small></div>
+  </div>
+  <details class="zip-details jz-allfields"><summary>📋 OpenStreetMap 등록 정보 더보기</summary><dl class="jz-fieldlist">${rawExtra.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>
+  <div class="jz-toolbar detail-toolbar">
+    <a class="btn dark" target="_blank" rel="noopener noreferrer" href="${esc(p.map||maps(p.name+' '+p.pref))}">📍 구글 지도</a>
+    <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(r[5]+','+r[6])}">🧭 길찾기</a>
+    <a class="btn btn-tabelog" target="_blank" rel="noopener noreferrer" href="${esc(o.tabelogUrl)}">타베로그 검색 ↗</a>
+    ${br&&br.u?`<a class="btn btn-menu" target="_blank" rel="noopener noreferrer" href="${esc(br.u)}">📖 공식 메뉴 ↗</a>`:''}
+    ${o.website?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(o.website)}">홈페이지</a>`:''}
+    ${o.phone?`<a class="btn" href="tel:${esc(String(o.phone).replace(/[^\d+]/g,''))}">📞 전화</a>`:''}
+    <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?tbm=isch&q=${photoQ}">📷 사진 검색</a>
+    <a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(o.osmUrl)}">OSM에서 수정</a>
+    <button class="btn btn-bigjp" type="button" id="jzBigJp">🚕 큰 글씨로 보여주기</button>
+    <button class="btn dark" id="jzDetailAdd">＋ 일정에 추가</button>
+  </div>
+  <div class="jz-note">📋 OpenStreetMap 데이터: © OpenStreetMap contributors (ODbL). 누구나 편집하는 공개 지도라서 폐업·이전·영업시간 변경이 늦게 반영될 수 있습니다. 방문 전 구글 지도에서 확인하세요.</div>`;
+}
+function detail(p){
+  active=p;modal.hidden=false;document.body.style.overflow='hidden';
+  body.innerHTML=p._osm?osmDetailHtml(p):curatedDetailHtml(p);
+  if(sheetQuick)sheetQuick.innerHTML=detailQuickHtml(p);
+  const qFav=el('jzQuickFav');
+  if(qFav)qFav.addEventListener('click',()=>{
+    const on=window.jzToggleFavPlace?!!window.jzToggleFavPlace(p):false;
+    qFav.classList.toggle('on',on);qFav.setAttribute('aria-pressed',String(on));
+  });
+  const bigHandler=()=>{if(window.JZBig)JZBig.show(p);else alert(p.jp||p.name)};
+  const qBig=el('jzQuickBig');if(qBig)qBig.addEventListener('click',bigHandler);
+  const bigBtn=el('jzBigJp');if(bigBtn)bigBtn.addEventListener('click',bigHandler);
+  const addBtn=el('jzDetailAdd');
+  if(addBtn)addBtn.addEventListener('click',()=>{
+    if(p._osm)addPlace({id:'',name:p.name,pref:p.pref||'',area:p.area||'',jp:p.jp||''});
+    else addPlace(p);
+    closeModal();location.hash='zip-editor';
+  });
+  try{body.scrollTop=0}catch(e){}
+}
+function closeModal(){modal.hidden=true;document.body.style.overflow='';if(sheetQuick)sheetQuick.innerHTML='';active=null}
 modal.addEventListener('click',e=>{if(e.target.closest('[data-close-modal]'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()});
 // Catalog place click: avoid changing old favorite/map/search semantics.
 el('grid').addEventListener('click',e=>{if(e.target.closest('a,button,input'))return;const card=e.target.closest('.place');if(!card)return;const name=card.querySelector('h3')?.textContent;const jp=card.querySelector('.japan')?.textContent||'';const p=all.find(x=>x.name===name&&jp.includes(x.jp||'\u0000'))||all.find(x=>x.name===name);if(p)detail(p)});

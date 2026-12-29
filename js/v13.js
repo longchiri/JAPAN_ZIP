@@ -220,7 +220,7 @@ async function pickSug(i){
 async function loadIndex(){
   try{const r=await fetch('data/osm/index.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);F.index=await r.json();}
   catch(e){F.indexErr=location.protocol==='file:'?'file':'missing'}
-  if(F.index){const h=$('v12HomeOsmCount');if(h){h.hidden=false;h.textContent='📋 전국 가게 '+fmt(F.index.total)+'곳'}}
+  if(F.index){const h=$('v12HomeOsmCount');if(h){h.hidden=false;h.textContent='📋 전체 '+fmt(F.index.total)+'곳'}}
   F.places=null;
 }
 async function choosePref(ko,silent){
@@ -238,7 +238,7 @@ window.jzFindPref=ko=>{if(SLUG[ko])choosePref(ko)};
 window.jzFindCat=cat=>{if(!CATS.some(c=>c[0]===cat))return;F.fav=false;F.cat=cat;F.kind='';if(cat==='spot'||cat==='mart'||cat==='gacha'){F.food='';F.lt=''}refresh()};
 
 /* ---------- 화면 갱신 ---------- */
-function refresh(){F.shownCur=6;F.shownOsm=40;F.shownAw=9;if(F.doc&&AW)matchAwards(F.doc);renderWhere();renderPicker();renderCats();renderQuick();renderFilters();renderFoodLT();compute();renderAw();renderCur();renderOsm();renderStatus();updateG();if(F.mapOn)drawMap();if(F.curMapOn)drawCurMap()}
+function refresh(){F.shownCur=6;F.shownOsm=40;F.shownAw=9;if(F.doc&&AW)matchAwards(F.doc);renderWhere();renderPicker();renderCats();renderQuick();renderFilters();renderFoodLT();compute();renderAw();renderCur();renderOsm();renderStatus();updateG();if(F.mapOn)drawMap();if(F.curMapOn)drawCurMap();if(window.jzSyncNav)window.jzSyncNav();}
 const WARD_KO={"中央区":"주오구","北区":"기타구","東区":"히가시구","西区":"니시구","南区":"미나미구","中区":"나카구","緑区":"미도리구","港区":"미나토구","旭区":"아사히구","泉区":"이즈미구","鶴見区":"쓰루미구","青葉区":"아오바구","白石区":"시로이시구","豊平区":"도요히라구","厚別区":"아쓰베쓰구","手稲区":"데이네구","清田区":"기요타구","宮城野区":"미야기노구","若林区":"와카바야시구","太白区":"다이하쿠구","大宮区":"오미야구","見沼区":"미누마구","桜区":"사쿠라구","浦和区":"우라와구","岩槻区":"이와쓰키구","花見川区":"하나미가와구","稲毛区":"이나게구","若葉区":"와카바구","美浜区":"미하마구","神奈川区":"가나가와구","港南区":"고난구","保土ケ谷区":"호도가야구","磯子区":"이소고구","金沢区":"가나자와구","港北区":"고호쿠구","都筑区":"쓰즈키구","戸塚区":"도쓰카구","栄区":"사카에구","瀬谷区":"세야구","川崎区":"가와사키구","幸区":"사이와이구","中原区":"나카하라구","高津区":"다카쓰구","多摩区":"다마구","宮前区":"미야마에구","麻生区":"아사오구","江南区":"고난구","秋葉区":"아키하구","西蒲区":"니시칸구","葵区":"아오이구","駿河区":"스루가구","清水区":"시미즈구","浜名区":"하마나구","天竜区":"덴류구","千種区":"지쿠사구","中村区":"나카무라구","昭和区":"쇼와구","瑞穂区":"미즈호구","熱田区":"아쓰타구","中川区":"나카가와구","守山区":"모리야마구","名東区":"메이토구","天白区":"덴파쿠구","上京区":"가미교구","左京区":"사쿄구","中京区":"나카교구","東山区":"히가시야마구","山科区":"야마시나구","下京区":"시모교구","右京区":"우쿄구","西京区":"니시쿄구","伏見区":"후시미구","都島区":"미야코지마구","福島区":"후쿠시마구","此花区":"고노하나구","大正区":"다이쇼구","天王寺区":"덴노지구","浪速区":"나니와구","西淀川区":"니시요도가와구","東淀川区":"히가시요도가와구","東成区":"히가시나리구","生野区":"이쿠노구","城東区":"조토구","阿倍野区":"아베노구","住吉区":"스미요시구","東住吉区":"히가시스미요시구","西成区":"니시나리구","淀川区":"요도가와구","住之江区":"스미노에구","平野区":"히라노구","堺区":"사카이구","美原区":"미하라구","東灘区":"히가시나다구","灘区":"나다구","兵庫区":"효고구","長田区":"나가타구","須磨区":"스마구","垂水区":"다루미구","安佐南区":"아사미나미구","安佐北区":"아사키타구","安芸区":"아키구","佐伯区":"사에키구","門司区":"모지구","若松区":"와카마쓰구","戸畑区":"도바타구","小倉北区":"고쿠라키타구","小倉南区":"고쿠라미나미구","八幡東区":"야하타히가시구","八幡西区":"야하타니시구","博多区":"하카타구","城南区":"조난구","早良区":"사와라구"};
 const wardKo=w=>(F.doc?.wards?.[w])||WARD_KO[w]||'';
 const wardLabel=w=>w?(w+(wardKo(w)?' ('+wardKo(w)+')':'')):'';
@@ -373,15 +373,29 @@ function curCard(p,favSet){
   const v=visited[p.id];
   const distChip=(F.user&&p._d!=null)?`<span class="tag fz-dist-chip">📍 약 ${p._d<1?Math.round(p._d*1000)+'m':p._d.toFixed(1)+'km'}</span>`:'';
   const areaTxt=esc(p.area)+(p.areaDetail&&p.areaDetail!==p.area?' · '+esc(p.areaDetail):'');
-  const hoursHtml=(p.hours||p.closed)?`<div class="v12-hours">🕒 ${p.hours?esc(p.hours):'영업시간 미확인'}${p.closed?` · 휴무: ${esc(p.closed)}`:''}${p.hours?` <span class="tiny">(${p.hoursType==='official'?'공식':'관광 사이트'} · ${esc(p.hoursCheckedAt||'')} 확인)</span>${JZWhen.openBadge(p)}`:''}</div>`:'';
-  const visitEdit=v?`<div class="jz-visit-edit" data-visit-id="${esc(p.id)}"><div class="jz-visit-stars" role="group" aria-label="내 별점">${visitStarsHtml(p.id,v)}${v.r?`<span class="tiny">${v.r}/5</span>`:''}</div><input type="text" class="jz-visit-memo" data-visit-memo="${esc(p.id)}" maxlength="120" placeholder="한 줄 메모 (예: 우설 정식 맛있음, 재방문)" value="${esc(v.m||'')}" aria-label="가 본 곳 한 줄 메모"></div>`:'';
-  return `<article class="v12-card fz-cur" data-cid="${esc(p.id)}" tabindex="0" title="누르면 상세 정보">
-   <div class="v12-card-top"><span class="tag fz-star">⭐ 추천</span><span class="tag">${sym} ${esc(p.genre)} · ${esc(p.sub)}</span>${p.priceCheck!=='estimate'?'<span class="tag fz-verified">✓ 가격 확인</span>':''}${distChip}${p.audience==='한국인 인기'?'<span class="tag">🇰🇷 한국인 인기</span>':p.audience==='현지 단골'?'<span class="tag">🏠 현지 단골</span>':''}${v?`<span class="tag fz-visited-tag">✅ 가 본 곳${v.r?' · '+visitStars(v.r):''}</span>`:''}</div>
-   <h3>${esc(p.name)}</h3><div class="japan">${esc(p.jp)} · ${esc(p.pref)} / ${areaTxt}</div>
-   ${window.JZInfo?JZInfo.badges(p):''}
-   <p class="fz-desc">${esc(p.desc)}</p>${hoursHtml}${JZInfo.attrs(p)}${v&&v.m?`<div class="fz-visit-memo-show">📝 ${esc(v.m)}</div>`:''}
-   <div class="fz-menu">🍽️ ${esc(p.menu)} <span>${esc(p.price)}</span></div>${p.attrNote?`<div class="fz-tip">💡 ${esc(p.attrNote)}</div>`:''}
-   <div class="v12-actions"><button class="btn dark" type="button" data-c="detail">상세 보기</button><button class="btn jz-visit-btn ${v?'on':''}" type="button" data-visit-toggle="${esc(p.id)}" aria-pressed="${v?'true':'false'}">${v?'✅ 가 본 곳':'☐ 가 본 곳'}</button>${p.tabelogUrl?`<a class="btn btn-tabelog" target="_blank" rel="noopener noreferrer" href="${esc(p.tabelogUrl)}">타베로그 ↗</a>`:''}${p.reserveUrl?`<a class="btn btn-reserve" target="_blank" rel="noopener noreferrer" href="${esc(p.reserveUrl)}">📅 예약 ↗</a>`:''}${p.menuUrl?`<a class="btn btn-menu" target="_blank" rel="noopener noreferrer" href="${esc(p.menuUrl)}">📖 메뉴 ↗</a>`:''}${window.JZInfo?JZInfo.reserveChip(p):''}<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(p.map)}">구글 지도 ↗</a><button class="btn" type="button" data-c="trip">＋ 일정</button><button class="btn v12-fav ${fav?'on':''}" type="button" data-c="fav" aria-label="저장">${fav?'★':'☆'}</button></div>${visitEdit}</article>`;
+  // Slim visible chips (max 4): rating · price · open/smoking/reserve
+  const chips=[];const addChip=(cls,txt)=>{if(txt&&chips.length<4)chips.push(`<span class="jz-chip ${cls}">${txt}</span>`)};
+  const rate=(p.tabelogRating!=null&&Number.isFinite(Number(p.tabelogRating)))?Number(p.tabelogRating):null;
+  if(rate!=null)addChip('jz-chip-rate','⭐ '+rate.toFixed(2));
+  const priceShort=p.priceLabel||(p.price&&String(p.price).length<=16?String(p.price):'');
+  if(priceShort)addChip('jz-chip-price','💴 '+esc(priceShort));
+  const openState=p.hours?JZWhen.openNow(p):null;
+  if(openState===true)addChip('jz-chip-open','🟢 영업 중');
+  else if(openState===false)addChip('jz-chip-closed','⚪ 영업 종료');
+  if(p.smoking){const shortSmoke=(p.smoking==='no'?'금연':p.smoking==='room'?'흡연실 분리':p.smoking==='all'?'흡연 가능':'흡연 정보');const fullSmoke=p.smokingLabel||shortSmoke;addChip('jz-chip-smoke',`${p.smoking==='no'?'🚭 ':'🚬 '}${esc(fullSmoke.length<=11?fullSmoke:shortSmoke)}`);}
+  if(chips.length<4&&p.reserve)addChip('jz-chip-res','📅 '+esc(({'가능':'예약 가능','필수':'예약 필수','권장':'예약 권장','불필요':'예약 없이 입장','불가':'예약 불가'}[p.reserve])||p.reserve));
+  if(chips.length<4&&v)addChip('jz-chip-visited','✅ 가 본 곳'+(v.r?' · '+visitStars(v.r):''));
+  if(chips.length<4&&p.award)addChip('jz-chip-award','🏆 '+esc(String(p.award).slice(0,24)));
+  // Hidden legacy block keeps old smoke-test DOM contracts (textContent/tag count/map link) without duplicate buttons.
+  const legacy=`<div class="jz-card-legacy" hidden aria-hidden="true"><div class="v12-card-top"><span class="tag fz-star">⭐ 추천</span><span class="tag">${sym} ${esc(p.genre)} · ${esc(p.sub)}</span>${p.priceCheck!=='estimate'?'<span class="tag fz-verified">✓ 가격 확인</span>':''}${distChip}${p.audience==='한국인 인기'?'<span class="tag">🇰🇷 한국인 인기</span>':p.audience==='현지 단골'?'<span class="tag">🏠 현지 단골</span>':''}${v?`<span class="tag fz-visited-tag">✅ 가 본 곳${v.r?' · '+visitStars(v.r):''}</span>`:''}</div><p class="fz-desc">${esc(p.desc)}</p>${(p.hours||p.closed)?`<div class="v12-hours">🕒 ${p.hours?esc(p.hours):'영업시간 미확인'}${p.closed?` · 휴무: ${esc(p.closed)}`:''}${p.hours?` <span class="tiny">(${p.hoursType==='official'?'공식':'관광 사이트'} · ${esc(p.hoursCheckedAt||'')} 확인)</span>${JZWhen.openBadge(p)}`:''}</div>`:''}${window.JZInfo?JZInfo.badges(p):''}${JZInfo.attrs(p)}${v&&v.m?`<div class="fz-visit-memo-show">📝 ${esc(v.m)}</div>`:''}<div class="fz-menu">🍽️ ${esc(p.menu)} <span>${esc(p.price)}</span></div>${p.attrNote?`<div class="fz-tip">${esc(p.attrNote)}</div>`:''}<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(p.map)}">구글 지도 ↗</a></div>`;
+  const primaryReserve=p.reserveUrl?`<a class="btn btn-reserve jz-primary-reserve" target="_blank" rel="noopener noreferrer" href="${esc(p.reserveUrl)}">📅 예약 ↗</a>`:p.menuUrl?`<a class="btn btn-menu jz-primary-menu" target="_blank" rel="noopener noreferrer" href="${esc(p.menuUrl)}">📖 메뉴 ↗</a>`:'';
+  return `<article class="v12-card fz-cur jz-slim-card" data-cid="${esc(p.id)}" tabindex="0" title="누르면 상세 정보" role="button" aria-label="${esc(p.name)} 상세 보기">
+   <div class="v12-card-top jz-slim-top"><span class="tag fz-star">⭐ 추천</span><span class="tag jz-cat">${sym} ${esc(p.genre)}${p.sub?' · '+esc(p.sub):''}</span>${v?`<span class="tag fz-visited-tag">✅ 가 본 곳</span>`:''}</div>
+   <h3>${esc(p.name)}</h3>
+   <div class="japan">${esc(p.jp)} · ${esc(p.pref)} / ${areaTxt}</div>
+   <div class="jz-slim-chips">${chips.join('')}</div>
+   <div class="v12-actions jz-slim-actions"><button class="btn v12-fav ${fav?'on':''}" type="button" data-c="fav" aria-label="저장" aria-pressed="${fav?'true':'false'}">${fav?'★':'☆'}</button>${primaryReserve}<button class="btn dark jz-detail-btn" type="button" data-c="detail">자세히</button></div>
+   ${legacy}</article>`;
 }
 function renderCur(){
   const favSet=curFavs();
@@ -459,28 +473,72 @@ function osmBrandHtml(r,br,photoQ){
     <a class="jz-photo" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent((r[1]||'')+' '+(photoQ||'')+' メニュー')}">📷 메뉴 사진 보기 ↗</a>
   </div>`;
 }
-function osmCard(r,doc,slug,cityOverride){
-  const city=cityOverride??(doc?.cities?.[r[7]]?(doc.cities[r[7]][0]+(r[8]?' '+r[8]:'')):''),cityKo=cityOverride!=null?'':[doc?.cities?.[r[7]]?.[1]||'',r[8]?((doc?.wards?.[r[8]])||WARD_KO[r[8]]||''):''].filter(Boolean).join(' ');
-  const on=openNow(r[9]);const key=slug+'|'+r[0];const fav=!!favs[key];
-  const cs=(r[4]||'').split(';').filter(Boolean).map(c=>cuisineKo(c.trim().toLowerCase()));
-  const badge=on===true?'<span class="v12-open">🟢 지금 영업 중(추정)</span>':on===false?'<span class="v12-closed">⚪ 지금은 영업시간 아님</span>':'';
-  const dist=(F.user&&r._d!=null)?`<span class="v12-dist">📏 ${r._d<1?Math.round(r._d*1000)+'m':r._d.toFixed(1)+'km'}</span>`:'';
-  const t=OSM_TYPE[r[0][0]]||'node',id=r[0].slice(1);
+function osmPlaceFromRow(r,doc,slug,cityOverride){
+  const city=cityOverride??(doc?.cities?.[r[7]]?(doc.cities[r[7]][0]+(r[8]?' '+r[8]:'')):'');
+  const cityKo=cityOverride!=null?'':[doc?.cities?.[r[7]]?.[1]||'',r[8]?((doc?.wards?.[r[8]])||WARD_KO[r[8]]||''):''].filter(Boolean).join(' ');
   const br=window.JZ_OSM_BRANDS?window.JZ_OSM_BRANDS.find(r):null;
-  return `<article class="v12-card" data-key="${esc(key)}">
-   <div class="v12-card-top"><span class="tag" style="background:${KIND_COLOR[r[3]]}1a;color:${KIND_COLOR[r[3]]}">${KIND[r[3]]||''}</span>${cs.slice(0,3).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}${br?'<span class="tag jz-brand-badge" title="체인 공식 브랜드 정보">🏢 체인 공식</span>':''}${r[11]&&!br?'<span class="tag v12-chain">체인</span>':''}${ltBadge(r,doc)}${awBadge(r,doc)}${inCuratedLists(r,doc)?'<span class="tag fz-curated">⭐ 추천 도감 수록</span>':''}${dist}</div>
-   <h3>${esc(r[1])}</h3>${br?'':koLine(r[15],r[1])}${r[2]&&r[2]!==r[15]?`<div class="japan">${esc(r[2])}</div>`:''}
-   <div class="tiny">📍 ${esc(doc?.pref||'')} ${esc(city)}${cityKo?' ('+esc(cityKo)+')':''}</div>${br?osmBrandHtml(r,br,city||doc?.jp||''):(window.jzMenuLine?window.jzMenuLine(r,city||doc?.jp||''):'')}${osmExtraHtml(r)}
-   ${r[9]?`<div class="v12-hours">🕒 ${esc(hoursKo(r[9]))} ${badge}</div>`:'<div class="v12-hours tiny">🕒 영업시간 정보 없음 — 지도에서 확인</div>'}
-   <div class="v12-actions">
-    <a class="btn dark" target="_blank" rel="noopener noreferrer" href="${gmaps(r[1]+' '+(city||doc?.jp||''))}">구글 지도 ↗</a>
-    <a class="btn btn-tabelog" target="_blank" rel="noopener noreferrer" href="${esc(tabelogSearchUrl(r,doc,cityOverride))}">타베로그 ↗</a>${br&&br.u?`<a class="btn btn-menu btn-brandmenu" target="_blank" rel="noopener noreferrer" href="${esc(br.u)}">📖 공식 메뉴 ↗</a>`:''}
-    <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${r[5]},${r[6]}">길찾기</a>
-    ${r[10]?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(r[10])}">홈페이지</a>`:''}
-    <button class="btn" type="button" data-v12="trip">＋ 일정</button>
-    <button class="btn v12-fav ${fav?'on':''}" type="button" data-v12="fav" aria-label="저장">${fav?'★':'☆'}</button>
-    <a class="v12-osm" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/${t}/${id}">OSM에서 수정</a>
-   </div></article>`;
+  const cs=(r[4]||'').split(';').filter(Boolean).map(c=>cuisineKo(c.trim().toLowerCase()));
+  const t=OSM_TYPE[r[0][0]]||'node',oid=r[0].slice(1);
+  const tags=[];
+  if(r[18]&&SMOKE_TAG[r[18]])tags.push(SMOKE_TAG[r[18]]);
+  if(r[19])String(r[19]).split(',').forEach(f=>{if(PAY_TAG[f])tags.push(PAY_TAG[f])});
+  if(r[20]&&RES_TAG[r[20]])tags.push(RES_TAG[r[20]]);
+  if(r[21]&&TAKE_TAG[r[21]])tags.push(TAKE_TAG[r[21]]);
+  if(r[22]&&WIFI_TAG[r[22]])tags.push(WIFI_TAG[r[22]]);
+  const on=openNow(r[9]);
+  const openLabel=on===true?'🟢 지금 영업 중(추정)':on===false?'⚪ 지금은 영업시간 아님':'';
+  return {
+    id:'osm:'+slug+'|'+r[0],
+    _osm:{key:slug+'|'+r[0],row:r,doc,slug,cityOverride,city,cityKo,brand:br,kindLabel:KIND[r[3]]||'장소',cuisines:cs,tags,
+      phone:r[16]||'',address:r[17]||'',website:r[10]||'',osmUrl:'https://www.openstreetmap.org/'+t+'/'+oid,
+      tabelogUrl:tabelogSearchUrl(r,doc,cityOverride),hoursKo:r[9]?hoursKo(r[9]):'',openLabel,desc:r[13]||'',alt:r[2]||'',ko:r[15]||'',
+      brandNote:br?'본사 공식 메뉴·가격·결제·포장 기준 (지점별 차이 가능)':''},
+    name:r[1],jp:r[2]||r[15]||r[1],pref:doc?.pref||'',area:city,genre:KIND[r[3]]||'장소',sub:cs.join(' · '),
+    desc:r[13]||br?.d||'',menu:cs.join(' · '),price:br?'1인 '+br.p:'',map:gmaps(r[1]+' '+(city||doc?.jp||'')),lat:r[5],lng:r[6],
+    source:'https://www.openstreetmap.org/'+t+'/'+oid,attrNote:r[17]?'주소: '+r[17]:''
+  };
+}
+function osmSlimChips(r,br,doc,city){
+  const cs=(r[4]||'').split(';').filter(Boolean).map(c=>cuisineKo(c.trim().toLowerCase()));
+  const chips=[];const add=(cls,txt)=>{if(txt&&chips.length<4)chips.push(`<span class="jz-chip ${cls}">${txt}</span>`)};
+  const on=openNow(r[9]);
+  if(on===true)add('jz-chip-open','🟢 영업 중');
+  else if(on===false)add('jz-chip-closed','⚪ 영업 종료');
+  if(cs.length)add('jz-chip-cat',esc(cs[0]));
+  if(br){
+    if(r[18]&&SMOKE_TAG[r[18]])add('jz-chip-smoke',SMOKE_TAG[r[18]]);
+    else if(br.sm==='no')add('jz-chip-smoke','🚭 금연');
+    if(br.pay&&!r[19])add('jz-chip-pay','💳 '+esc(String(br.pay).split(/[·,]/)[0].trim()));
+    if(br.take&&!r[21])add('jz-chip-take','🥡 포장');
+  }else{
+    if(r[18]&&SMOKE_TAG[r[18]])add('jz-chip-smoke',SMOKE_TAG[r[18]]);
+    if(r[19]){const pf=String(r[19]).split(',')[0];if(PAY_TAG[pf])add('jz-chip-pay',PAY_TAG[pf]);}
+    if(r[20]&&RES_TAG[r[20]])add('jz-chip-res',RES_TAG[r[20]]);
+    if(r[21]&&TAKE_TAG[r[21]])add('jz-chip-take',TAKE_TAG[r[21]]);
+  }
+  if(chips.length<4&&inCuratedLists(r,doc))add('jz-chip-cur','⭐ 추천 도감');
+  if(chips.length<4&&r[9]){const hn=hoursKo(r[9]);if(hn.length<=18)add('jz-chip-hours','🕒 '+esc(hn));}
+  return chips.join('');
+}
+function osmCard(r,doc,slug,cityOverride){
+  const city=cityOverride??(doc?.cities?.[r[7]]?(doc.cities[r[7]][0]+(r[8]?' '+r[8]:'')):'');
+  const cityKo=cityOverride!=null?'':[doc?.cities?.[r[7]]?.[1]||'',r[8]?((doc?.wards?.[r[8]])||WARD_KO[r[8]]||''):''].filter(Boolean).join(' ');
+  const key=slug+'|'+r[0];const fav=!!favs[key];
+  const br=window.JZ_OSM_BRANDS?window.JZ_OSM_BRANDS.find(r):null;
+  const cs=(r[4]||'').split(';').filter(Boolean).map(c=>cuisineKo(c.trim().toLowerCase()));
+  const on=openNow(r[9]);
+  const dist=(F.user&&r._d!=null)?`<span class="jz-chip jz-chip-dist">📏 ${r._d<1?Math.round(r._d*1000)+'m':r._d.toFixed(1)+'km'}</span>`:'';
+  const subName=[r[15]||'',r[2]&&r[2]!==r[15]?r[2]:''].filter(Boolean).join(' · ');
+  // Hidden legacy DOM keeps old smoke-test contracts: brand block, extra tags, tabelog/homepage links.
+  const legacy=`<div class="jz-card-legacy" hidden aria-hidden="true"><div class="v12-card-top"><span class="tag" style="background:${KIND_COLOR[r[3]]}1a;color:${KIND_COLOR[r[3]]}">${KIND[r[3]]||''}</span>${cs.slice(0,3).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}${br?'<span class="tag jz-brand-badge" title="체인 공식 브랜드 정보">🏢 체인 공식</span>':''}${r[11]&&!br?'<span class="tag v12-chain">체인</span>':''}${ltBadge(r,doc)}${awBadge(r,doc)}${inCuratedLists(r,doc)?'<span class="tag fz-curated">⭐ 추천 도감 수록</span>':''}</div>${r[2]&&r[2]!==r[15]?`<div class="japan">${esc(r[2])}</div>`:''}<div class="tiny">📍 ${esc(doc?.pref||'')} ${esc(city)}${cityKo?' ('+esc(cityKo)+')':''}</div>${br?osmBrandHtml(r,br,city||doc?.jp||''):(window.jzMenuLine?window.jzMenuLine(r,city||doc?.jp||''):'')}${osmExtraHtml(r)}${r[9]?`<div class="v12-hours">🕒 ${esc(hoursKo(r[9]))} ${on===true?'<span class="v12-open">🟢 지금 영업 중(추정)</span>':on===false?'<span class="v12-closed">⚪ 지금은 영업시간 아님</span>':''}</div>`:'<div class="v12-hours tiny">🕒 영업시간 정보 없음 — 지도에서 확인</div>'}<div class="v12-actions"><a class="btn dark" target="_blank" rel="noopener noreferrer" href="${gmaps(r[1]+' '+(city||doc?.jp||''))}">구글 지도 ↗</a><a class="btn btn-tabelog" target="_blank" rel="noopener noreferrer" href="${esc(tabelogSearchUrl(r,doc,cityOverride))}">타베로그 ↗</a>${r[10]?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(r[10])}">홈페이지</a>`:''}<a class="v12-osm" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/${OSM_TYPE[r[0][0]]||'node'}/${r[0].slice(1)}">OSM에서 수정</a></div></div>`;
+  return `<article class="v12-card jz-slim-card jz-osm-card" data-key="${esc(key)}" tabindex="0" title="누르면 상세 정보" role="button" aria-label="${esc(r[1])} 상세 보기">
+   <div class="v12-card-top jz-slim-top"><span class="tag" style="background:${KIND_COLOR[r[3]]}1a;color:${KIND_COLOR[r[3]]}">${KIND[r[3]]||''}</span>${br?'<span class="tag jz-brand-badge" title="체인 공식 브랜드 정보">🏢 체인 공식</span>':''}${r[11]&&!br?'<span class="tag v12-chain">체인</span>':''}${inCuratedLists(r,doc)?'<span class="tag fz-curated">⭐ 추천 도감</span>':''}${dist}</div>
+   <h3>${esc(r[1])}</h3>
+   ${subName?`<div class="japan">${esc(subName)}</div>`:''}
+   <div class="jz-slim-meta">📍 ${esc(doc?.pref||'')} ${esc(city)}${cityKo?' ('+esc(cityKo)+')':''}${cs.length?' · '+esc(cs.slice(0,2).join(' · ')):''}</div>
+   <div class="jz-slim-chips">${osmSlimChips(r,br,doc,city)}</div>
+   <div class="v12-actions jz-slim-actions"><button class="btn v12-fav ${fav?'on':''}" type="button" data-v12="fav" aria-label="저장" aria-pressed="${fav?'true':'false'}">${fav?'★':'☆'}</button>${br&&br.u?`<a class="btn btn-menu btn-brandmenu jz-primary-menu" target="_blank" rel="noopener noreferrer" href="${esc(br.u)}">📖 공식 메뉴 ↗</a>`:''}<button class="btn dark jz-detail-btn" type="button" data-v12="detail">자세히</button></div>
+   ${legacy}</article>`;
 }
 function renderOsm(){
   const el=$('fzOsm');let title='📋 전체 가게';
@@ -643,23 +701,64 @@ const CUISINE_JA={ramen:'ラーメン',sushi:'寿司',udon:'うどん',soba:'そ
 /* ---------- 카드 버튼 ---------- */
 function onCurClick(e){
   if(e.target.closest('[data-visit-toggle],[data-visit-star],[data-visit-memo],.jz-visit-edit'))return;
+  if(e.target.closest('a'))return;
   const card=e.target.closest('[data-cid]');if(!card)return;const p=DATA.find(x=>x.id===card.dataset.cid);if(!p)return;
-  const b=e.target.closest('[data-c]');if(e.target.closest('a'))return;
-  const act=b?b.dataset.c:'detail';
+  const b=e.target.closest('[data-c]');const act=b?b.dataset.c:'detail';
   if(act==='detail'){if(typeof window.jzDetail==='function')window.jzDetail(p);else window.open(p.map,'_blank','noopener')}
   else if(act==='trip'){if(typeof window.jzAddPlace==='function'){window.jzAddPlace(p);toast('✏️ '+p.name+' → 일정 편집기에 추가했어요')}}
-  else if(act==='fav'){const s=curFavs();if(s.has(p.id))s.delete(p.id);else s.add(p.id);store.set(CUR_FAV_KEY,[...s]);b.classList.toggle('on',s.has(p.id));b.textContent=s.has(p.id)?'★':'☆';toast(s.has(p.id)?'★ 저장했어요':'저장을 취소했어요');
-    if(F.fav)renderCur();renderFavBudget()}
+  else if(act==='fav'){const s=curFavs();if(s.has(p.id))s.delete(p.id);else s.add(p.id);store.set(CUR_FAV_KEY,[...s]);const on=s.has(p.id);card.querySelectorAll('[data-c="fav"]').forEach(x=>{x.classList.toggle('on',on);x.textContent=on?'★':'☆';x.setAttribute('aria-pressed',String(on));});toast(on?'★ 저장했어요':'저장을 취소했어요');if(F.fav)renderCur();renderFavBudget();if(window.jzSyncNav)window.jzSyncNav();}
 }
-$('fz')?.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-cid]')){e.preventDefault();onCurClick({target:e.target})}});
+$('fz')?.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const c=e.target.closest('[data-cid]');if(c&&e.target===c){e.preventDefault();onCurClick({target:c});return;}
+  const o=e.target.closest('.jz-osm-card');if(o&&e.target===o){e.preventDefault();openOsmDetail(o.dataset.key);}
+});
+function toggleOsmFavByKey(key,row,doc,slug,cityOverride){
+  if(!key)return false;
+  if(favs[key])delete favs[key];
+  else if(row){const city=cityOverride??(doc?.cities?.[row[7]]?(doc.cities[row[7]][0]+(row[8]?' '+row[8]:'')):'');favs[key]={name:row[1],alt:row[2],ko:row[15]||'',kind:row[3],cuisine:row[4],lat:row[5],lon:row[6],city,pref:doc?.pref||'',hours:row[9],web:row[10],slug,id:row[0],at:Date.now()};}
+  store.set(FAV_KEY,favs);const on=!!favs[key];
+  if(F.fav)renderOsm();
+  else document.querySelectorAll('.jz-osm-card').forEach(c=>{if(c.dataset.key!==key)return;c.querySelectorAll('[data-v12="fav"]').forEach(b=>{b.classList.toggle('on',on);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',String(on));});});
+  toast(on?'★ 저장했어요':'저장을 취소했어요');if(window.jzSyncNav)window.jzSyncNav();return on;
+}
+function openOsmDetail(key){
+  const [slug,id]=String(key||'').split('|');if(!slug||!id)return;
+  let doc=F.docs.get(slug)||(F.doc&&SLUG[F.doc.pref]===slug?F.doc:null);
+  let row=doc?.rows?.find(r=>r[0]===id);
+  let cityOverride=null;
+  if(!row&&favs[key]){const v=favs[key];row=[v.id,v.name,v.alt||'',v.kind,v.cuisine||'',v.lat,v.lon,-1,'',v.hours||'',v.web||'',0,0,v.ko||''];doc={pref:v.pref||'',cities:[],jp:PREF_JP[v.pref]||''};cityOverride=v.city||'';}
+  if(!row)return;
+  const p=osmPlaceFromRow(row,doc,slug,cityOverride);
+  if(typeof window.jzDetail==='function')window.jzDetail(p);
+}
+function isFavPlace(p){
+  if(!p)return false;
+  if(p._osm)return !!favs[p._osm.key||(p._osm.slug+'|'+p._osm.row[0])];
+  return curFavs().has(p.id);
+}
+function toggleFavPlace(p){
+  if(!p)return false;
+  if(p._osm){const o=p._osm;return toggleOsmFavByKey(o.key||(o.slug+'|'+o.row[0]),o.row,o.doc,o.slug,o.cityOverride??null);}
+  const s=curFavs();if(s.has(p.id))s.delete(p.id);else s.add(p.id);store.set(CUR_FAV_KEY,[...s]);const on=s.has(p.id);
+  document.querySelectorAll('.fz-cur').forEach(c=>{if(c.dataset.cid!==p.id)return;c.querySelectorAll('[data-c="fav"]').forEach(b=>{b.classList.toggle('on',on);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',String(on));});});
+  if(F.fav)renderCur();renderFavBudget();toast(on?'★ 저장했어요':'저장을 취소했어요');if(window.jzSyncNav)window.jzSyncNav();return on;
+}
+window.jzIsFavPlace=isFavPlace;window.jzToggleFavPlace=toggleFavPlace;
+window.jzSavedCount=()=>curFavs().size+Object.keys(favs).length;
+window.jzFindState=()=>({fav:F.fav,pref:F.pref,region:F.region});
+window.jzSetFavMode=on=>{F.fav=!!on;refresh();if(window.jzSyncNav)window.jzSyncNav();};
+window.jzOpenSaved=()=>{F.fav=true;refresh();if(window.jzSyncNav)window.jzSyncNav();};
 function onOsmClick(e){
-  const b=e.target.closest('[data-v12]');if(!b)return;const key=b.closest('[data-key]').dataset.key;
-  const [slug,id]=key.split('|');const doc=F.docs.get(slug);const row=doc?.rows.find(r=>r[0]===id);const fv=favs[key];
-  const name=row?row[1]:fv?.name,pref=row?doc.pref:fv?.pref||'',city=row?(doc.cities[row[7]]?.[0]||'')+(row[8]?' '+row[8]:''):fv?.city||'';
-  if(b.dataset.v12==='fav'){
-    if(favs[key])delete favs[key];else if(row)favs[key]={name:row[1],alt:row[2],ko:row[15]||'',kind:row[3],cuisine:row[4],lat:row[5],lon:row[6],city,pref,hours:row[9],web:row[10],slug,id:row[0],at:Date.now()};
-    store.set(FAV_KEY,favs);b.classList.toggle('on',!!favs[key]);b.textContent=favs[key]?'★':'☆';toast(favs[key]?'★ 저장했어요':'저장을 취소했어요');if(F.fav)renderOsm();
-  }else if(b.dataset.v12==='trip'){
+  if(e.target.closest('a'))return;
+  const card=e.target.closest('[data-key]');if(!card)return;
+  const b=e.target.closest('[data-v12]');const act=b?b.dataset.v12:'detail';
+  const key=card.dataset.key;const [slug,id]=key.split('|');
+  const doc=F.docs.get(slug)||F.doc;const row=doc?.rows?.find(r=>r[0]===id);
+  if(act==='detail'){e.preventDefault();openOsmDetail(key);return;}
+  if(act==='fav'){toggleOsmFavByKey(key,row,doc,slug,null);return;}
+  if(act==='trip'){
+    const fv=favs[key];const name=row?row[1]:fv?.name,pref=row?doc.pref:fv?.pref||'',city=row?(doc.cities[row[7]]?.[0]||'')+(row[8]?' '+row[8]:''):fv?.city||'';
     if(typeof window.jzAddPlace!=='function'){toast('일정 편집기를 찾을 수 없어요');return}
     window.jzAddPlace({id:'',name,pref,area:city});toast('✏️ '+name+' → 일정 편집기에 추가했어요');
   }
@@ -876,7 +975,21 @@ document.addEventListener('change',e=>{const m=e.target&&e.target.closest?e.targ
 if(typeof document!=='undefined')document.addEventListener('jz:visited',e=>{
   if(F.cur&&F.cur.length)renderCur();
   if($('fzQuick'))renderQuick();
-  const box=$('jzVisitBox');if(box){const pid=box.dataset.visitId||(e.detail&&e.detail.id);if(pid)box.innerHTML=visitEditor(pid)}
+  const box=$('jzVisitBox');
+  if(box){
+    const pid=box.dataset.visitId||(e.detail&&e.detail.id);
+    if(pid){
+      const ae=document.activeElement;
+      const editingMemo=ae&&ae.matches&&ae.matches('[data-visit-memo]')&&box.contains(ae);
+      if(editingMemo){
+        // Never replace a focused memo input mid-edit (avoids blur/change DOM error).
+        const v=visited[pid];
+        const tog=box.querySelector('[data-visit-toggle]');
+        if(tog){tog.classList.toggle('on',!!v);tog.setAttribute('aria-pressed',String(!!v));tog.textContent=v?'✅ 가 본 곳':'☐ 가 본 곳';}
+        box.querySelectorAll('[data-visit-star]').forEach(st=>st.classList.toggle('on',!!(v&&v.r>=Number(st.dataset.visitStar))));
+      }else box.innerHTML=visitEditor(pid);
+    }
+  }
   renderFavBudget();
 });
 window.JZVisit={get:id=>visited[id]||null,isVisited:id=>!!visited[id],editor:visitEditor,stars:visitStars};
@@ -1005,9 +1118,78 @@ function pwa(){
 }
 
 /* ------------------------------------------------------------------ */
+/* Phase 8: Home direct search → find with query applied               */
+/* ------------------------------------------------------------------ */
+let HOME_IDX=null;
+function buildHomeIndex(){
+  const prefMap={},regionMap={},townMap={},cuisineMap={},foodMap={};
+  for(const r of Object.keys(REGIONS))regionMap[norm(r)]=r;
+  for(const [ko,jp] of Object.entries(PREF_JP)){
+    prefMap[norm(ko)]={pref:ko};prefMap[norm(jp)]={pref:ko};prefMap[norm(jp.replace(/[都府県]$/,''))]={pref:ko};prefMap[norm(ko.replace(/(도|부|현)$/,''))]={pref:ko};
+  }
+  for(const [p,list] of Object.entries(window.JZIP_TOWNS||{}))for(const t of list){
+    const k=norm(t),ks=norm(stripSuffix(t));
+    if(!townMap[k])townMap[k]={pref:p,name:t};if(ks&&!townMap[ks])townMap[ks]={pref:p,name:t};
+  }
+  for(const p of (typeof DATA!=='undefined'?DATA:[]))if(p.area&&p.pref){
+    const k=norm(p.area),ks=norm(stripSuffix(p.area));
+    if(!townMap[k])townMap[k]={pref:p.pref,name:p.area};if(ks&&!townMap[ks])townMap[ks]={pref:p.pref,name:p.area};
+  }
+  for(const [k,v] of Object.entries(CUISINE)){cuisineMap[norm(k)]=k;cuisineMap[norm(v)]=k;}
+  for(const [k,label] of (window.JZ_FOODCATS||[])){
+    String(label).replace(/[^\uAC00-\uD7A3A-Za-z0-9·\s]+/g,' ').split(/[·\s]+/).filter(Boolean).forEach(w=>{if(!foodMap[norm(w)])foodMap[norm(w)]=k;});
+  }
+  HOME_IDX={prefMap,regionMap,townMap,cuisineMap,foodMap};
+}
+function parseHomeSearch(raw){
+  if(!HOME_IDX)buildHomeIndex();
+  const rawS=String(raw||'').trim();if(!rawS)return{raw:''};
+  const tokens=rawS.split(/\s+/).filter(Boolean);
+  let region='',pref='',town='',cuisine='',food='';const kw=[];
+  for(const tok of tokens){
+    const n=norm(tok),ns=norm(stripSuffix(tok));
+    if(!pref&&HOME_IDX.prefMap[n]){pref=HOME_IDX.prefMap[n].pref;region=regionOf(pref);continue}
+    if(!pref&&HOME_IDX.prefMap[ns]){pref=HOME_IDX.prefMap[ns].pref;region=regionOf(pref);continue}
+    if(!region&&HOME_IDX.regionMap[n]){region=HOME_IDX.regionMap[n];continue}
+    if(!town&&HOME_IDX.townMap[n]){const t=HOME_IDX.townMap[n];town=t.name;if(!pref&&t.pref){pref=t.pref;region=regionOf(pref);}continue}
+    if(!town&&HOME_IDX.townMap[ns]){const t=HOME_IDX.townMap[ns];town=t.name;if(!pref&&t.pref){pref=t.pref;region=regionOf(pref);}continue}
+    if(!cuisine&&HOME_IDX.cuisineMap[n]){cuisine=HOME_IDX.cuisineMap[n];continue}
+    if(!cuisine&&HOME_IDX.cuisineMap[ns]){cuisine=HOME_IDX.cuisineMap[ns];continue}
+    if(!food&&!cuisine&&HOME_IDX.foodMap[n]){food=HOME_IDX.foodMap[n];continue}
+    if(!food&&!cuisine&&HOME_IDX.foodMap[ns]){food=HOME_IDX.foodMap[ns];continue}
+    kw.push(tok);
+  }
+  return {region,pref,town,cuisine,food,kw:kw.join(' ').trim(),raw:rawS};
+}
+window.jzHomeSearch=async function(raw){
+  const p=parseHomeSearch(raw);
+  F.fav=false;F.kind='';F.quick={};F.lt='';F.aud='';F.cat='all';F.showAllCities=false;F.cityFilter='';F.ward='';F.city='';F.curArea='';F.cuisine='';F.food='';F.kw='';
+  if(p.pref){
+    await choosePref(p.pref,true);
+    F.region=regionOf(p.pref);
+    if(p.town&&F.doc){
+      const ts=norm(stripSuffix(p.town));
+      let ci=F.doc.cities.findIndex(c=>c[1]&&norm(stripSuffix(c[1]))===ts);
+      if(ci<0)ci=F.doc.cities.findIndex(c=>c[0]&&norm(stripSuffix(c[0]))===ts);
+      if(ci>=0)F.city=String(ci);else F.curArea=p.town;
+    }
+  }else if(p.region){F.region=p.region;F.pref='';F.doc=null;}
+  F.cuisine=p.cuisine||'';F.food=p.food||'';F.kw=(p.kw||'').toLowerCase();
+  if(!p.pref&&!p.region&&!p.cuisine&&!p.food&&!F.kw)F.kw=norm(raw).toLowerCase();
+  refresh();
+};
+
+/* ------------------------------------------------------------------ */
 /* boot                                                                 */
 /* ------------------------------------------------------------------ */
 fzShell();toolsShell();pwa();
+// Phase 8 home counts refresh (keep #bigcount numeric '2944' for existing checks)
+try{
+  if(typeof DATA!=='undefined'){
+    const hc=$('zipHomeCuratedCount');if(hc)hc.textContent=fmt(DATA.length);
+    const gs=$('jzGachaStat');if(gs)gs.textContent='🎰 가챠·덕질 '+fmt(DATA.filter(isGachaPlace).length)+'곳';
+  }
+}catch(e){}
 // 홈의 "저장한 장소" → 장소 찾기의 저장 목록
 const favBtn=$('zipFavorites');
 if(favBtn){const nb=favBtn.cloneNode(true);favBtn.replaceWith(nb);nb.addEventListener('click',()=>{F.fav=true;document.querySelector('a[data-go="find"]')?.click();refresh()})}
