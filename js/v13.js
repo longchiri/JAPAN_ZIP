@@ -89,6 +89,10 @@ const curFavs=()=>new Set(store.get(CUR_FAV_KEY,[]));
 const norm=x=>String(x||'').toLowerCase().replace(/\s+/g,'');
 const stripSuffix=x=>String(x||'').replace(/(시|정|촌|구|군|초|마치|무라|市|町|村|区|郡)$/,'');
 
+function resetAllFilters(){
+  Object.assign(F,{region:'',pref:'',city:'',ward:'',doc:null,curArea:'',fav:false,cuisine:'',kind:'',aud:'',kom:false,card:false,solo:false,hours:false,open:false,nochain:false,sort:'rich',kw:'',food:'',lt:'',quick:{},cat:'all',awType:''});
+  refresh();
+}
 function fzShell(){
   const root=$('fz');if(!root)return;
   root.innerHTML=`
@@ -100,7 +104,6 @@ function fzShell(){
     <div class="fz-row fz-quick-row" id="fzQuickRow"><div class="fz-label">⚡ 빠른 필터 <small>(추천 도감 기준)</small></div><div class="fz-chips fz-quick" id="fzQuick" role="group" aria-label="빠른 필터"></div></div>
     <div class="fz-row" id="fzFoodRow"><div class="fz-label">🍽️ 일본 음식 장르 <small>일본음식 위주로 골라 보세요</small></div><div class="fz-chips fz-food" id="fzFood" role="group" aria-label="일본 음식 장르"></div></div>
     <div class="fz-row" id="fzLTRow"><div class="fz-chips" id="fzLT" role="group" aria-label="로컬·관광객"></div></div>
-    <div id="fzActive" class="fz-active"></div>
     <div id="fzFilters" class="fz-filters" hidden>
       <div class="control"><label for="fzCuisine">요리 장르</label><select id="fzCuisine"></select></div>
       <div class="control"><label for="fzKind">세부 종류</label><select id="fzKind"></select></div>
@@ -114,6 +117,7 @@ function fzShell(){
   </div>
   <div id="fzMapWrap" class="v12-map-wrap" hidden><div id="fzMap" class="v12-map"></div><p class="tiny">지도 © OpenStreetMap contributors · 이 지도는 📋 전체 가게(OSM) 핀만 표시해요. 추천 도감 장소의 지도는 아래 ⭐ JAPAN ZIP 추천 도감의 🗺️ 지도로 보기에서 확인하세요.</p></div>
   <div id="fzBudget" class="jz-budget-bar" role="status" aria-live="polite"></div>
+  <div id="fzActive" class="fz-active jz-fbar" role="region" aria-label="적용 중인 필터" hidden></div>
   <section class="fz-block fz-curwrap" id="fzCurBlock" aria-label="JAPAN ZIP 추천 도감"><div class="fz-block-head"><h2 id="fzCurTitle">⭐ JAPAN ZIP 추천 도감</h2><p class="tiny" id="fzCurSub">직접 고른 장소 · 메뉴·가격·설명 포함 · 카드를 누르면 상세 정보</p></div><div class="fz-cur-mapbar"><button class="btn" id="fzCurMapBtn" type="button" aria-expanded="false" aria-controls="fzCurMapWrap">🗺️ 지도로 보기</button><span class="tiny" id="fzCurMapInfo"></span></div><div id="fzCurMapWrap" class="v12-map-wrap" hidden><div id="fzCurMap" class="v12-map v12-cur-map"></div><p class="tiny">지도 © OpenStreetMap contributors · 현재 조건의 추천 장소 중 좌표가 확인된 곳만 표시해요. 핀을 누르면 요약이, <b>상세 보기</b>를 누르면 상세 정보가 열려요.</p></div><div class="v12-list" id="fzCur"></div><div class="fz-more"><button class="btn" id="fzCurMore" type="button" hidden>추천 더 보기</button></div></section>
   <section class="fz-block" id="fzAwBlock"><div class="fz-block-head"><h2 id="fzAwTitle">🏆 현지 평가 · 🏮 노포 추천</h2><p class="tiny" id="fzAwSub">🏆 타베로그 百名店(일본 현지인 평점 상위 가게를 장르별로 선정)·미쉐린 빕구르망, 🏮 지자체가 표창한 100년 이상 노포(교토부 「京の老舗」 등) 같은 공개 목록 기준이에요. 리뷰 원문이 아니라 선정 사실만 표시해요.</p></div><div class="fz-chips" id="fzAwType" role="group" aria-label="추천 종류"></div><div class="v12-list" id="fzAw"></div><div class="fz-more"><button class="btn dark" id="fzAwMore" type="button" hidden>더 보기</button></div></section>
   <section class="fz-block" id="fzOsmBlock"><div class="fz-block-head"><h2 id="fzOsmTitle">📋 전체 가게</h2><p class="tiny">OpenStreetMap 공개 지도 보조 데이터 · 도감 외 매장까지 추가 탐색 · 카드의 <b>타베로그 ↗</b>는 타베로그 검색 결과로 연결 (가게 상세·예약 링크는 상단 ⭐ 추천 도감에 수록)</p></div><div class="v12-list" id="fzOsm"></div><div class="fz-more"><button class="btn dark" id="fzOsmMore" type="button" hidden>더 보기</button></div>
@@ -150,8 +154,14 @@ function fzShell(){
   $('fzSort').addEventListener('change',e=>{F.sort=e.target.value;if(F.sort==='dist'&&!F.user)locate(false);else refresh()});
   $('fzAud').addEventListener('change',e=>{F.aud=e.target.value;refresh()});
   [['fzHours','hours'],['fzOpen','open'],['fzNoChain','nochain'],['fzKom','kom'],['fzCard','card'],['fzSolo','solo']].forEach(([id,k])=>$(id).addEventListener('change',e=>{F[k]=e.target.checked;refresh()}));
-  $('fzFilterReset').addEventListener('click',()=>{Object.assign(F,{cuisine:'',kind:'',aud:'',kom:false,card:false,solo:false,hours:false,open:false,nochain:false,sort:'rich',kw:'',food:'',lt:'',quick:{},cat:'all'});refresh()});
-  $('fzActive').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;const k=b.dataset.clear;if(k==='kw')F.kw='';else if(k==='cuisine')F.cuisine='';else if(k==='kind')F.kind='';else if(k==='aud')F.aud='';else if(k.startsWith('quick:'))delete F.quick[k.slice(6)];else if(k==='food')F.food='';else if(k==='lt')F.lt='';else if(k==='cat')F.cat='all';else F[k]=false;refresh()});
+  $('fzFilterReset').addEventListener('click',()=>resetAllFilters());
+  $('fzActive').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;const k=b.dataset.clear;
+    if(k==='all'){resetAllFilters();return}
+    if(k==='kw')F.kw='';else if(k==='cuisine')F.cuisine='';else if(k==='kind')F.kind='';else if(k==='aud')F.aud='';
+    else if(k==='pref'||k==='region'){F.pref='';F.region='';F.city='';F.ward='';F.doc=null;F.curArea='';}
+    else if(k==='curArea')F.curArea='';
+    else if(k==='fav')F.fav=false;
+    else if(k.startsWith('quick:'))delete F.quick[k.slice(6)];else if(k==='food')F.food='';else if(k==='lt')F.lt='';else if(k==='cat')F.cat='all';else F[k]=false;refresh()});
   $('fzNear').addEventListener('click',()=>locate(true));
   $('fzMapBtn').addEventListener('click',toggleMap);
   $('fzFavBtn').addEventListener('click',()=>{F.fav=!F.fav;refresh()});
@@ -220,7 +230,7 @@ async function pickSug(i){
 async function loadIndex(){
   try{const r=await fetch('data/osm/index.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);F.index=await r.json();}
   catch(e){F.indexErr=location.protocol==='file:'?'file':'missing'}
-  if(F.index){const h=$('v12HomeOsmCount');if(h){h.hidden=false;h.textContent='📋 전체 '+fmt(F.index.total)+'곳'}}
+  if(F.index){const h=$('v12HomeOsmCount');if(h){h.hidden=false;h.textContent=fmt(F.index.total)}}
   F.places=null;
 }
 async function choosePref(ko,silent){
@@ -307,14 +317,20 @@ function renderFilters(){
   $('fzCuisine').innerHTML='<option value="">장르 전체</option>'+top.map(([c,n])=>`<option value="${esc(c)}">${esc(cuisineKo(c))}${n?' · '+fmt(n):''}</option>`).join('')+(F.cuisine&&!F.doc?`<option value="${esc(F.cuisine)}">${esc(cuisineKo(F.cuisine))}</option>`:'');
   $('fzCuisine').value=F.cuisine;$('fzSort').value=F.sort;$('fzHours').checked=F.hours;$('fzOpen').checked=F.open;$('fzNoChain').checked=F.nochain;$('fzKom').checked=F.kom;$('fzCard').checked=F.card;$('fzSolo').checked=F.solo;$('fzAud').value=F.aud;
   const act=[];
-  if(F.kw)act.push(['kw','🔎 “'+F.kw+'”']);if(F.cuisine)act.push(['cuisine','🍜 '+cuisineKo(F.cuisine)]);if(F.kind)act.push(['kind',KIND[F.kind]]);if(F.aud)act.push(['aud',F.aud==='한국인 인기'?'🇰🇷 한국인이 자주 가는 곳':'🏠 현지인이 주로 가는 곳']);
+  if(F.pref){const cl=F.city!==''&&F.city!=='-1'&&F.doc?(F.doc.cities[+F.city]?.[0]||''):'';act.push(['pref',[F.pref,cl,F.ward].filter(Boolean).join(' ')]);}
+  else if(F.region)act.push(['region',F.region]);
+  if(F.fav)act.push(['fav','★ 저장한 곳']);
+  if(F.cat!=='all'){const cd=CATS.find(c=>c[0]===F.cat);if(cd)act.push(['cat',cd[1]]);}
+  if(F.kw)act.push(['kw','“'+F.kw+'”']);if(F.cuisine)act.push(['cuisine','🍜 '+cuisineKo(F.cuisine)]);if(F.kind)act.push(['kind',KIND[F.kind]]);if(F.aud)act.push(['aud',F.aud==='한국인 인기'?'🇰🇷 한국인이 자주 가는 곳':'🏠 현지인이 주로 가는 곳']);
   if(F.hours)act.push(['hours','🕒 영업시간 있음']);if(F.open)act.push(['open','🟢 지금 영업 중']);if(F.kom)act.push(['kom','🇰🇷 한국어 메뉴']);if(F.card)act.push(['card','💳 카드 결제']);if(F.solo)act.push(['solo','🙋 혼밥 좋음']);if(F.nochain)act.push(['nochain','🏮 체인 제외']);
   for(const [k,l] of quickDefs())if(F.quick[k])act.push(['quick:'+k,l]);
   if(F.food){const f=(window.JZ_FOODCATS||[]).find(x=>x[0]===F.food);if(f)act.push(['food',f[1]]);}
   if(F.lt)act.push(['lt',F.lt==='local'?'🏠 로컬 가게':'🧳 관광객 많은 곳']);
-  if(F.cat==='spot')act.push(['cat','⛩️ 명소·관광']);
-  if(F.cat==='gacha')act.push(['cat','🎰 가챠·덕질']);
-  $('fzActive').innerHTML=act.map(([k,l])=>`<button type="button" class="fz-tag" data-clear="${k}">${esc(l)} ✕</button>`).join('');
+  const bar=$('fzActive');
+  if(bar){
+    bar.innerHTML=act.length?act.map(([k,l])=>`<button type="button" class="fz-tag jz-fchip" data-clear="${k}" aria-label="${esc(l)} 필터 해제">${esc(l)} <span class="jz-fchip-x" aria-hidden="true">×</span></button>`).join('')+`<button type="button" class="jz-freset" id="fzActiveReset" data-clear="all">초기화</button>`:'';
+    bar.hidden=!act.length;
+  }
   const n=act.length;$('fzFilterBtn').textContent='⚙️ 필터'+(n?' ('+n+')':'');
 }
 function osmBase(){
@@ -372,7 +388,7 @@ function curCard(p,favSet){
   const fav=favSet.has(p.id);
   const v=visited[p.id];
   const distChip=(F.user&&p._d!=null)?`<span class="tag fz-dist-chip">📍 약 ${p._d<1?Math.round(p._d*1000)+'m':p._d.toFixed(1)+'km'}</span>`:'';
-  const areaTxt=esc(p.area)+(p.areaDetail&&p.areaDetail!==p.area?' · '+esc(p.areaDetail):'');
+  const areaTxt=esc(p.area); // 카드 줄에는 동네만 (상세 접근·부가 메모는 Detail Sheet 안에서)
   // Slim visible chips (max 4): rating · price · open/smoking/reserve
   const chips=[];const addChip=(cls,txt)=>{if(txt&&chips.length<4)chips.push(`<span class="jz-chip ${cls}">${txt}</span>`)};
   const rate=(p.tabelogRating!=null&&Number.isFinite(Number(p.tabelogRating)))?Number(p.tabelogRating):null;
@@ -392,7 +408,7 @@ function curCard(p,favSet){
   return `<article class="v12-card fz-cur jz-slim-card" data-cid="${esc(p.id)}" tabindex="0" title="누르면 상세 정보" role="button" aria-label="${esc(p.name)} 상세 보기">
    <div class="v12-card-top jz-slim-top"><span class="tag fz-star">⭐ 추천</span><span class="tag jz-cat">${sym} ${esc(p.genre)}${p.sub?' · '+esc(p.sub):''}</span>${v?`<span class="tag fz-visited-tag">✅ 가 본 곳</span>`:''}</div>
    <h3>${esc(p.name)}</h3>
-   <div class="japan">${esc(p.jp)} · ${esc(p.pref)} / ${areaTxt}</div>
+   <div class="japan">${esc(p.jp)} · ${esc(p.pref)} · ${areaTxt}</div>
    <div class="jz-slim-chips">${chips.join('')}</div>
    <div class="v12-actions jz-slim-actions"><button class="btn v12-fav ${fav?'on':''}" type="button" data-c="fav" aria-label="저장" aria-pressed="${fav?'true':'false'}">${fav?'★':'☆'}</button>${primaryReserve}<button class="btn dark jz-detail-btn" type="button" data-c="detail">자세히</button></div>
    ${legacy}</article>`;
@@ -642,7 +658,7 @@ function awardsInView(){
   return out;
 }
 function awardCard(a){
-  const r=a.row,slug=SLUG[F.pref];const city=r?(F.doc.cities[r[7]]?.[0]||'')+(r[8]?' '+wardLabel(r[8]):''):'';
+  const r=a.row,slug=SLUG[F.pref];const city=r&&F.doc?(F.doc.cities[r[7]]?.[0]||'')+(r[8]?' '+wardLabel(r[8]):''):'';
   const seenB=new Set();const badges=a.all.filter(x=>{const k=x.src[0]+x.src[1]+x.src[2];if(seenB.has(k))return false;seenB.add(k);return true}).map(x=>x.src[5]==='shinise'
     ?`<a class="tag fz-shinise" target="_blank" rel="noopener noreferrer" href="${esc(x.src[3])}">🏮 100년 노포 · ${esc(x.src[0])}${x.hy?' · '+esc(x.hy)+'년 표창':''} ↗</a>`
     :`<a class="tag fz-award" target="_blank" rel="noopener noreferrer" href="${esc(x.src[3])}">🏆 ${esc(x.src[0])} ${esc(x.src[2])}${x.src[1]?' · '+esc(x.src[1]):''}${x.cu?' · '+esc(x.cu):''} ↗</a>`).join('')+(a.all.find(x=>x.founded)?`<span class="tag fz-founded">창업 ${esc(a.all.find(x=>x.founded).founded)}</span>`:'');
@@ -679,7 +695,7 @@ function onAwClick(e){
   const b=e.target.closest('[data-aw],[data-v12]');if(!b)return;const card=b.closest('.fz-awcard');
   if(b.dataset.v12){onOsmClick(e);return}
   const a=(F.aw||[]).find(x=>x.n===card.dataset.awn);if(!a)return;
-  const city=a.row?(F.doc.cities[a.row[7]]?.[0]||''):a.loc;
+  const city=a.row&&F.doc?(F.doc.cities[a.row[7]]?.[0]||''):a.loc;
   if(typeof window.jzAddPlace==='function'){window.jzAddPlace({id:'',name:a.name,pref:F.pref,area:city});toast('✏️ '+a.name+' → 일정 편집기에 추가했어요')}
 }
 function renderStatus(){
@@ -1013,27 +1029,40 @@ const BIG_ID='jzBigJpOverlay';
 function bigShow(p){
   let o=$(BIG_ID);
   if(!o){o=document.createElement('div');o.id=BIG_ID;o.className='jz-bigjp';o.hidden=true;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','일본어 가게 이름 크게 보기');
-    o.addEventListener('click',e=>{if(e.target.closest('[data-bigjp-say]')){e.stopPropagation();say('ここに行きたいです。お願いします。');return}if(e.target.closest('[data-bigjp-close]')||e.target===o)closeBig()});
+    o.addEventListener('click',e=>{if(e.target.closest('[data-bigjp-say]')){e.stopPropagation();say('ここに行きたいです。お願いします。');return}const cp=e.target.closest('[data-bigjp-copy]');if(cp){e.stopPropagation();if(window.jzCopyAddr)window.jzCopyAddr(cp);return}if(e.target.closest('[data-bigjp-close]')||e.target===o)closeBig()});
     document.body.append(o)}
   const jpName=(p&&(p.jp||p.name))||'';
   const addr=jpAddressOf(p);
   const area=[p&&p.pref,p&&p.area,p&&p.areaDetail&&p.areaDetail!==p.area?p.areaDetail:''].filter(Boolean).join(' · ');
-  o.innerHTML=`<div class="jz-bigjp-card" role="document"><div class="jz-bigjp-hint">🚕 기사님·점원에게 보여주세요 · 바깥을 누르면 닫혀요</div><div class="jz-bigjp-name">${esc(jpName)}</div>${addr||area?`<div class="jz-bigjp-addr">${esc(addr||area)}</div>`:''}${addr&&area?`<div class="jz-bigjp-sub">${esc(area)}</div>`:''}<div class="jz-bigjp-lines"><div class="jz-bigjp-line">ここに行きたいです。</div><div class="jz-bigjp-line jz-bigjp-please">お願いします。</div></div><div class="jz-bigjp-btns"><button type="button" class="btn" data-bigjp-say>🔊 읽어 주기</button><button type="button" class="btn dark" data-bigjp-close>✕ 닫기</button></div></div>`;
+  o.innerHTML=`<div class="jz-bigjp-card" role="document"><div class="jz-bigjp-hint">🚕 기사님·점원에게 보여주세요 · 바깥을 누르면 닫혀요</div><div class="jz-bigjp-name">${esc(jpName)}</div>${addr||area?`<div class="jz-bigjp-addr">${esc(addr||area)}</div>`:''}${addr&&area?`<div class="jz-bigjp-sub">${esc(area)}</div>`:''}<div class="jz-bigjp-lines"><div class="jz-bigjp-line">ここに行きたいです。</div><div class="jz-bigjp-line jz-bigjp-please">お願いします。</div></div><div class="jz-bigjp-btns"><button type="button" class="btn" data-bigjp-copy data-jp-addr="${esc(addr||[jpName,area].filter(Boolean).join(' '))}"><span aria-hidden="true">📋</span> 주소 복사</button><button type="button" class="btn" data-bigjp-say>🔊 읽어 주기</button><button type="button" class="btn dark" data-bigjp-close>✕ 닫기</button></div></div>`;
   o.hidden=false;document.body.style.overflow='hidden';
 }
 function closeBig(){const o=$(BIG_ID);if(o&&!o.hidden){o.hidden=true;const m=$('jzModal');if(!m||m.hidden)document.body.style.overflow=''}}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=$(BIG_ID);if(o&&!o.hidden){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();closeBig()}},true);
-window.JZBig={show:bigShow,close:closeBig};
+window.JZBig={show:bigShow,close:closeBig};window.jzJpAddress=jpAddressOf;
 
 /* ---- 🔗 공유 링크 (#share=...) — 백엔드 없음 · 열었을 때 비파괴 배너 ---- */
 const SHARE_PREFIX='#share=';
 function b64urlEncode(obj){const bytes=new TextEncoder().encode(JSON.stringify(obj));let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64urlDecode(s){const b=String(s||'').replace(/-/g,'+').replace(/_/g,'/');const pad=b+'='.repeat((4-b.length%4)%4);const bin=atob(pad);const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}
 function shareUrl(payload){return location.href.split('#')[0].split('?')[0]+SHARE_PREFIX+b64urlEncode(payload)}
-async function copyText(text){
+async function copyToClipboard(text){
   try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true}}catch(e){}
   try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e){return false}
 }
+async function copyText(text){return copyToClipboard(text)}
+window.jzCopyText=copyToClipboard;
+window.jzToast=toast;
+window.jzCopyAddr=async function(btn){
+  if(!btn)return false;const text=String(btn.dataset.jpAddr||'').trim();if(!text)return false;
+  if(!btn.dataset.label)btn.dataset.label=btn.textContent;
+  const ok=await copyToClipboard(text);
+  btn.classList.toggle('is-copied',!!ok);btn.classList.toggle('is-failed',!ok);
+  btn.textContent=ok?'복사됐어요 ✓':'복사 실패 — 길게 눌러 주세요';
+  if(ok)toast('📋 일본어 주소를 복사했어요: '+text);else toast('주소를 복사하지 못했어요. 직접 길게 눌러 복사해 주세요.');
+  clearTimeout(btn._ct);btn._ct=setTimeout(()=>{btn.textContent=btn.dataset.label||btn.textContent;btn.classList.remove('is-copied','is-failed')},1900);
+  return ok;
+};
 async function shareLink(payload,label){
   const url=shareUrl(payload);
   if(url.length>9000){toast('공유 링크가 너무 길어요 ('+url.length+'자). 일정은 JSON 저장 파일을 보내 주세요.');return false}
@@ -1183,11 +1212,12 @@ window.jzHomeSearch=async function(raw){
 /* boot                                                                 */
 /* ------------------------------------------------------------------ */
 fzShell();toolsShell();pwa();
-// Phase 8 home counts refresh (keep #bigcount numeric '2944' for existing checks)
+// Phase 9 home stat strip refresh (comma-formatted numbers: 2,944 · 89)
 try{
   if(typeof DATA!=='undefined'){
     const hc=$('zipHomeCuratedCount');if(hc)hc.textContent=fmt(DATA.length);
-    const gs=$('jzGachaStat');if(gs)gs.textContent='🎰 가챠·덕질 '+fmt(DATA.filter(isGachaPlace).length)+'곳';
+    const bc=$('bigcount');if(bc)bc.textContent=fmt(DATA.length);
+    const gs=$('jzGachaStat');if(gs)gs.textContent=fmt(DATA.filter(isGachaPlace).length);
   }
 }catch(e){}
 // 홈의 "저장한 장소" → 장소 찾기의 저장 목록
