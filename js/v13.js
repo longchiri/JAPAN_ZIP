@@ -1212,7 +1212,7 @@ window.jzHomeSearch=async function(raw){
 /* boot                                                                 */
 /* ------------------------------------------------------------------ */
 fzShell();toolsShell();pwa();
-// Phase 9 home stat strip refresh (comma-formatted numbers: 2,944 · 89)
+// Phase 9 home stat strip refresh (comma-formatted numbers: 2,942 · 89)
 try{
   if(typeof DATA!=='undefined'){
     const hc=$('zipHomeCuratedCount');if(hc)hc.textContent=fmt(DATA.length);
